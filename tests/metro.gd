@@ -1,0 +1,278 @@
+extends SceneTree
+## Runs against the real main scene at 60 physics ticks per second.
+
+const STATIONS := 5
+const ISLANDS := [0, 1, 4]
+const SPACING := 2520.0
+const STATION_CYCLE := 178.0
+const TEST_HZ := 60
+
+var game: Node
+var player: CharacterBody3D
+var checks := 0
+var failures := 0
+var save_path := "user://test_metro_%d_%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await _load_world()
+	_test_timetable()
+	await _test_trip()
+	await _test_service()
+	for station in STATIONS:
+		await _test_station(station)
+		for lane in 2:
+			await _test_platform(station, lane)
+	await _test_tunnels()
+	await _test_album()
+	await _unload_world()
+	if FileAccess.file_exists(save_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
+	print("Metro tests: %d checks, %d failures" % [checks, failures])
+	quit(1 if failures else 0)
+
+
+func _check(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		if failures <= 20:
+			printerr("FAIL %s at %s, time %.2f" % [label, player.position, game.clock])
+
+
+func _load_world() -> void:
+	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	game = main.instantiate()
+	game.get_node("Tour").save_path = save_path
+	root.add_child(game)
+	current_scene = game
+	player = game.walker
+	await _frames(5)
+
+
+func _unload_world() -> void:
+	for node in game.find_children("*", "", true, false):
+		if node is AudioStreamPlayer or node is AudioStreamPlayer3D:
+			node.stop()
+	game.queue_free()
+	await _frames(5)
+	# Allow the dummy audio driver to release its last buffer.
+	OS.delay_msec(270)
+	await _frames(14)
+
+
+func _frames(count: int) -> void:
+	for frame in count:
+		await physics_frame
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	_key(code, false)
+
+
+func _walk(code: Key, frames: int) -> void:
+	_key(code, true)
+	await _frames(frames)
+	_key(code, false)
+	await _frames(2)
+
+
+func _place(x: float, z: float, time := 0.0, track := -1) -> void:
+	game.riding = null
+	game.seated = false
+	game.stair = 0.0
+	game.track = track
+	game.clock = time
+	game.update_timer = 0.0
+	player.collision_mask = 2 if track >= 0 else 1
+	player.rotation = Vector3.ZERO
+	player.position = Vector3(x, -1.08 if track >= 0 else 0.0, z)
+	await _frames(4)
+
+
+func _test_timetable() -> void:
+	# Advance the simulation synchronously, with no passenger and no input.
+	for station in STATIONS:
+		game.clock = 0.0
+		player.position = Vector3((station - 2) * SPACING, 0, -9)
+		game.run_line(0.0)
+		var stops := [0, 0]
+		var empty := [0, 0]
+		var last_arrival := [-1, -1]
+		for second in 3600:
+			game.run_line(1.0)
+			for lane in 2:
+				var train = game.trains[lane]
+				if train.phase == 0:
+					_check(
+						train.visible and is_equal_approx(train.position.x, player.position.x),
+						"arrival"
+					)
+					if last_arrival[lane] >= 0:
+						_check(second - last_arrival[lane] == 72, "headway")
+					last_arrival[lane] = second
+					stops[lane] += 1
+					if train.service:
+						empty[lane] += 1
+				if train.phase == 5:
+					_check_doors(train, station, lane)
+				if train.phase == 35 and not train.terminal and not train.service:
+					_check(
+						train.printed == "run%d%d" % [station, station + train.direction],
+						"moving map"
+					)
+		_check(stops == [50, 50] and empty == [10, 10], "hourly traffic at %d" % station)
+	print("Timetable checked for one hour at all five stations")
+
+
+func _check_doors(train: Node, station: int, lane: int) -> void:
+	var side := (1 if lane == 0 else -1) * (-1 if station in ISLANDS else 1)
+	_check(train.boarding != train.service, "door state")
+	for gate in train.gates:
+		var should_open: bool = not train.service and gate.position.z * side > 0
+		_check((gate.collision_layer == 0) == should_open, "door side")
+	if not train.service:
+		var destination: int = station + train.direction
+		var expected := "map%d" % station
+		if destination in range(STATIONS):
+			expected = "stop%d%d" % [station, destination]
+		_check(train.printed == expected and train.paper.albedo_texture != null, "station map")
+
+
+func _test_trip() -> void:
+	await _place(0, 4)
+	var east = game.trains[0]
+	var west = game.trains[1]
+	_check(east.maps.size() >= 12 and east.gates.size() == 18 and west.boards.size() == 15, "stock")
+	for code in [KEY_R, KEY_T, KEY_E, KEY_G, KEY_TAB]:
+		_tap(code)
+	_check(east.direction == 1 and west.direction == -1 and game.clock < 1, "no train controls")
+	_tap(KEY_ESCAPE)
+	var frozen: float = game.clock
+	await _frames(20)
+	_check(game.clock == frozen, "pause")
+	_tap(KEY_ESCAPE)
+	await _walk(KEY_W, 113)
+	_check(game.riding == east, "boarding")
+	await _walk(KEY_D, 93)
+	_tap(KEY_F)
+	_check(game.seated, "seat")
+	game.clock = 22.3
+	await _frames(246)
+	_check(not east.boarding and game.riding == east, "departure")
+	await _frames(34 * TEST_HZ)
+	_check(player.position.x > 400 and game.riding == east, "travelling")
+	await _frames(43 * TEST_HZ)
+	_check(game.station == 3 and game.riding == east, "past midpoint")
+	await _frames(72 * TEST_HZ)
+	_check(game.station == 3 and east.boarding, "arrival at Basseyn")
+	_tap(KEY_F)
+	await _walk(KEY_A, 93)
+	await _walk(KEY_S, 118)
+	_check(game.riding == null and player.position.z > 2, "exit")
+
+
+func _test_service() -> void:
+	var west = game.trains[1]
+	await _place(0, 3.8, 14)
+	await _frames(136)
+	_check(game.get_node("Voice").playing and west.service, "service announcement")
+	await _place(0, -10, 28)
+	await _walk(KEY_S, 84)
+	_check(game.riding == null and player.position.z < -7.9 and not west.boarding, "no boarding")
+	await _place(0, 4, 25)
+	await _frames(700)
+	_check(game.trains[0].position.x > 50 and game.riding == null, "leaves without player")
+
+
+func _test_station(station: int) -> void:
+	var x := (station - 2) * SPACING
+	var island := station in ISLANDS
+	for side in [-1, 1]:
+		await _place(x + 36 * side, 13.07)
+		_key(KEY_SHIFT, true)
+		await _walk(KEY_W, 142)
+		_check(game.stair != 0 and player.position.y < -3, "downstairs")
+		await _walk(KEY_W, 165 if island else 216)
+		_check(game.stair == 0 and player.position.y == 0 and player.position.z < -10.3, "cross")
+		await _walk(KEY_S, 314 if island else 366)
+		_check(game.stair == 0 and player.position.y == 0 and player.position.z > 12.08, "return")
+		_key(KEY_SHIFT, false)
+	await _place(x + 54.2, 26.5)
+	await _walk(KEY_D, 286)
+	_check(player.position.x > x + 61.5, "service wing")
+	_key(KEY_SHIFT, true)
+	await _walk(KEY_D, 96)
+	await _walk(KEY_W, 127)
+	_check(player.position.z < 17.0, "inner passage")
+	await _walk(KEY_D, 165)
+	_check(player.position.x > x + 83, "deep wing")
+	_key(KEY_SHIFT, false)
+
+
+func _test_platform(station: int, lane: int) -> void:
+	var train = game.trains[lane]
+	var island := station in ISLANDS
+	var x := (station - 2) * SPACING
+	var z: float = train.track_z(x)
+	# Sample the first passenger run on each track, five seconds into its stop.
+	var time: float = (station - 2) * train.direction * STATION_CYCLE + (1 if lane == 0 else 100)
+	var side: int = train.direction * (-1 if island else 1)
+	await _place(x, z + 3.46 * side, time)
+	await _walk(KEY_W if side > 0 else KEY_S, 98)
+	var exit_only := (lane == 0 and station == 4) or (lane == 1 and station == 0)
+	_check(game.riding == (null if exit_only else train) and train.boarding, "platform door")
+	await _walk(KEY_S if side > 0 else KEY_W, 98)
+	_check(game.riding == null and absf(player.position.z - z) > 2.0, "back on platform")
+	side = 1 if lane == 0 or island else -1
+	await _place(x - 42, z + 3 * side, time + 40)
+	await _walk(KEY_W if side > 0 else KEY_S, 78)
+	_check(game.track == lane and player.position.y < -0.9, "track access")
+	await _walk(KEY_S if side > 0 else KEY_W, 90)
+	_check(game.track == -1 and player.position.y == 0 and absf(player.position.z - z) > 2, "climb")
+
+
+func _test_tunnels() -> void:
+	await _place(-310, 0, 45, 0)
+	await _frames(9)
+	_check(absf(player.position.z) > 1.95 and game.track == 0, "refuge from passing train")
+	_check(game.SPURS.size() == 8 and game.WEST_SPURS.size() == 4, "number of tunnel rooms")
+	for lane in 2:
+		var spurs: Array = game.SPURS if lane == 0 else game.WEST_SPURS
+		var z := 0.0 if lane == 0 else -6.2
+		for x in spurs:
+			var time := 0 if x == -310 or abs(x) == 4830 else 45
+			await _place(x, z, time, lane)
+			await _walk(KEY_S if lane == 0 else KEY_W, 377)
+			_check(game.track == lane and absf(player.position.z - z) > 9, "tunnel room")
+			await _walk(KEY_W if lane == 0 else KEY_S, 377)
+			_check(absf(player.position.z - z) < 1.6, "back on tracks")
+
+
+func _test_album() -> void:
+	for i in 15:
+		var pin: Vector3 = game.album.badges[i].global_position
+		var side := 1 if i == 13 else -1
+		await _place(pin.x, pin.z + side * 1.52)
+		player.rotation.y = PI if side < 0 else 0
+		game.eyes.rotation.x = -0.19
+		await _frames(4)
+		_tap(KEY_E)
+		_check(game.album.has_pin(i), "badge %d" % i)
+	_check(game.album.full() and game.album.get_node("Information/Pass").visible, "gold pass")
+	await _unload_world()
+	await _load_world()
+	_check(game.album.full() and game.album.get_node("Information/Pass").visible, "restored pass")

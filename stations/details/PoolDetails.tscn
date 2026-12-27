@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stations/details/Aquarium.tscn" id="e0"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.1882,0.2039,0.2588,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s1"]
+material = SubResource("s0")
+size = Vector3(5.75, 2.71, 0.072)
+
+[sub_resource type="StandardMaterial3D" id="s2"]
+albedo_color = Color(0.7922,0.5725,0.3137,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s3"]
+material = SubResource("s2")
+size = Vector3(5.57, 0.026, 0.031)
+
+[node name="PoolDetails" type="Node3D"]
+
+
+[node name="Aquarium" instance=ExtResource("e0") parent="."]
+position = Vector3(47, 0, 29)
+rotation = Vector3(0, 3.14159, 0)
+
+
+[node name="EndЗАПАД" type="Node3D" parent="."]
+position = Vector3(-59.7, 0, 8)
+rotation = Vector3(0, 1.5708, 0)
+
+
+[node name="Part4" type="MeshInstance3D" parent="EndЗАПАД"]
+position = Vector3(0, 2.618, 0)
+mesh = SubResource("s1")
+
+[node name="Part5" type="MeshInstance3D" parent="EndЗАПАД"]
+position = Vector3(0, 1.385, 0.079)
+mesh = SubResource("s3")
+
+[node name="Part6" type="MeshInstance3D" parent="EndЗАПАД"]
+position = Vector3(0, 3.854, 0.079)
+mesh = SubResource("s3")
+
+[node name="Part7" type="Label3D" parent="EndЗАПАД"]
+position = Vector3(0, 3.182, 0.077)
+pixel_size = 0.013
+font_size = 44
+outline_size = 2
+modulate = Color(1.0,0.8667,0.6392,1)
+text = "ЗАПАД"
+
+[node name="Part8" type="Label3D" parent="EndЗАПАД"]
+position = Vector3(0, 2.267, 0.077)
+pixel_size = 0.0048
+font_size = 44
+outline_size = 2
+modulate = Color(0.9686,0.9176,0.7922,1)
+text = "ВОДНАЯ СТАНЦИЯ"
+
+[node name="Part9" type="Label3D" parent="EndЗАПАД"]
+position = Vector3(0, 1.759, 0.077)
+pixel_size = 0.0032
+font_size = 44
+outline_size = 2
+modulate = Color(0.851,0.7294,0.5176,1)
+text = "ПЛАТФОРМА   •   04"
+
+[node name="EndВОСТОК" type="Node3D" parent="."]
+position = Vector3(59.7, 0, 8)
+rotation = Vector3(0, -1.5708, 0)
+
+
+[node name="Part11" type="MeshInstance3D" parent="EndВОСТОК"]
+position = Vector3(0, 2.618, 0)
+mesh = SubResource("s1")
+
+[node name="Part12" type="MeshInstance3D" parent="EndВОСТОК"]
+position = Vector3(0, 1.385, 0.079)
+mesh = SubResource("s3")
+
+[node name="Part13" type="MeshInstance3D" parent="EndВОСТОК"]
+position = Vector3(0, 3.854, 0.079)
+mesh = SubResource("s3")
+
+[node name="Part14" type="Label3D" parent="EndВОСТОК"]
+position = Vector3(0, 3.182, 0.077)
+pixel_size = 0.013
+font_size = 44
+outline_size = 2
+modulate = Color(1.0,0.8667,0.6392,1)
+text = "ВОСТОК"
+
+[node name="Part15" type="Label3D" parent="EndВОСТОК"]
+position = Vector3(0, 2.267, 0.077)
+pixel_size = 0.0048
+font_size = 44
+outline_size = 2
+modulate = Color(0.9686,0.9176,0.7922,1)
+text = "ВОДНАЯ СТАНЦИЯ"
+
+[node name="Part16" type="Label3D" parent="EndВОСТОК"]
+position = Vector3(0, 1.759, 0.077)
+pixel_size = 0.0032
+font_size = 44
+outline_size = 2
+modulate = Color(0.851,0.7294,0.5176,1)
+text = "ПЛАТФОРМА   •   04"

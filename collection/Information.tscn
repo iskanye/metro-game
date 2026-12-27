@@ -1,0 +1,1058 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/manual.png" id="e0"]
+
+[ext_resource type="Texture2D" path="res://art/network.png" id="e1"]
+
+[ext_resource type="Texture2D" path="res://collection/pin00.svg" id="e2"]
+
+[ext_resource type="Texture2D" path="res://collection/pin01.svg" id="e3"]
+
+[ext_resource type="Texture2D" path="res://collection/pin02.svg" id="e4"]
+
+[ext_resource type="Texture2D" path="res://collection/pin03.svg" id="e5"]
+
+[ext_resource type="Texture2D" path="res://collection/pin04.svg" id="e6"]
+
+[ext_resource type="Texture2D" path="res://collection/pin05.svg" id="e7"]
+
+[ext_resource type="Texture2D" path="res://collection/pin06.svg" id="e8"]
+
+[ext_resource type="Texture2D" path="res://collection/pin07.svg" id="e9"]
+
+[ext_resource type="Texture2D" path="res://collection/pin08.svg" id="e10"]
+
+[ext_resource type="Texture2D" path="res://collection/pin09.svg" id="e11"]
+
+[ext_resource type="Texture2D" path="res://collection/pin10.svg" id="e12"]
+
+[ext_resource type="Texture2D" path="res://collection/pin11.svg" id="e13"]
+
+[ext_resource type="Texture2D" path="res://collection/pin12.svg" id="e14"]
+
+[ext_resource type="Texture2D" path="res://collection/pin13.svg" id="e15"]
+
+[ext_resource type="Texture2D" path="res://collection/pin14.svg" id="e16"]
+
+[ext_resource type="Texture2D" path="res://art/goldpass.png" id="e17"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.102,0.2078,0.251,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s1"]
+material = SubResource("s0")
+size = Vector3(8.48, 2.4, 0.22)
+
+[sub_resource type="BoxShape3D" id="s2"]
+size = Vector3(8.56, 2.8, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="s3"]
+albedo_color = Color(0.8667,0.6784,0.3765,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s4"]
+material = SubResource("s3")
+size = Vector3(0.074, 2.46, 0.159)
+
+[sub_resource type="BoxMesh" id="s5"]
+material = SubResource("s0")
+size = Vector3(0.24, 0.328, 0.42)
+
+[sub_resource type="BoxMesh" id="s6"]
+material = SubResource("s3")
+size = Vector3(8.58, 0.073, 0.29)
+
+[sub_resource type="BoxMesh" id="s7"]
+material = SubResource("s0")
+size = Vector3(8.84, 0.186, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="s8"]
+albedo_color = Color(1.0,0.8745,0.6039,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="s9"]
+material = SubResource("s8")
+size = Vector3(8.67, 0.022, 0.19)
+
+[sub_resource type="StandardMaterial3D" id="s10"]
+albedo_color = Color(1.0,1.0,1.0,1)
+roughness = 0.77
+albedo_texture = ExtResource("e0")
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="s11"]
+material = SubResource("s10")
+size = Vector2(1.773,1.845)
+
+[sub_resource type="StandardMaterial3D" id="s12"]
+albedo_color = Color(1.0,1.0,1.0,1)
+roughness = 0.77
+albedo_texture = ExtResource("e1")
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="s13"]
+material = SubResource("s12")
+size = Vector2(2.522,1.81)
+
+[sub_resource type="StandardMaterial3D" id="s14"]
+albedo_color = Color(0.1059,0.2157,0.2314,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="s15"]
+material = SubResource("s14")
+size = Vector3(3.83, 1.843, 0.036)
+
+[sub_resource type="StandardMaterial3D" id="s16"]
+albedo_color = Color(0.2627,0.3765,0.3882,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="s17"]
+material = SubResource("s16")
+size = Vector3(3.293, 0.004, 0.008)
+
+[sub_resource type="StandardMaterial3D" id="s18"]
+albedo_color = Color(0.6824,0.5333,0.3255,1)
+roughness = 0.77
+
+[sub_resource type="CylinderMesh" id="s19"]
+material = SubResource("s18")
+top_radius = 0.119
+bottom_radius = 0.119
+height = 0.021
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s20"]
+albedo_color = Color(0.0784,0.1373,0.1882,1)
+roughness = 0.77
+
+[sub_resource type="CylinderMesh" id="s21"]
+material = SubResource("s20")
+top_radius = 0.103
+bottom_radius = 0.103
+height = 0.015
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s22"]
+albedo_color = Color(0.0549,0.1412,0.1608,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s23"]
+material = SubResource("s22")
+size = Vector3(0.964, 0.565, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="s24"]
+albedo_color = Color(1.0,1.0,1.0,1)
+roughness = 0.77
+albedo_texture = ExtResource("e17")
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="s25"]
+material = SubResource("s24")
+size = Vector2(0.94,0.515)
+
+[node name="Information" type="Node3D"]
+
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.66, 0)
+mesh = SubResource("s1")
+
+[node name="Part3" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.4, 0)
+
+
+[node name="Solid" type="CollisionShape3D" parent="Part3"]
+shape = SubResource("s2")
+
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(-4.26, 1.23, 0.059)
+mesh = SubResource("s4")
+
+[node name="Part6" type="MeshInstance3D" parent="."]
+position = Vector3(-4.26, 0.164, 0)
+mesh = SubResource("s5")
+
+[node name="Part7" type="MeshInstance3D" parent="."]
+position = Vector3(-2.36, 1.23, 0.059)
+mesh = SubResource("s4")
+
+[node name="Part8" type="MeshInstance3D" parent="."]
+position = Vector3(-2.36, 0.164, 0)
+mesh = SubResource("s5")
+
+[node name="Part9" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 1.23, 0.059)
+mesh = SubResource("s4")
+
+[node name="Part10" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 0.164, 0)
+mesh = SubResource("s5")
+
+[node name="Part11" type="MeshInstance3D" parent="."]
+position = Vector3(4.26, 1.23, 0.059)
+mesh = SubResource("s4")
+
+[node name="Part12" type="MeshInstance3D" parent="."]
+position = Vector3(4.26, 0.164, 0)
+mesh = SubResource("s5")
+
+[node name="Part13" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.49, 0)
+mesh = SubResource("s6")
+
+[node name="Part14" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.479, 0)
+mesh = SubResource("s6")
+
+[node name="Part15" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.875, 0)
+mesh = SubResource("s6")
+
+[node name="Part16" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.998, 0.046)
+mesh = SubResource("s7")
+
+[node name="Part17" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.896, 0.282)
+mesh = SubResource("s9")
+
+[node name="Part18" type="OmniLight3D" parent="."]
+position = Vector3(-3.23, 2.58, 0.57)
+light_color = Color(1.0,0.8157,0.5608,1)
+light_energy = 0.85
+omni_range = 2.84
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 22.0
+
+[node name="Part19" type="OmniLight3D" parent="."]
+position = Vector3(-0.8, 2.58, 0.57)
+light_color = Color(1.0,0.8157,0.5608,1)
+light_energy = 0.85
+omni_range = 2.84
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 22.0
+
+[node name="Part20" type="OmniLight3D" parent="."]
+position = Vector3(2.53, 2.58, 0.57)
+light_color = Color(1.0,0.8157,0.5608,1)
+light_energy = 0.85
+omni_range = 2.84
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 22.0
+
+[node name="Head" type="Label3D" parent="."]
+position = Vector3(0, 2.69, 0.122)
+pixel_size = 0.0026896551724137933
+font_size = 58
+outline_size = 0
+modulate = Color(0.9686,0.8941,0.7882,1)
+text = "З А Р Е Ч Ь Е      /      С П Р А В О Ч Н А Я       •       И Н Ф О Р М А Ц И Я"
+
+[node name="Part22" type="MeshInstance3D" parent="."]
+position = Vector3(-3.31, 1.474, 0.121)
+mesh = SubResource("s11")
+
+[node name="Part23" type="MeshInstance3D" parent="."]
+position = Vector3(-1.04, 1.474, 0.121)
+mesh = SubResource("s13")
+
+[node name="Part24" type="MeshInstance3D" parent="."]
+position = Vector3(2.26, 1.482, 0.127)
+mesh = SubResource("s15")
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(1.398, 2.214, 0.157)
+pixel_size = 0.00246551724137931
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "ЗНАЧКИ БЕРЕЖСКА"
+
+[node name="Count" type="Label3D" parent="."]
+position = Vector3(2.958, 2.214, 0.157)
+pixel_size = 0.0022758620689655173
+font_size = 58
+outline_size = 0
+modulate = Color(0.9686,0.8941,0.7882,1)
+text = "0 / 15"
+
+[node name="Name0" type="Label3D" parent="."]
+position = Vector3(0.973, 1.932, 0.154)
+pixel_size = 0.001913793103448276
+font_size = 58
+outline_size = 0
+modulate = Color(0.949,0.9059,0.7804,1)
+text = "Заводская"
+
+[node name="Part28" type="MeshInstance3D" parent="."]
+position = Vector3(2.123, 2.075, 0.154)
+mesh = SubResource("s17")
+
+[node name="Part29" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.932, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part30" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.932, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part31" type="Label3D" parent="."]
+position = Vector3(1.81, 1.932, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "1"
+
+[node name="Pin0" type="Sprite3D" parent="."]
+position = Vector3(1.81, 1.932, 0.187)
+texture = ExtResource("e2")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part33" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.932, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part34" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.932, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part35" type="Label3D" parent="."]
+position = Vector3(2.28, 1.932, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "2"
+
+[node name="Pin1" type="Sprite3D" parent="."]
+position = Vector3(2.28, 1.932, 0.187)
+texture = ExtResource("e3")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part37" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.932, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part38" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.932, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part39" type="Label3D" parent="."]
+position = Vector3(2.75, 1.932, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "3"
+
+[node name="Pin2" type="Sprite3D" parent="."]
+position = Vector3(2.75, 1.932, 0.187)
+texture = ExtResource("e4")
+pixel_size = 0.00087
+visible = false
+
+[node name="Name1" type="Label3D" parent="."]
+position = Vector3(0.973, 1.646, 0.154)
+pixel_size = 0.001913793103448276
+font_size = 58
+outline_size = 0
+modulate = Color(0.949,0.9059,0.7804,1)
+text = "Малахитовая"
+
+[node name="Part42" type="MeshInstance3D" parent="."]
+position = Vector3(2.123, 1.789, 0.154)
+mesh = SubResource("s17")
+
+[node name="Part43" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.646, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part44" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.646, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part45" type="Label3D" parent="."]
+position = Vector3(1.81, 1.646, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "4"
+
+[node name="Pin3" type="Sprite3D" parent="."]
+position = Vector3(1.81, 1.646, 0.187)
+texture = ExtResource("e5")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part47" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.646, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part48" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.646, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part49" type="Label3D" parent="."]
+position = Vector3(2.28, 1.646, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "5"
+
+[node name="Pin4" type="Sprite3D" parent="."]
+position = Vector3(2.28, 1.646, 0.187)
+texture = ExtResource("e6")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part51" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.646, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part52" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.646, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part53" type="Label3D" parent="."]
+position = Vector3(2.75, 1.646, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "6"
+
+[node name="Pin5" type="Sprite3D" parent="."]
+position = Vector3(2.75, 1.646, 0.187)
+texture = ExtResource("e7")
+pixel_size = 0.00087
+visible = false
+
+[node name="Name2" type="Label3D" parent="."]
+position = Vector3(0.973, 1.36, 0.154)
+pixel_size = 0.001913793103448276
+font_size = 58
+outline_size = 0
+modulate = Color(0.949,0.9059,0.7804,1)
+text = "Заречье"
+
+[node name="Part56" type="MeshInstance3D" parent="."]
+position = Vector3(2.123, 1.503, 0.154)
+mesh = SubResource("s17")
+
+[node name="Part57" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.36, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part58" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.36, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part59" type="Label3D" parent="."]
+position = Vector3(1.81, 1.36, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "7"
+
+[node name="Pin6" type="Sprite3D" parent="."]
+position = Vector3(1.81, 1.36, 0.187)
+texture = ExtResource("e8")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part61" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.36, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part62" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.36, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part63" type="Label3D" parent="."]
+position = Vector3(2.28, 1.36, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "8"
+
+[node name="Pin7" type="Sprite3D" parent="."]
+position = Vector3(2.28, 1.36, 0.187)
+texture = ExtResource("e9")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part65" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.36, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part66" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.36, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part67" type="Label3D" parent="."]
+position = Vector3(2.75, 1.36, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "9"
+
+[node name="Pin8" type="Sprite3D" parent="."]
+position = Vector3(2.75, 1.36, 0.187)
+texture = ExtResource("e10")
+pixel_size = 0.00087
+visible = false
+
+[node name="Name3" type="Label3D" parent="."]
+position = Vector3(0.973, 1.074, 0.154)
+pixel_size = 0.001913793103448276
+font_size = 58
+outline_size = 0
+modulate = Color(0.949,0.9059,0.7804,1)
+text = "Бассейн"
+
+[node name="Part70" type="MeshInstance3D" parent="."]
+position = Vector3(2.123, 1.217, 0.154)
+mesh = SubResource("s17")
+
+[node name="Part71" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.074, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part72" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 1.074, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part73" type="Label3D" parent="."]
+position = Vector3(1.81, 1.074, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "10"
+
+[node name="Pin9" type="Sprite3D" parent="."]
+position = Vector3(1.81, 1.074, 0.187)
+texture = ExtResource("e11")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part75" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.074, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part76" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 1.074, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part77" type="Label3D" parent="."]
+position = Vector3(2.28, 1.074, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "11"
+
+[node name="Pin10" type="Sprite3D" parent="."]
+position = Vector3(2.28, 1.074, 0.187)
+texture = ExtResource("e12")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part79" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.074, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part80" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 1.074, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part81" type="Label3D" parent="."]
+position = Vector3(2.75, 1.074, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "12"
+
+[node name="Pin11" type="Sprite3D" parent="."]
+position = Vector3(2.75, 1.074, 0.187)
+texture = ExtResource("e13")
+pixel_size = 0.00087
+visible = false
+
+[node name="Name4" type="Label3D" parent="."]
+position = Vector3(0.973, 0.788, 0.154)
+pixel_size = 0.001913793103448276
+font_size = 58
+outline_size = 0
+modulate = Color(0.949,0.9059,0.7804,1)
+text = "Площадь Мира"
+
+[node name="Part84" type="MeshInstance3D" parent="."]
+position = Vector3(2.123, 0.931, 0.154)
+mesh = SubResource("s17")
+
+[node name="Part85" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 0.788, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part86" type="MeshInstance3D" parent="."]
+position = Vector3(1.81, 0.788, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part87" type="Label3D" parent="."]
+position = Vector3(1.81, 0.788, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "13"
+
+[node name="Pin12" type="Sprite3D" parent="."]
+position = Vector3(1.81, 0.788, 0.187)
+texture = ExtResource("e14")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part89" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 0.788, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part90" type="MeshInstance3D" parent="."]
+position = Vector3(2.28, 0.788, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part91" type="Label3D" parent="."]
+position = Vector3(2.28, 0.788, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "14"
+
+[node name="Pin13" type="Sprite3D" parent="."]
+position = Vector3(2.28, 0.788, 0.187)
+texture = ExtResource("e15")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part93" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 0.788, 0.155)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s19")
+
+[node name="Part94" type="MeshInstance3D" parent="."]
+position = Vector3(2.75, 0.788, 0.17)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("s21")
+
+[node name="Part95" type="Label3D" parent="."]
+position = Vector3(2.75, 0.788, 0.184)
+pixel_size = 0.0011206896551724137
+font_size = 58
+outline_size = 0
+modulate = Color(0.5961,0.4902,0.3294,1)
+text = "15"
+
+[node name="Pin14" type="Sprite3D" parent="."]
+position = Vector3(2.75, 0.788, 0.187)
+texture = ExtResource("e16")
+pixel_size = 0.00087
+visible = false
+
+[node name="Part97" type="MeshInstance3D" parent="."]
+position = Vector3(3.585, 1.51, 0.157)
+mesh = SubResource("s23")
+
+[node name="Empty" type="Label3D" parent="."]
+position = Vector3(3.585, 1.51, 0.185)
+pixel_size = 0.0015344827586206895
+font_size = 58
+outline_size = 0
+modulate = Color(0.9294,0.7686,0.4392,1)
+text = "Золотой\nпроездной\nза 15 значков"
+
+[node name="Pass" type="MeshInstance3D" parent="."]
+position = Vector3(3.585, 1.51, 0.19)
+mesh = SubResource("s25")
+visible = false
+
+[node name="Stories" type="Label3D" parent="."]
+position = Vector3(3.58, 0.914, 0.173)
+pixel_size = 0.0014310344827586207
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8,0.7647,1)
+text = "Подсказки\nна обороте"
+
+[node name="Notice" type="Label3D" parent="."]
+position = Vector3(0, 2.68, -0.153)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002948275862068966
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "ПАМЯТНЫЕ ЗНАЧКИ       /       ИСТОРИИ БЕРЕЖСКА"
+
+[node name="Part102" type="Label3D" parent="."]
+position = Vector3(3.325, 2.302, -0.146)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002103448275862069
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "Заводская"
+
+[node name="Part103" type="Label3D" parent="."]
+position = Vector3(3.325, 2.027, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "01   Время смены"
+
+[node name="Caption0" type="Label3D" parent="."]
+position = Vector3(3.325, 1.836, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part105" type="Label3D" parent="."]
+position = Vector3(3.325, 1.535, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "02   Первый цех"
+
+[node name="Caption1" type="Label3D" parent="."]
+position = Vector3(3.325, 1.344, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part107" type="Label3D" parent="."]
+position = Vector3(3.325, 1.043, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "03   Контакт"
+
+[node name="Caption2" type="Label3D" parent="."]
+position = Vector3(3.325, 0.852, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part109" type="Label3D" parent="."]
+position = Vector3(1.66, 2.302, -0.146)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002103448275862069
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "Малахитовая"
+
+[node name="Part110" type="Label3D" parent="."]
+position = Vector3(1.66, 2.027, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "04   Подземный зал"
+
+[node name="Caption3" type="Label3D" parent="."]
+position = Vector3(1.66, 1.836, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part112" type="Label3D" parent="."]
+position = Vector3(1.66, 1.535, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "05   Друза"
+
+[node name="Caption4" type="Label3D" parent="."]
+position = Vector3(1.66, 1.344, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part114" type="Label3D" parent="."]
+position = Vector3(1.66, 1.043, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "06   Перевал"
+
+[node name="Caption5" type="Label3D" parent="."]
+position = Vector3(1.66, 0.852, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part116" type="Label3D" parent="."]
+position = Vector3(-0.005, 2.302, -0.146)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002103448275862069
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "Заречье"
+
+[node name="Part117" type="Label3D" parent="."]
+position = Vector3(-0.005, 2.027, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "07   Первый рейс"
+
+[node name="Caption6" type="Label3D" parent="."]
+position = Vector3(-0.005, 1.836, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part119" type="Label3D" parent="."]
+position = Vector3(-0.005, 1.535, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "08   Два берега"
+
+[node name="Caption7" type="Label3D" parent="."]
+position = Vector3(-0.005, 1.344, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part121" type="Label3D" parent="."]
+position = Vector3(-0.005, 1.043, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "09   Речной трамвай"
+
+[node name="Caption8" type="Label3D" parent="."]
+position = Vector3(-0.005, 0.852, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part123" type="Label3D" parent="."]
+position = Vector3(-1.67, 2.302, -0.146)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002103448275862069
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "Бассейн"
+
+[node name="Part124" type="Label3D" parent="."]
+position = Vector3(-1.67, 2.027, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "10   Волна"
+
+[node name="Caption9" type="Label3D" parent="."]
+position = Vector3(-1.67, 1.836, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part126" type="Label3D" parent="."]
+position = Vector3(-1.67, 1.535, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "11   Брызги"
+
+[node name="Caption10" type="Label3D" parent="."]
+position = Vector3(-1.67, 1.344, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part128" type="Label3D" parent="."]
+position = Vector3(-1.67, 1.043, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "12   Золотая рыбка"
+
+[node name="Caption11" type="Label3D" parent="."]
+position = Vector3(-1.67, 0.852, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part130" type="Label3D" parent="."]
+position = Vector3(-3.335, 2.302, -0.146)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.002103448275862069
+font_size = 58
+outline_size = 0
+modulate = Color(0.9608,0.7961,0.4667,1)
+text = "Площадь Мира"
+
+[node name="Part131" type="Label3D" parent="."]
+position = Vector3(-3.335, 2.027, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "13   Путеводная"
+
+[node name="Caption12" type="Label3D" parent="."]
+position = Vector3(-3.335, 1.836, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part133" type="Label3D" parent="."]
+position = Vector3(-3.335, 1.535, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "14   Голубь"
+
+[node name="Caption13" type="Label3D" parent="."]
+position = Vector3(-3.335, 1.344, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""
+
+[node name="Part135" type="Label3D" parent="."]
+position = Vector3(-3.335, 1.043, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0015172413793103448
+font_size = 58
+outline_size = 0
+modulate = Color(0.9765,0.9294,0.8549,1)
+text = "15   Шпиль"
+
+[node name="Caption14" type="Label3D" parent="."]
+position = Vector3(-3.335, 0.852, -0.149)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.0010344827586206897
+font_size = 58
+outline_size = 0
+modulate = Color(0.7059,0.8706,0.8706,1)
+text = ""

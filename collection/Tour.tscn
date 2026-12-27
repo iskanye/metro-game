@@ -1,0 +1,433 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://collection/Information.tscn" id="guide"]
+
+[ext_resource type="Texture2D" path="res://collection/pin00.svg" id="pin0"]
+
+[ext_resource type="Texture2D" path="res://collection/pin01.svg" id="pin1"]
+
+[ext_resource type="Texture2D" path="res://collection/pin02.svg" id="pin2"]
+
+[ext_resource type="Texture2D" path="res://collection/pin03.svg" id="pin3"]
+
+[ext_resource type="Texture2D" path="res://collection/pin04.svg" id="pin4"]
+
+[ext_resource type="Texture2D" path="res://collection/pin05.svg" id="pin5"]
+
+[ext_resource type="Texture2D" path="res://collection/pin06.svg" id="pin6"]
+
+[ext_resource type="Texture2D" path="res://collection/pin07.svg" id="pin7"]
+
+[ext_resource type="Texture2D" path="res://collection/pin08.svg" id="pin8"]
+
+[ext_resource type="Texture2D" path="res://collection/pin09.svg" id="pin9"]
+
+[ext_resource type="Texture2D" path="res://collection/pin10.svg" id="pin10"]
+
+[ext_resource type="Texture2D" path="res://collection/pin11.svg" id="pin11"]
+
+[ext_resource type="Texture2D" path="res://collection/pin12.svg" id="pin12"]
+
+[ext_resource type="Texture2D" path="res://collection/pin13.svg" id="pin13"]
+
+[ext_resource type="Texture2D" path="res://collection/pin14.svg" id="pin14"]
+
+[ext_resource type="Texture2D" path="res://collection/glint.svg" id="spark"]
+
+[ext_resource type="Script" path="res://collection/album.gd" id="album"]
+
+[ext_resource type="AudioStreamWAV" path="res://collection/clasp.wav" id="clasp"]
+
+[ext_resource type="AudioStreamWAV" path="res://collection/stamp.wav" id="stamp"]
+
+[node name="Tour" type="Node3D"]
+script = ExtResource("album")
+
+[node name="Badges" type="Node3D" parent="."]
+
+[node name="Badge00" type="Sprite3D" parent="Badges"]
+position = Vector3(-5088, 1.43, 6.97)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin0")
+metadata/title = "Время смены"
+metadata/hint = "Под часами у дальнего конца платформы."
+metadata/story = "По этим часам сверяли гудок второй смены.\nЧасы спешили ровно на минуту."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge00"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge00"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge01" type="Sprite3D" parent="Badges"]
+position = Vector3(-5067, 1.29, 25.58)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin1")
+metadata/title = "Первый цех"
+metadata/hint = "У ограды одного из двух больших роторов."
+metadata/story = "Из этого цеха вышли первые шесть моторов\nдля вагонов Бережска."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge01"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge01"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge02" type="Sprite3D" parent="Badges"]
+position = Vector3(-4997, 1.27, 28.14)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin2")
+metadata/title = "Контакт"
+metadata/hint = "На старом пульте диспетчера у окна."
+metadata/story = "На обороте нацарапано «Лида, встречай».\nПодписи нет. Только номер смены."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge02"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge02"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge03" type="Sprite3D" parent="Badges"]
+position = Vector3(-2480, 1.49, 6.69)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin3")
+metadata/title = "Подземный зал"
+metadata/hint = "На зелёной колонне у конца платформы."
+metadata/story = "В старых эскизах станция называлась «Грот».\nОт этого названия остались только значки."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge03"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge03"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge04" type="Sprite3D" parent="Badges"]
+position = Vector3(-2504, 1.01, 22.29)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin4")
+metadata/title = "Друза"
+metadata/hint = "У основания больших зелёных кристаллов."
+metadata/story = "Первый кристалл привезли с северного склона.\nЕго нашли, когда прокладывали тоннель."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge04"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge04"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge05" type="Sprite3D" parent="Badges"]
+position = Vector3(-2565, 1.27, 28.14)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin5")
+metadata/title = "Перевал"
+metadata/hint = "У витрины геолога в конце вестибюля."
+metadata/story = "Геолог рисовал горы на полях своей тетради.\nПо его рисунку и собрали мозаику."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge05"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge05"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge06" type="Sprite3D" parent="Badges"]
+position = Vector3(-32, 1.42, 8.48)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin6")
+metadata/title = "Первый рейс"
+metadata/hint = "На опоре навеса рядом с кабиной поезда."
+metadata/story = "В день открытия первый поезд остановился\nна мосту. Все вышли к окнам встречать рассвет."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge06"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge06"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge07" type="Sprite3D" parent="Badges"]
+position = Vector3(33, 1.51, 28.33)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin7")
+metadata/title = "Два берега"
+metadata/hint = "У красного автомата возле окон."
+metadata/story = "До постройки моста здесь работал паром.\nВ туман переправу находили по колоколу."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge07"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge07"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge08" type="Sprite3D" parent="Badges"]
+position = Vector3(-9, 1.27, 28.14)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin8")
+metadata/title = "Речной трамвай"
+metadata/hint = "На полке у модели теплохода."
+metadata/story = "По воскресеньям на верхней палубе продавали\nмороженое. Билет служил купоном на вафлю."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge08"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge08"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge09" type="Sprite3D" parent="Badges"]
+position = Vector3(2472, 1.0, 6.81)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin9")
+metadata/title = "Волна"
+metadata/hint = "Под экраном на колонне в конце платформы."
+metadata/story = "Волны на потолке повторяют линию берега,\nкоторую видно с телебашни."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge09"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge09"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge10" type="Sprite3D" parent="Badges"]
+position = Vector3(2494, 0.85, 21.32)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin10")
+metadata/title = "Брызги"
+metadata/hint = "На краю одного из двух фонтанов."
+metadata/story = "Первые струи запустили ночью. Их слушал\nтолько дежурный и его рыжий кот."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge10"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge10"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge11" type="Sprite3D" parent="Badges"]
+position = Vector3(2567, 1.27, 28.14)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin11")
+metadata/title = "Золотая рыбка"
+metadata/hint = "У аквариума в вестибюле."
+metadata/story = "В первый день работы дети дали рыбкам\nимена всех пяти станций."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge11"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge11"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge12" type="Sprite3D" parent="Badges"]
+position = Vector3(5088, 1.39, 6.91)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin12")
+metadata/title = "Путеводная"
+metadata/hint = "Под золотой звездой у края платформы."
+metadata/story = "Одну из звёзд отлили из старого ключа\nот первой кассы метро."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge12"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge12"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge13" type="Sprite3D" parent="Badges"]
+position = Vector3(5040, 1.24, 19.41)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin13")
+metadata/title = "Голубь"
+metadata/hint = "У среднего окошка старых касс."
+metadata/story = "Кассирша складывала голубей из билетов.\nОдного до сих пор хранят под стеклом."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge13"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge13"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Badge14" type="Sprite3D" parent="Badges"]
+position = Vector3(5007, 1.27, 28.14)
+pixel_size = 0.0015
+billboard = 1
+texture = ExtResource("pin14")
+metadata/title = "Шпиль"
+metadata/hint = "На полке у макета высотного дома."
+metadata/story = "Из окна на последнем этаже видно всю линию.\nНа крыше каждый вечер зажигают маяк."
+
+[node name="Glint" type="Sprite3D" parent="Badges/Badge14"]
+position = Vector3(0, 0.174, 0)
+pixel_size = 0.00165
+billboard = 1
+render_priority = 2
+texture = ExtResource("spark")
+
+[node name="Glow" type="OmniLight3D" parent="Badges/Badge14"]
+light_color = Color(1, 0.675, 0.273, 1)
+light_energy = 1.0
+omni_range = 1.25
+omni_attenuation = 0.57
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 4.0
+
+[node name="Clasp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("clasp")
+volume_db = -10.0
+
+[node name="Stamp" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stamp")
+volume_db = -8.0
+
+[node name="Information" parent="." instance=ExtResource("guide")]
+position = Vector3(-45, 0, 12.59)
+rotation = Vector3(0, 3.14159265, 0)

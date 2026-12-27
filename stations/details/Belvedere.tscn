@@ -1,0 +1,370 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStreamOggVorbis" path="res://stations/details/Chime.ogg" id="fx"]
+
+[ext_resource type="Script" path="res://stations/details/exhibit.gd" id="interactive"]
+
+[ext_resource type="Texture2D" path="res://surfaces/marble_01.jpg" id="e0"]
+
+[ext_resource type="Shader" path="res://contact.gdshader" id="e1"]
+
+[ext_resource type="PackedScene" path="res://stations/details/ClockTower.glb" id="e2"]
+
+[ext_resource type="PackedScene" path="res://models/Star.glb" id="e3"]
+
+[sub_resource type="StandardMaterial3D" id="s0"]
+albedo_color = Color(0.6235,0.2745,0.2549,1)
+roughness = 0.77
+albedo_texture = ExtResource("e0")
+uv1_triplanar = true
+uv1_scale = Vector3(0.276, 0.276, 0.276)
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="s1"]
+material = SubResource("s0")
+size = Vector3(3.376, 0.936, 0.913)
+
+[sub_resource type="StandardMaterial3D" id="s2"]
+albedo_color = Color(0.1529,0.1451,0.1922,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s3"]
+material = SubResource("s2")
+size = Vector3(3.506, 0.213, 1.012)
+
+[sub_resource type="StandardMaterial3D" id="s4"]
+albedo_color = Color(0.8,0.6235,0.3176,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s5"]
+material = SubResource("s4")
+size = Vector3(3.62, 0.178, 1.223)
+
+[sub_resource type="StandardMaterial3D" id="s6"]
+albedo_color = Color(0.8706,0.8235,0.6784,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s7"]
+material = SubResource("s6")
+size = Vector3(3.64, 0.024, 1.23)
+
+[sub_resource type="StandardMaterial3D" id="s8"]
+albedo_color = Color(1.0,0.7333,0.4039,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="s9"]
+material = SubResource("s8")
+size = Vector3(3.64, 0.025, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="s10"]
+albedo_color = Color(0.0784,0.1255,0.1686,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s11"]
+material = SubResource("s10")
+size = Vector3(2.978, 0.497, 0.072)
+
+[sub_resource type="StandardMaterial3D" id="s12"]
+albedo_color = Color(0.7529,0.6078,0.3882,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="s13"]
+material = SubResource("s12")
+size = Vector3(2.852, 0.011, 0.013)
+
+[sub_resource type="BoxMesh" id="s14"]
+material = SubResource("s4")
+size = Vector3(0.043, 0.66, 0.03)
+
+[sub_resource type="BoxMesh" id="s15"]
+material = SubResource("s4")
+size = Vector3(0.047, 0.655, 0.038)
+
+[sub_resource type="ShaderMaterial" id="s16"]
+shader = ExtResource("e1")
+
+[sub_resource type="PlaneMesh" id="s17"]
+material = SubResource("s16")
+size = Vector2(5.63,2.88)
+
+[sub_resource type="BoxShape3D" id="s18"]
+size = Vector3(3.58, 1.64, 1.277)
+
+[sub_resource type="StandardMaterial3D" id="s19"]
+albedo_color = Color(0.3294,0.2549,0.1961,1)
+roughness = 0.77
+
+[sub_resource type="CylinderMesh" id="s20"]
+material = SubResource("s19")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.144
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s21"]
+albedo_color = Color(0.2314,0.4039,0.2471,1)
+roughness = 0.77
+
+[sub_resource type="CylinderMesh" id="s22"]
+material = SubResource("s21")
+top_radius = 0.006
+bottom_radius = 0.067
+height = 0.241
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s23"]
+albedo_color = Color(0.2078,0.2,0.251,1)
+roughness = 0.77
+
+[sub_resource type="CylinderMesh" id="s24"]
+material = SubResource("s23")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.378
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="s25"]
+albedo_color = Color(1.0,0.8902,0.6392,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="s26"]
+radius = 0.04
+height = 0.1
+radial_segments = 12
+rings = 6
+material = SubResource("s25")
+
+[node name="Belvedere" type="Node3D" groups=["exhibits"]]
+script = ExtResource("interactive")
+action_text = "Послушать бой часов"
+
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.468, 0)
+mesh = SubResource("s1")
+
+[node name="Part3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.114, 0)
+mesh = SubResource("s3")
+
+[node name="Part4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.965, 0.193)
+mesh = SubResource("s5")
+
+[node name="Part5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.058, 0.229)
+mesh = SubResource("s7")
+
+[node name="Part6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.041, 0.851)
+mesh = SubResource("s9")
+
+[node name="Part7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.565, 0.467)
+mesh = SubResource("s11")
+
+[node name="Part8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.337, 0.515)
+mesh = SubResource("s13")
+
+[node name="Part9" type="Label3D" parent="."]
+position = Vector3(0, 0.66, 0.517)
+pixel_size = 0.00251
+font_size = 44
+outline_size = 2
+modulate = Color(1.0,0.8667,0.6392,1)
+text = "ДОМ С ЧАСАМИ"
+
+[node name="Part10" type="Label3D" parent="."]
+position = Vector3(0, 0.465, 0.517)
+pixel_size = 0.00198
+font_size = 44
+outline_size = 2
+modulate = Color(0.9137,0.8471,0.7216,1)
+text = "Проект городской ратуши"
+
+[node name="Part11" type="MeshInstance3D" parent="."]
+position = Vector3(-1.554, 0.581, 0.467)
+mesh = SubResource("s14")
+
+[node name="Part12" type="MeshInstance3D" parent="."]
+position = Vector3(-1.61, 0.562, -0.467)
+mesh = SubResource("s15")
+
+[node name="Part13" type="MeshInstance3D" parent="."]
+position = Vector3(1.554, 0.581, 0.467)
+mesh = SubResource("s14")
+
+[node name="Part14" type="MeshInstance3D" parent="."]
+position = Vector3(1.61, 0.562, -0.467)
+mesh = SubResource("s15")
+
+[node name="Part15" type="Label3D" parent="."]
+position = Vector3(0, 0.618, -0.469)
+rotation = Vector3(0, 3.14159, 0)
+pixel_size = 0.00282
+font_size = 44
+outline_size = 2
+modulate = Color(1.0,0.9529,0.8314,1)
+text = "ДОМ С ЧАСАМИ"
+
+[node name="Part16" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.023, 0.19)
+mesh = SubResource("s17")
+
+[node name="StandCollision" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.82, 0.162)
+
+
+[node name="Solid" type="CollisionShape3D" parent="StandCollision"]
+shape = SubResource("s18")
+
+[node name="Part19" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.46, 1.302)
+light_color = Color(1.0,0.7333,0.4039,1)
+light_energy = 1.58
+omni_range = 4.815
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 22.0
+
+[node name="Part20" instance=ExtResource("e2") parent="."]
+position = Vector3(0, 1.072, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Crown" instance=ExtResource("e3") parent="."]
+position = Vector3(0, 2.921, 0)
+scale = Vector3(0.14,0.14,0.14)
+
+[node name="Part22" type="MeshInstance3D" parent="."]
+position = Vector3(-0.438, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part23" type="MeshInstance3D" parent="."]
+position = Vector3(-0.438, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part24" type="MeshInstance3D" parent="."]
+position = Vector3(-0.685, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part25" type="MeshInstance3D" parent="."]
+position = Vector3(-0.685, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part26" type="MeshInstance3D" parent="."]
+position = Vector3(-0.932, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part27" type="MeshInstance3D" parent="."]
+position = Vector3(-0.932, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part28" type="MeshInstance3D" parent="."]
+position = Vector3(-1.179, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part29" type="MeshInstance3D" parent="."]
+position = Vector3(-1.179, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part30" type="MeshInstance3D" parent="."]
+position = Vector3(-1.426, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part31" type="MeshInstance3D" parent="."]
+position = Vector3(-1.426, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part32" type="MeshInstance3D" parent="."]
+position = Vector3(-0.213, 1.259, 0.384)
+mesh = SubResource("s24")
+
+[node name="Part33" type="MeshInstance3D" parent="."]
+position = Vector3(-0.213, 1.476, 0.384)
+mesh = SubResource("s26")
+
+[node name="Part34" type="MeshInstance3D" parent="."]
+position = Vector3(-0.465, 1.259, 0.384)
+mesh = SubResource("s24")
+
+[node name="Part35" type="MeshInstance3D" parent="."]
+position = Vector3(-0.465, 1.476, 0.384)
+mesh = SubResource("s26")
+
+[node name="Part36" type="MeshInstance3D" parent="."]
+position = Vector3(0.438, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part37" type="MeshInstance3D" parent="."]
+position = Vector3(0.438, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part38" type="MeshInstance3D" parent="."]
+position = Vector3(0.685, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part39" type="MeshInstance3D" parent="."]
+position = Vector3(0.685, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part40" type="MeshInstance3D" parent="."]
+position = Vector3(0.932, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part41" type="MeshInstance3D" parent="."]
+position = Vector3(0.932, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part42" type="MeshInstance3D" parent="."]
+position = Vector3(1.179, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part43" type="MeshInstance3D" parent="."]
+position = Vector3(1.179, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part44" type="MeshInstance3D" parent="."]
+position = Vector3(1.426, 1.142, 0.324)
+mesh = SubResource("s20")
+
+[node name="Part45" type="MeshInstance3D" parent="."]
+position = Vector3(1.426, 1.294, 0.324)
+mesh = SubResource("s22")
+
+[node name="Part46" type="MeshInstance3D" parent="."]
+position = Vector3(0.213, 1.259, 0.384)
+mesh = SubResource("s24")
+
+[node name="Part47" type="MeshInstance3D" parent="."]
+position = Vector3(0.213, 1.476, 0.384)
+mesh = SubResource("s26")
+
+[node name="Part48" type="MeshInstance3D" parent="."]
+position = Vector3(0.465, 1.259, 0.384)
+mesh = SubResource("s24")
+
+[node name="Part49" type="MeshInstance3D" parent="."]
+position = Vector3(0.465, 1.476, 0.384)
+mesh = SubResource("s26")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.65, 0.5)
+stream = ExtResource("fx")
+max_distance = 15.0
+unit_size = 3.0
+volume_db = -11.0
+max_db = -8.0
+
+[node name="Flare" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.91, 0.45)
+light_color = Color(1, 0.71, 0.27, 1)
+light_energy = 0.0
+omni_range = 2.4
+omni_attenuation = 0.7

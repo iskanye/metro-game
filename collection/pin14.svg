@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+ <defs>
+ <linearGradient id="brass" x1="0" x2="0.35" y1="0" y2="1"><stop stop-color="#fffdd5"/><stop offset=".34" stop-color="#efae55"/><stop offset=".63" stop-color="#9f6128"/><stop offset=".9" stop-color="#ffde8a"/><stop offset="1" stop-color="#af7936"/></linearGradient>
+ <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#96263c"/><stop offset="1" stop-color="#56162f"/></linearGradient></defs>
+ <circle cx="64" cy="64" r="62" fill="#593824"/><circle cx="64" cy="63" r="61" fill="url(#brass)"/>
+ <circle cx="64" cy="63" r="55" fill="url(#enamel)" stroke="#4b291f" stroke-width="2"/>
+ <circle cx="64" cy="63" r="49" fill="none" stroke="#e9b869" stroke-width="1.2"/>
+ <path fill="#f3c26b" d="M15 66L10 62L15 58L20 62ZM113 66L108 62L113 58L118 62Z"/>
+ <g transform="translate(9 5) scale(.86)" fill="#ffdfa1"><path d="M34 92V67H47V48H57V35H62V24H66V35H71V48H81V67H94V92Z"/><path d="M53 56V84M64 42V84M75 56V84" stroke="#a93934" stroke-width="4"/></g>
+ <path d="M48 110L53 97H56L64 105L72 97H75L80 110H73L70 105L64 112L58 105L55 110Z" fill="#ffdf92"/>
+ <path d="M25 35Q57 -3 101 29L68 33Z" fill="#fff" opacity=".14"/>
+ </svg>

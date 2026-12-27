@@ -1,0 +1,24 @@
+# Godot editor and local export state
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+*.pck
+*.app/
+build/
+dist/
+
+# Local tools and saves
+.DS_Store
+.venv/
+__pycache__/
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+berezhsk_album.cfg*
+
+# Unused poster drafts, also excluded by export_presets.cfg
+/art/ad[0-9]*.png
+/art/ad[0-9]*.png.import

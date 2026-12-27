@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.jpeg binary
+*.jpg binary
+*.ogg binary
+*.png binary
+*.wav binary
+*.gd linguist-language=GDScript
+*.import linguist-generated=true
+*.uid linguist-generated=true

@@ -1,0 +1,129 @@
+extends Node3D
+
+const TOTAL := 15
+const COMPLETE := (1 << TOTAL) - 1
+const PER_STOP := 3
+const SAVE := "user://berezhsk_album.cfg"
+
+var save_path := SAVE
+var mask := 0
+var unsaved := false
+var time := 0.0
+var retry_delay := 0.0
+
+@onready var game = get_parent()
+@onready var badges := $Badges.get_children()
+
+
+func _ready() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(save_path) == OK:
+		var value = cfg.get_value("album", "pins", 0)
+		if typeof(value) == TYPE_INT and value >= 0 and value <= COMPLETE:
+			mask = value
+	refresh()
+
+
+func refresh() -> void:
+	for i in badges.size():
+		var found := has_pin(i)
+		badges[i].visible = not found
+		$Information.get_node("Pin%d" % i).visible = found
+		$Information.get_node("Caption%d" % i).text = badges[i].get_meta(
+			"story" if found else "hint"
+		)
+	$Information/Count.text = "%d / 15" % count()
+	$Information/Pass.visible = full()
+	$Information/Empty.visible = not full()
+
+
+func save() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("album", "pins", mask)
+	var tmp := save_path + ".new"
+	unsaved = cfg.save(tmp) != OK or DirAccess.rename_absolute(tmp, save_path) != OK
+	if unsaved:
+		retry_delay = 10.0
+		push_warning("Не удалось сохранить альбом.")
+
+
+func retry_save() -> void:
+	if unsaved:
+		save()
+
+
+func _exit_tree() -> void:
+	retry_save()
+
+
+func has_pin(i: int) -> bool:
+	return (mask & (1 << i)) != 0
+
+
+func count(station := -1) -> int:
+	var total := 0
+	for i in TOTAL:
+		if has_pin(i) and (station < 0 or i / PER_STOP == station):
+			total += 1
+	return total
+
+
+func full() -> bool:
+	return mask == COMPLETE
+
+
+func target() -> int:
+	if game.riding != null or game.track >= 0 or game.seated:
+		return -1
+	var eye: Camera3D = game.eyes
+	for n in PER_STOP:
+		var i: int = game.station * PER_STOP + n
+		if has_pin(i):
+			continue
+		var point: Vector3 = badges[i].global_position
+		var diff := point - eye.global_position
+		if diff.length_squared() > 5.29:
+			continue
+		if diff.length_squared() > 0.61 and -eye.global_basis.z.dot(diff.normalized()) < 0.52:
+			continue
+		var query := PhysicsRayQueryParameters3D.create(
+			eye.global_position, point, 1, [game.walker.get_rid()]
+		)
+		if eye.get_world_3d().direct_space_state.intersect_ray(query).is_empty():
+			return i
+	return -1
+
+
+func collect() -> bool:
+	var i := target()
+	if i < 0:
+		return false
+	mask |= 1 << i
+	badges[i].hide()
+	save()
+	refresh()
+	if full():
+		$Stamp.play()
+	else:
+		$Clasp.pitch_scale = 0.91 + 0.085 * (i % 3)
+		$Clasp.play()
+	return true
+
+
+func _physics_process(dt: float) -> void:
+	if get_tree().paused:
+		return
+	if unsaved:
+		retry_delay -= dt
+		if retry_delay <= 0.0:
+			retry_delay = 10.0
+			retry_save()
+	time += dt
+	for n in PER_STOP:
+		var i: int = game.station * PER_STOP + n
+		if has_pin(i):
+			continue
+		var shine := pow(maxf(0.0, sin(time * 2.95 + i)), 4.0)
+		var pin: Sprite3D = badges[i]
+		pin.get_node("Glint").modulate.a = 0.24 + 0.76 * shine
+		pin.get_node("Glow").light_energy = 0.69 + 0.85 * shine
