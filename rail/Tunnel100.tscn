@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Tunnel20.tscn" id="lining"]
+[ext_resource type="PackedScene" path="res://rail/TunnelLamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://rail/Track100.tscn" id="track"]
+
+[ext_resource type="Texture2D" path="res://art/iron.png" id="iron"]
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.2588,0.3216,0.3255,1)
+roughness = 0.77
+albedo_texture = ExtResource("iron")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+
+[sub_resource type="BoxMesh" id="Cabinet"]
+material = SubResource("Iron")
+size = Vector3(1.7, 0.86, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.2902,1.0,0.5647,1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Indicator"]
+material = SubResource("Green")
+size = Vector3(0.18, 0.18, 0.22)
+
+[node name="Tunnel100" type="Node3D"]
+
+[node name="Track" parent="." instance=ExtResource("track")]
+
+[node name="Trim" type="Node3D" parent="."]
+
+[node name="Bay0" parent="Trim" instance=ExtResource("lining")]
+position = Vector3(-40, 0, 0)
+
+[node name="Lamp" parent="Trim/Bay0" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, -2.31)
+
+[node name="Bay1" parent="Trim" instance=ExtResource("lining")]
+position = Vector3(-20, 0, 0)
+
+[node name="Lamp" parent="Trim/Bay1" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, 2.31)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Bay2" parent="Trim" instance=ExtResource("lining")]
+position = Vector3(0, 0, 0)
+
+[node name="Lamp" parent="Trim/Bay2" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, -2.31)
+
+[node name="Cabinet" type="MeshInstance3D" parent="Trim/Bay2"]
+position = Vector3(7, 1.32, -2.79)
+mesh = SubResource("Cabinet")
+
+[node name="Signal" type="MeshInstance3D" parent="Trim/Bay2"]
+position = Vector3(6.43, 1.52, -2.63)
+mesh = SubResource("Indicator")
+
+[node name="Bay3" parent="Trim" instance=ExtResource("lining")]
+position = Vector3(20, 0, 0)
+
+[node name="Lamp" parent="Trim/Bay3" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, 2.31)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Bay4" parent="Trim" instance=ExtResource("lining")]
+position = Vector3(40, 0, 0)
+
+[node name="Lamp" parent="Trim/Bay4" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, -2.31)

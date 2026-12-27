@@ -54,7 +54,7 @@ func update_mix(dt: float, walker: Walker) -> void:
 			level = 0.19 if walker.riding else 0.42
 			if i == 2:
 				level *= 0.56
-			if walker.position.z > 15.0 or walker.stair != 0:
+			if walker.local_z() > 15.0 or walker.stair != 0:
 				level *= 0.58
 			if distance > 60:
 				level *= 0.45

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://art/manual.png" id="e0"]
 
-[ext_resource type="Texture2D" path="res://art/network.png" id="e1"]
+[ext_resource type="Texture2D" path="res://art/Berezhsk.svg" id="e1"]
 
 [ext_resource type="Texture2D" path="res://collection/pin00.svg" id="e2"]
 
@@ -264,7 +264,7 @@ text = "З А Р Е Ч Ь Е      /      С П Р А В О Ч Н А Я       •
 position = Vector3(-3.31, 1.474, 0.121)
 mesh = SubResource("s11")
 
-[node name="Part23" type="MeshInstance3D" parent="."]
+[node name="RouteMap" type="MeshInstance3D" parent="."]
 position = Vector3(-1.04, 1.474, 0.121)
 mesh = SubResource("s13")
 

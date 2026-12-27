@@ -150,35 +150,35 @@ shape = SubResource("s2")
 position = Vector3(10, 0, 0)
 mesh = SubResource("s4")
 
-[node name="Cab0" type="Node3D" parent="."]
-position = Vector3(-30, 0, 0)
+[node name="Cab" type="Node3D" parent="Car0"]
+position = Vector3(-10, 0, 0)
 rotation = Vector3(0, -1.5708, 0)
 
 
-[node name="Part20" type="MeshInstance3D" parent="Cab0"]
+[node name="Part20" type="MeshInstance3D" parent="Car0/Cab"]
 position = Vector3(0, 1.2, 0)
 mesh = SubResource("s6")
 
-[node name="Part21" type="StaticBody3D" parent="Cab0"]
+[node name="Part21" type="StaticBody3D" parent="Car0/Cab"]
 position = Vector3(0, 1.2, 0.55)
 
 
-[node name="Solid" type="CollisionShape3D" parent="Cab0/Part21"]
+[node name="Solid" type="CollisionShape3D" parent="Car0/Cab/Part21"]
 shape = SubResource("s7")
 
-[node name="Part23" instance=ExtResource("e2") parent="Cab0"]
+[node name="Part23" instance=ExtResource("e2") parent="Car0/Cab"]
 position = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part24" type="MeshInstance3D" parent="Cab0"]
+[node name="Part24" type="MeshInstance3D" parent="Car0/Cab"]
 position = Vector3(0, 2.285, 1.197)
 mesh = SubResource("s9")
 
-[node name="Part25" type="MeshInstance3D" parent="Cab0"]
+[node name="Part25" type="MeshInstance3D" parent="Car0/Cab"]
 position = Vector3(0, 0.851, 1.212)
 mesh = SubResource("s11")
 
-[node name="Part26" type="OmniLight3D" parent="Cab0"]
+[node name="Part26" type="OmniLight3D" parent="Car0/Cab"]
 position = Vector3(0, 0.45, 1.65)
 light_color = Color(1.0,0.8549,0.6039,1)
 light_energy = 1
@@ -188,31 +188,31 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="Cab2" type="Node3D" parent="."]
-position = Vector3(30, 0, 0)
+[node name="Cab" type="Node3D" parent="Car2"]
+position = Vector3(10, 0, 0)
 rotation = Vector3(0, 1.5708, 0)
 
 
-[node name="Part28" type="MeshInstance3D" parent="Cab2"]
+[node name="Part28" type="MeshInstance3D" parent="Car2/Cab"]
 position = Vector3(0, 1.2, 0)
 mesh = SubResource("s6")
 
-[node name="Part29" type="StaticBody3D" parent="Cab2"]
+[node name="Part29" type="StaticBody3D" parent="Car2/Cab"]
 position = Vector3(0, 1.2, 0.55)
 
 
-[node name="Solid" type="CollisionShape3D" parent="Cab2/Part29"]
+[node name="Solid" type="CollisionShape3D" parent="Car2/Cab/Part29"]
 shape = SubResource("s7")
 
-[node name="Part31" instance=ExtResource("liner") parent="Cab2"]
+[node name="Part31" instance=ExtResource("liner") parent="Car2/Cab"]
 position = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part32" type="MeshInstance3D" parent="Cab2"]
+[node name="Part32" type="MeshInstance3D" parent="Car2/Cab"]
 position = Vector3(0, 2.285, 1.197)
 mesh = SubResource("s9")
 
-[node name="Part33" type="Label3D" parent="Cab2"]
+[node name="Part33" type="Label3D" parent="Car2/Cab"]
 position = Vector3(0, 0.851, 1.212)
 text = "0478"
 font_size = 56
@@ -220,7 +220,7 @@ pixel_size = 0.0036
 modulate = Color(0.7,0.95,1,1)
 outline_size = 0
 
-[node name="Part34" type="OmniLight3D" parent="Cab2"]
+[node name="Part34" type="OmniLight3D" parent="Car2/Cab"]
 position = Vector3(0, 0.45, 1.65)
 light_color = Color(1.0,0.8549,0.6039,1)
 light_energy = 1
@@ -230,20 +230,20 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="MapFrame" type="MeshInstance3D" parent="Cab0"]
+[node name="MapFrame" type="MeshInstance3D" parent="Car0/Cab"]
 position = Vector3(0, 1.504, -0.206)
 mesh = SubResource("MapFrame")
 
-[node name="EndMap" type="MeshInstance3D" parent="Cab0" groups=["route_maps"]]
+[node name="EndMap" type="MeshInstance3D" parent="Car0/Cab" groups=["route_maps"]]
 position = Vector3(0, 1.504, -0.29)
 rotation = Vector3(0, 3.141593, 0)
 mesh = SubResource("map")
 
-[node name="MapFrame" type="MeshInstance3D" parent="Cab2"]
+[node name="MapFrame" type="MeshInstance3D" parent="Car2/Cab"]
 position = Vector3(0, 1.504, -0.206)
 mesh = SubResource("MapFrame")
 
-[node name="EndMap" type="MeshInstance3D" parent="Cab2" groups=["route_maps"]]
+[node name="EndMap" type="MeshInstance3D" parent="Car2/Cab" groups=["route_maps"]]
 position = Vector3(0, 1.504, -0.29)
 rotation = Vector3(0, 3.141593, 0)
 mesh = SubResource("map")

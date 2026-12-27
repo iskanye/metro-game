@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/iron.png" id="iron"]
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.1255, 0.149, 0.2, 1)
+roughness = 0.77
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.34, 0.36, 0.4, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="Ceiling"]
+material = SubResource("Iron")
+size = Vector3(20, 0.32, 6)
+
+[sub_resource type="BoxMesh" id="Walkway"]
+material = SubResource("Stone")
+size = Vector3(20, 0.28, 6)
+
+[sub_resource type="CylinderMesh" id="Pipe"]
+material = SubResource("Iron")
+top_radius = 0.063
+bottom_radius = 0.063
+height = 20
+radial_segments = 12
+rings = 0
+
+[sub_resource type="BoxMesh" id="Rib"]
+material = SubResource("Iron")
+size = Vector3(0.23, 7, 0.22)
+
+[sub_resource type="BoxMesh" id="Lintel"]
+material = SubResource("Stone")
+size = Vector3(0.5, 1.44, 6.16)
+
+[sub_resource type="BoxMesh" id="Jamb"]
+material = SubResource("Stone")
+size = Vector3(0.46, 4.9, 0.56)
+
+[sub_resource type="PrismMesh" id="Haunch"]
+material = SubResource("Stone")
+left_to_right = 0.0
+size = Vector3(1.4, 1.4, 0.46)
+
+[sub_resource type="PrismMesh" id="Sill"]
+material = SubResource("Stone")
+left_to_right = 0.0
+size = Vector3(0.8, 0.8, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="Cabinet"]
+albedo_color = Color(0.2588, 0.3216, 0.3255, 1)
+roughness = 0.77
+albedo_texture = ExtResource("iron")
+uv1_triplanar = true
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+
+[sub_resource type="BoxMesh" id="Panel"]
+material = SubResource("Cabinet")
+size = Vector3(2.22, 3, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.2902, 1.0, 0.5647, 1)
+roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Signal"]
+material = SubResource("Green")
+size = Vector3(0.18, 0.18, 0.22)
+
+[node name="Chamber" type="Node3D"]
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5, 0)
+mesh = SubResource("Ceiling")
+
+[node name="Walkway" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.3, 0)
+mesh = SubResource("Walkway")
+
+[node name="Cabinet" type="MeshInstance3D" parent="."]
+position = Vector3(7, 1.3, -2.61)
+mesh = SubResource("Panel")
+
+[node name="Signal" type="MeshInstance3D" parent="."]
+position = Vector3(5, 2, -2.48)
+mesh = SubResource("Signal")
+
+[node name="NorthFeed" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.8, -2.7)
+rotation = Vector3(0, 0, 1.57079633)
+mesh = SubResource("Pipe")
+
+[node name="SouthFeed" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.8, 2.7)
+rotation = Vector3(0, 0, 1.57079633)
+mesh = SubResource("Pipe")
+
+[node name="LowerCable" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 2.7)
+rotation = Vector3(0, 0, 1.57079633)
+mesh = SubResource("Pipe")
+
+[node name="UpperCable" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.46, 2.7)
+rotation = Vector3(0, 0, 1.57079633)
+mesh = SubResource("Pipe")
+
+[node name="NorthRib0" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 2, -2.77)
+mesh = SubResource("Rib")
+
+[node name="SouthRib0" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 2, 2.77)
+mesh = SubResource("Rib")
+
+[node name="NorthRib1" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 2, -2.77)
+mesh = SubResource("Rib")
+
+[node name="SouthRib1" type="MeshInstance3D" parent="."]
+position = Vector3(-3, 2, 2.77)
+mesh = SubResource("Rib")
+
+[node name="NorthRib2" type="MeshInstance3D" parent="."]
+position = Vector3(2, 2, -2.77)
+mesh = SubResource("Rib")
+
+[node name="SouthRib2" type="MeshInstance3D" parent="."]
+position = Vector3(2, 2, 2.77)
+mesh = SubResource("Rib")
+
+[node name="NorthRib3" type="MeshInstance3D" parent="."]
+position = Vector3(7, 2, -2.77)
+mesh = SubResource("Rib")
+
+[node name="SouthRib3" type="MeshInstance3D" parent="."]
+position = Vector3(7, 2, 2.77)
+mesh = SubResource("Rib")
+
+[node name="WestPortal" type="Node3D" parent="."]
+position = Vector3(-10, 0, 0)
+
+[node name="Lintel" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, 4.26, 0)
+mesh = SubResource("Lintel")
+
+[node name="NorthJamb" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, 1.09, -2.8)
+mesh = SubResource("Jamb")
+
+[node name="NorthHaunch" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, 2.84, -1.82)
+rotation = Vector3(3.14159265, -1.57079633, 0)
+mesh = SubResource("Haunch")
+
+[node name="NorthSill" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, -1.05, -2.12)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("Sill")
+
+[node name="SouthJamb" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, 1.09, 2.8)
+mesh = SubResource("Jamb")
+
+[node name="SouthHaunch" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, 2.84, 1.82)
+rotation = Vector3(3.14159265, 1.57079633, 0)
+mesh = SubResource("Haunch")
+
+[node name="SouthSill" type="MeshInstance3D" parent="WestPortal"]
+position = Vector3(0, -1.05, 2.12)
+rotation = Vector3(0, 1.57079633, 0)
+mesh = SubResource("Sill")
+
+[node name="EastPortal" type="Node3D" parent="."]
+position = Vector3(10, 0, 0)
+
+[node name="Lintel" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, 4.26, 0)
+mesh = SubResource("Lintel")
+
+[node name="NorthJamb" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, 1.09, -2.8)
+mesh = SubResource("Jamb")
+
+[node name="NorthHaunch" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, 2.84, -1.82)
+rotation = Vector3(3.14159265, -1.57079633, 0)
+mesh = SubResource("Haunch")
+
+[node name="NorthSill" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, -1.05, -2.12)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("Sill")
+
+[node name="SouthJamb" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, 1.09, 2.8)
+mesh = SubResource("Jamb")
+
+[node name="SouthHaunch" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, 2.84, 1.82)
+rotation = Vector3(3.14159265, 1.57079633, 0)
+mesh = SubResource("Haunch")
+
+[node name="SouthSill" type="MeshInstance3D" parent="EastPortal"]
+position = Vector3(0, -1.05, 2.12)
+rotation = Vector3(0, 1.57079633, 0)
+mesh = SubResource("Sill")

@@ -9,6 +9,7 @@ var clock := 0.0
 var last_visible := INF
 var update_timer := 0.0
 
+@onready var sections := get_tree().get_nodes_in_group("line_sections")
 @onready var walker: Walker = $Walker
 @onready var trains: Array[Train] = [$East, $West]
 @onready var audio: Soundscape = $Audio
@@ -23,8 +24,9 @@ func update_view() -> void:
 	var here := walker.position.x
 	if absf(here - last_visible) > 15.0:
 		last_visible = here
-		for section in $Line.get_children():
+		for section in sections:
 			section.visible = absf(here - section.position.x) < 310
+		$Line/Bridge.visible = absf(here - $Line/Bridge.position.x) < 450
 
 
 func pause_game(value: bool) -> void:
@@ -55,12 +57,13 @@ func run_line(dt: float) -> void:
 	walker.station = Route.nearest_station(walker.position.x)
 	update_timer -= dt
 	for car in trains:
-		var before: Transform3D = car.global_transform
+		var coach := car.carriage_at(walker.position) if walker.riding == car else car
+		var before := coach.global_transform
 		var was_open: bool = car.boarding
 		car.tick(clock, walker.station, walker.position.x, walker.riding)
 		if update_timer <= 0:
 			car.update_boards(clock, walker.station)
-		walker.follow_train(car, before, was_open)
+		walker.follow_train(car, coach, before, was_open)
 	if update_timer <= 0:
 		update_timer = 0.24
 	update_view()

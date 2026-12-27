@@ -34,13 +34,14 @@ var warning_event := ""
 var speed := 0.0
 var boards: Array[Node] = []
 
+@onready var cars: Array[Node3D] = [$Train/Car0, $Train/Car1, $Train/Car2]
 @onready var direction := 1 if line == 0 else -1
 
 
 func _ready() -> void:
 	$Roll.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	$Roll.stream.loop_end = int($Roll.stream.get_length() * $Roll.stream.mix_rate)
-	for car in $Train.get_children():
+	for car in cars:
 		for part in car.get_children():
 			var tag: String = part.name
 			if tag.begins_with("Leaf") or tag.begins_with("Fixed"):
@@ -139,6 +140,23 @@ func update_boards(clock: float, nearest: int) -> void:
 				board.get_node(face + "Time").text = event
 
 
+func carriage_at(point: Vector3) -> Node3D:
+	var x := to_local(point).x
+	return cars[0] if x < -10.0 else (cars[2] if x > 10.0 else cars[1])
+
+
+func align_train(x: float) -> void:
+	transform = Transform3D(Route.orientation(line, x), Route.point(line, x))
+	if service or not visible:
+		return
+	# Keep the gangways fixed at either end of the middle car.
+	for end: int in [-1, 1]:
+		var joint := Vector3.RIGHT * (10.0 * end)
+		var heading := Route.orientation(line, x + 20.0 * end * basis.x.x)
+		var turn := basis.transposed() * heading
+		cars[end + 1].transform = Transform3D(turn, joint + turn * joint)
+
+
 func tick(clock: float, nearest: int, observer: float, passenger_train: Node) -> void:
 	var base := scheduled_time(clock, nearest)
 	var slot := floori(base / INTERVAL)
@@ -172,9 +190,8 @@ func tick(clock: float, nearest: int, observer: float, passenger_train: Node) ->
 	var approaching := phase < 0
 	var travel_time := -phase if approaching else phase - DWELL
 	speed = clampf(minf(travel_time, TRAVEL - travel_time) / RAMP, 0, 1)
-	position = Vector3(x, 0, Route.track_z(line, x))
-	rotation.y = -atan2(Route.track_z(line, x + 25) - Route.track_z(line, x - 25), 50.0)
 	visible = closest < 229.0 and absf(x) < 5350.0
+	align_train(x)
 	$Train.visible = not service
 	$Service.visible = service
 	# Hidden static bodies still collide, so store the unused passenger consist below the line.

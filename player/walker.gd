@@ -40,7 +40,9 @@ func _input(event: InputEvent) -> void:
 
 func sit() -> void:
 	if seated:
-		position = riding.to_global(stand_position) if riding else stand_position
+		position = (
+			riding.carriage_at(position).to_global(stand_position) if riding else stand_position
+		)
 		seated = false
 		return
 	if track >= 0 or stair != 0:
@@ -48,15 +50,16 @@ func sit() -> void:
 	var spot := position
 	var yaw := rotation.y
 	if riding:
-		var local: Vector3 = riding.to_local(spot)
+		var car := riding.carriage_at(spot)
+		var local := car.to_local(spot)
 		var seat_offset := absf(wrapf(local.x, -10.0, 10.0))
 		if seat_offset < 1.2 or absf(seat_offset - 6) < 1.2 or seat_offset > 9.45:
 			return
 		stand_position = local
 		var side := 1 if local.z >= 0 else -1
 		local.z = side * 0.98
-		spot = riding.to_global(local)
-		yaw = riding.rotation.y + (0.0 if side > 0 else PI)
+		spot = car.to_global(local)
+		yaw = car.global_rotation.y + (0.0 if side > 0 else PI)
 	else:
 		var best := 1.8
 		for seat in seats:
@@ -82,6 +85,10 @@ func local_x() -> float:
 	return position.x - Route.station_x(station)
 
 
+func local_z() -> float:
+	return position.z - Route.STOPS[station].z
+
+
 func place_on_platform(line: int, x: float, z: float) -> void:
 	seated = false
 	riding = null
@@ -92,14 +99,16 @@ func place_on_platform(line: int, x: float, z: float) -> void:
 		sign_z = -1
 	var center := Route.station_x(station)
 	x = clampf(x, center - 58.0, center + 58.0)
-	position = Vector3(x, 0, Route.track_z(line, x) + sign_z * 2.85)
+	position = Route.point(line, x) + Vector3.BACK * sign_z * 2.85
 
 
 func walk_tracks(train: Train) -> void:
 	var x := clampf(position.x, -5158.0, 5158.0)
 	var station_distance := absf(local_x())
-	var z0: float = Route.track_z(track, x)
-	var z := position.z - z0
+	var center := Route.point(track, x)
+	# At a fixed X the walkway spans a wider Z interval on a diagonal.
+	var width := Vector2(1.0, Route.along(track, x).z).length()
+	var z := (position.z - center.z) / width
 	var ramp := absf(station_distance - 42.0) < 1.05
 	var sign_z := 1.0 if track == 0 or island() else -1.0
 	var in_station := station_distance <= 60.5
@@ -118,7 +127,7 @@ func walk_tracks(train: Train) -> void:
 		if ramp and z * sign_z >= 1.57:
 			collision_mask = PLATFORM_MASK
 			track = -1
-			position = Vector3(x, 0, z0 + sign_z * 2.07)
+			position = center + Vector3.BACK * sign_z * 2.07
 			return
 		if sign_z > 0:
 			z = clampf(z, -floor_limit, 1.58 if ramp else floor_limit)
@@ -136,16 +145,18 @@ func walk_tracks(train: Train) -> void:
 		if not branch or track == 1:
 			z = minf(z, 1.968)
 	var height := -1.08 + (1.08 * clampf((z * sign_z - 0.1) / 1.44, 0, 1) if ramp else 0.0)
-	position = Vector3(x, height, z + z0)
+	position = center + Vector3(0, height, z * width)
 
 
 func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 	var x := local_x()
-	var z := position.z
+	var z := local_z()
+	var origin: Vector3 = Route.STOPS[station]
+	var previous_z := previous.z - origin.z
 	var far_landing := -10.30 if island() else -14.76
 	if stair != 0.0:
 		position.x = clampf(position.x, stair - 1.026, stair + 1.026)
-		position.y = -4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
+		position.y = origin.y - 4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
 		if z > 12.05 or z < far_landing:
 			stair = 0
 			collision_mask = PLATFORM_MASK
@@ -154,15 +165,15 @@ func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 		absf(absf(x) - 36.0) < 1.049
 		and z > far_landing
 		and z < 12.05
-		and (previous.z >= 12.05 or previous.z <= far_landing)
+		and (previous_z >= 12.05 or previous_z <= far_landing)
 	):
 		stair = Route.station_x(station) + signf(x) * 36.0
 		collision_mask = STAIR_MASK
 		return
 	for lane in 2:
 		var car := trains[lane]
-		var center: float = Route.track_z(lane, position.x)
-		var d := z - center
+		var center := Route.point(lane, position.x).z
+		var d := position.z - center
 		var ramp_side := 1 if lane == 0 or island() else -1
 		if (
 			absf(absf(x) - 42.0) < 1.02
@@ -215,9 +226,14 @@ func walk(trains: Array[Train]) -> void:
 	velocity = basis * axes.normalized() * pace
 	move_and_slide()
 	if riding:
-		var offset: Vector3 = riding.to_local(position)
+		var car := riding.carriage_at(position)
+		var offset := car.to_local(position)
 		if riding.boarding and offset.z * riding.side > 1.424:
 			riding = null
+		elif offset.y != 0.0:
+			# A horizontal walking step must end on the sloping carriage floor.
+			offset.y = 0.0
+			position = car.to_global(offset)
 	elif track >= 0:
 		walk_tracks(trains[track])
 	else:
@@ -234,18 +250,18 @@ func walk(trains: Array[Train]) -> void:
 			foot = 0.76
 
 
-func follow_train(car: Train, before: Transform3D, was_open: bool) -> void:
+func follow_train(car: Train, coach: Node3D, before: Transform3D, was_open: bool) -> void:
 	if riding == car:
 		var passenger := before.affine_inverse() * position
 		if was_open and not car.boarding:
 			if car.terminal:
 				place_on_platform(
-					car.line, car.position.x + roundf(passenger.x / 6.0) * 6.0, car.side
+					car.line, coach.global_position.x + roundf(passenger.x / 6.0) * 6.0, car.side
 				)
 				return
 			passenger.z = clampf(passenger.z, -1.045, 1.045)
-		position = car.to_global(passenger)
-		rotate_y(car.rotation.y - before.basis.get_euler().y)
+		position = coach.to_global(passenger)
+		rotate_y(coach.global_rotation.y - before.basis.get_euler().y)
 	elif was_open and not car.boarding and track < 0 and stair == 0.0:
 		var dz: float = position.z - car.position.z
 		if dz * car.side >= 0.0 and absf(dz) < 1.815 and absf(position.x - car.position.x) < 32:

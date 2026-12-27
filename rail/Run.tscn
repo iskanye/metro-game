@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rail/schedule.gd" id="schedule"]
+[ext_resource type="PackedScene" path="res://rail/Train.tscn" id="train"]
+[ext_resource type="PackedScene" path="res://rail/stock/Service.tscn" id="service"]
+[ext_resource type="AudioStreamWAV" path="res://sound/rail.wav" id="roll"]
+[ext_resource type="AudioStreamWAV" path="res://sound/door.wav" id="door"]
+[ext_resource type="AudioStreamWAV" path="res://sound/bell.wav" id="bell"]
+[ext_resource type="AudioStreamWAV" path="res://sound/brake.wav" id="brake"]
+
+[node name="Run" type="Node3D"]
+process_mode = 1
+script = ExtResource("schedule")
+
+[node name="Train" instance=ExtResource("train") parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Service" instance=ExtResource("service") parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Roll" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("roll")
+max_distance = 88.0
+volume_db = -18
+unit_size = 12.0
+
+[node name="Brake" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("brake")
+max_distance = 88.0
+volume_db = -23
+unit_size = 12.0
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("bell")
+max_distance = 88.0
+volume_db = -9
+unit_size = 12.0
+
+[node name="Door" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("door")
+max_distance = 88.0
+volume_db = -9
+unit_size = 12.0

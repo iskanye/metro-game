@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sound/soundscape.gd" id="soundscape"]
+[ext_resource type="AudioStreamWAV" path="res://sound/air.wav" id="air"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hall0.ogg" id="platform0"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hall1.ogg" id="platform1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hall2.ogg" id="platform2"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hall3.ogg" id="platform3"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/hall4.ogg" id="platform4"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/coach.ogg" id="coach"]
+[ext_resource type="AudioStreamOggVorbis" path="res://sound/arrival.ogg" id="arrival"]
+[ext_resource type="AudioStreamWAV" path="res://sound/service.wav" id="service"]
+[ext_resource type="AudioStreamWAV" path="res://sound/next0.wav" id="next0"]
+[ext_resource type="AudioStreamWAV" path="res://sound/next1.wav" id="next1"]
+[ext_resource type="AudioStreamWAV" path="res://sound/next2.wav" id="next2"]
+[ext_resource type="AudioStreamWAV" path="res://sound/next3.wav" id="next3"]
+[ext_resource type="AudioStreamWAV" path="res://sound/next4.wav" id="next4"]
+
+[node name="Audio" type="Node"]
+process_mode = 1
+script = ExtResource("soundscape")
+
+[node name="Air" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("air")
+volume_db = -10.0
+
+[node name="Platform0" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("platform0")
+volume_db = -60.0
+
+[node name="Platform1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("platform1")
+volume_db = -60.0
+
+[node name="Platform2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("platform2")
+volume_db = -60.0
+
+[node name="Platform3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("platform3")
+volume_db = -60.0
+
+[node name="Platform4" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("platform4")
+volume_db = -60.0
+
+[node name="Coach" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("coach")
+volume_db = -60.0
+
+[node name="Arrival" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("arrival")
+volume_db = -60.0
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("service")
+volume_db = -6.0
+
+[node name="Next0" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("next0")
+volume_db = -6.0
+
+[node name="Next1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("next1")
+volume_db = -6.0
+
+[node name="Next2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("next2")
+volume_db = -6.0
+
+[node name="Next3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("next3")
+volume_db = -6.0
+
+[node name="Next4" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("next4")
+volume_db = -6.0

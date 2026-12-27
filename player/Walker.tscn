@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/walker.gd" id="walker"]
+[ext_resource type="AudioStreamWAV" path="res://sound/step.wav" id="step"]
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.265
+height = 1.74
+
+[node name="Walker" type="CharacterBody3D"]
+process_mode = 1
+motion_mode = 1
+platform_floor_layers = 0
+platform_wall_layers = 0
+script = ExtResource("walker")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.91, 0)
+shape = SubResource("capsule")
+
+[node name="Eyes" type="Camera3D" parent="."]
+position = Vector3(0, 1.61, 0)
+fov = 73.0
+near = 0.038
+far = 183.0
+
+[node name="Torch" type="SpotLight3D" parent="Eyes"]
+visible = false
+position = Vector3(0.08,-0.1,0)
+light_color = Color(1.0,0.89,0.71,1)
+light_energy = 4.7
+spot_range = 23.0
+spot_angle = 33.0
+spot_angle_attenuation = 0.8
+spot_attenuation = 0.82
+
+[node name="Step" type="AudioStreamPlayer" parent="."]
+process_mode = 1
+stream = ExtResource("step")
+volume_db = -10.0

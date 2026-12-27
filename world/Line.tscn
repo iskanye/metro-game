@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://rail/Bridge.tscn" id="bridge"]
+[ext_resource type="PackedScene" path="res://stations/Zavod.tscn" id="Zavod"]
+[ext_resource type="PackedScene" path="res://ambience/Zavod.tscn" id="ZavodView"]
+[ext_resource type="PackedScene" path="res://stations/Malachite.tscn" id="Malachite"]
+[ext_resource type="PackedScene" path="res://ambience/Malachite.tscn" id="MalachiteView"]
+[ext_resource type="PackedScene" path="res://stations/River.tscn" id="River"]
+[ext_resource type="PackedScene" path="res://ambience/River.tscn" id="RiverView"]
+[ext_resource type="PackedScene" path="res://stations/Pool.tscn" id="Pool"]
+[ext_resource type="PackedScene" path="res://ambience/Pool.tscn" id="PoolView"]
+[ext_resource type="PackedScene" path="res://stations/Peace.tscn" id="Peace"]
+[ext_resource type="PackedScene" path="res://ambience/Peace.tscn" id="PeaceView"]
+[ext_resource type="PackedScene" path="res://rail/stretches/Depots.tscn" id="Depots"]
+[ext_resource type="PackedScene" path="res://rail/stretches/ZavodMalachite.tscn" id="ZavodMalachite"]
+[ext_resource type="PackedScene" path="res://rail/stretches/MalachiteRiver.tscn" id="MalachiteRiver"]
+[ext_resource type="PackedScene" path="res://rail/stretches/RiverPool.tscn" id="RiverPool"]
+[ext_resource type="PackedScene" path="res://rail/stretches/PoolPeace.tscn" id="PoolPeace"]
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.1255,0.149,0.2,1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="Wall"]
+material = SubResource("Concrete")
+size = Vector3(0.4, 7, 6)
+
+[node name="Line" type="Node3D"]
+process_mode = 1
+
+[node name="Stretches" type="Node3D" parent="."]
+
+[node name="Depots" parent="Stretches" instance=ExtResource("Depots")]
+
+[node name="ZavodMalachite" parent="Stretches" instance=ExtResource("ZavodMalachite")]
+
+[node name="MalachiteRiver" parent="Stretches" instance=ExtResource("MalachiteRiver")]
+
+[node name="RiverPool" parent="Stretches" instance=ExtResource("RiverPool")]
+
+[node name="PoolPeace" parent="Stretches" instance=ExtResource("PoolPeace")]
+
+[node name="Bridge" parent="." instance=ExtResource("bridge")]
+position = Vector3(-760, 0, 0)
+
+[node name="WestBuffers" type="Node3D" parent="." groups=["line_sections"]]
+position = Vector3(-5400, 11, 120)
+
+[node name="East" type="MeshInstance3D" parent="WestBuffers"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Wall")
+
+[node name="West" type="MeshInstance3D" parent="WestBuffers"]
+position = Vector3(0, 0, -6.2)
+mesh = SubResource("Wall")
+
+[node name="EastBuffers" type="Node3D" parent="." groups=["line_sections"]]
+position = Vector3(5400, 32, -220)
+
+[node name="East" type="MeshInstance3D" parent="EastBuffers"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Wall")
+
+[node name="West" type="MeshInstance3D" parent="EastBuffers"]
+position = Vector3(0, 0, -6.2)
+mesh = SubResource("Wall")
+
+[node name="Stations" type="Node3D" parent="."]
+
+[node name="Zavod" type="Node3D" parent="Stations" groups=["line_sections"]]
+position = Vector3(-5040, 9, 120)
+
+[node name="Building" parent="Stations/Zavod" instance=ExtResource("Zavod")]
+
+[node name="View" parent="Stations/Zavod" instance=ExtResource("ZavodView")]
+
+[node name="EastBed" parent="Stations/Zavod" instance=ExtResource("bed")]
+
+[node name="Malachite" type="Node3D" parent="Stations" groups=["line_sections"]]
+position = Vector3(-2520, 29, -500)
+
+[node name="Building" parent="Stations/Malachite" instance=ExtResource("Malachite")]
+
+[node name="View" parent="Stations/Malachite" instance=ExtResource("MalachiteView")]
+
+[node name="EastBed" parent="Stations/Malachite" instance=ExtResource("bed")]
+
+[node name="River" type="Node3D" parent="Stations" groups=["line_sections"]]
+position = Vector3(0, 0, 0)
+
+[node name="Building" parent="Stations/River" instance=ExtResource("River")]
+
+[node name="View" parent="Stations/River" instance=ExtResource("RiverView")]
+
+[node name="EastBed" parent="Stations/River" instance=ExtResource("bed")]
+
+[node name="Pool" type="Node3D" parent="Stations" groups=["line_sections"]]
+position = Vector3(2520, 7, 395)
+
+[node name="Building" parent="Stations/Pool" instance=ExtResource("Pool")]
+
+[node name="View" parent="Stations/Pool" instance=ExtResource("PoolView")]
+
+[node name="EastBed" parent="Stations/Pool" instance=ExtResource("bed")]
+
+[node name="Peace" type="Node3D" parent="Stations" groups=["line_sections"]]
+position = Vector3(5040, 30, -220)
+
+[node name="Building" parent="Stations/Peace" instance=ExtResource("Peace")]
+
+[node name="View" parent="Stations/Peace" instance=ExtResource("PeaceView")]
+
+[node name="EastBed" parent="Stations/Peace" instance=ExtResource("bed")]

@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="RedOxide"]
+albedo_color = Color(0.81, 0.28, 0.17, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.27, 0.32, 0.45, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Rib"]
+material = SubResource("RedOxide")
+size = Vector3(1, 0.98, 0.92)
+
+[sub_resource type="BoxMesh" id="Hanger"]
+material = SubResource("Steel")
+size = Vector3(0.155, 1, 0.155)
+
+[sub_resource type="BoxMesh" id="Chord"]
+material = SubResource("RedOxide")
+size = Vector3(100.4, 0.82, 0.76)
+
+[node name="Arch" type="Node3D"]
+
+[node name="LowerChord" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.26, 0)
+mesh = SubResource("Chord")
+
+[node name="Rib1" type="MeshInstance3D" parent="."]
+position = Vector3(-45, 1.477, 0)
+rotation = Vector3(0, 0, 0.499305)
+scale = Vector3(11.5506, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Rib2" type="MeshInstance3D" parent="."]
+position = Vector3(-35, 6.325, 0)
+rotation = Vector3(0, 0, 0.401193)
+scale = Vector3(11.0225, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger1" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 1.477, 0)
+scale = Vector3(1, 5.454, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib3" type="MeshInstance3D" parent="."]
+position = Vector3(-25, 9.961, 0)
+rotation = Vector3(0, 0, 0.294207)
+scale = Vector3(10.609, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger2" type="MeshInstance3D" parent="."]
+position = Vector3(-30, 3.598, 0)
+scale = Vector3(1, 9.696, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib4" type="MeshInstance3D" parent="."]
+position = Vector3(-15, 12.385, 0)
+rotation = Vector3(0, 0, 0.179836)
+scale = Vector3(10.3239, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger3" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 5.113, 0)
+scale = Vector3(1, 12.726, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib5" type="MeshInstance3D" parent="."]
+position = Vector3(-5, 13.597, 0)
+rotation = Vector3(0, 0, 0.060526)
+scale = Vector3(10.1783, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger4" type="MeshInstance3D" parent="."]
+position = Vector3(-10, 6.022, 0)
+scale = Vector3(1, 14.544, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib6" type="MeshInstance3D" parent="."]
+position = Vector3(5, 13.597, 0)
+rotation = Vector3(0, 0, -0.060526)
+scale = Vector3(10.1783, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.325, 0)
+scale = Vector3(1, 15.15, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib7" type="MeshInstance3D" parent="."]
+position = Vector3(15, 12.385, 0)
+rotation = Vector3(0, 0, -0.179836)
+scale = Vector3(10.3239, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger6" type="MeshInstance3D" parent="."]
+position = Vector3(10, 6.022, 0)
+scale = Vector3(1, 14.544, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib8" type="MeshInstance3D" parent="."]
+position = Vector3(25, 9.961, 0)
+rotation = Vector3(0, 0, -0.294207)
+scale = Vector3(10.609, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger7" type="MeshInstance3D" parent="."]
+position = Vector3(20, 5.113, 0)
+scale = Vector3(1, 12.726, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib9" type="MeshInstance3D" parent="."]
+position = Vector3(35, 6.325, 0)
+rotation = Vector3(0, 0, -0.401193)
+scale = Vector3(11.0225, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger8" type="MeshInstance3D" parent="."]
+position = Vector3(30, 3.598, 0)
+scale = Vector3(1, 9.696, 1)
+mesh = SubResource("Hanger")
+
+[node name="Rib10" type="MeshInstance3D" parent="."]
+position = Vector3(45, 1.477, 0)
+rotation = Vector3(0, 0, -0.499305)
+scale = Vector3(11.5506, 1, 1)
+mesh = SubResource("Rib")
+
+[node name="Hanger9" type="MeshInstance3D" parent="."]
+position = Vector3(40, 1.477, 0)
+scale = Vector3(1, 5.454, 1)
+mesh = SubResource("Hanger")

@@ -23,8 +23,12 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _load_world()
+	_test_alignment()
+	_test_lining()
 	_test_timetable()
 	await _test_trip()
+	await _test_bridge()
+	await _test_clearance()
 	await _test_service()
 	for station in STATIONS:
 		await _test_station(station)
@@ -103,15 +107,76 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 	game.update_timer = 0.0
 	player.collision_mask = 2 if track >= 0 else 1
 	player.rotation = Vector3.ZERO
-	player.position = Vector3(x, -1.08 if track >= 0 else 0.0, z)
+	player.position = Route.point(0, x) + Vector3(0, -1.08 if track >= 0 else 0.0, z)
 	await _frames(4)
+
+
+func _test_alignment() -> void:
+	var stations := game.get_node("Line/Stations") as Node3D
+	for i in STATIONS:
+		var station := stations.get_child(i) as Node3D
+		var x := (i - 2) * SPACING
+		_check(station.position == Route.STOPS[i], "station position")
+		for lane in 2:
+			var bed := (
+				station.get_node("EastBed" if lane == 0 else "Building/Platforms/Part2") as Node3D
+			)
+			_check(bed.global_position.distance_to(Route.point(lane, x)) < 0.001, "platform bed")
+	var count := 0
+	for stretch in game.get_node("Line/Stretches").get_children():
+		for lane in 2:
+			var track := stretch.get_node("East" if lane == 0 else "West") as Node3D
+			for section in track.get_children():
+				for segment: Node3D in section.get_node("Track").get_children():
+					count += 1
+					var rails: Vector3 = (
+						segment.get_node("RightRail").global_position
+						- segment.get_node("LeftRail").global_position
+					)
+					var gauge := rails.slide(segment.global_basis.x.normalized()).length()
+					_check(absf(gauge - 1.52) < 0.001, "gauge on a bend")
+					for end in [-10, 10]:
+						var edge := segment.to_global(Vector3(end, 0, 0))
+						_check(edge.distance_to(Route.point(lane, edge.x)) < 0.001, "rail joint")
+	_check(count == 1020, "both tracks including depots")
+
+
+func _test_lining() -> void:
+	var stretches := game.get_node("Line/Stretches")
+	var bores := stretches.find_children("Bay*", "MultiMeshInstance3D", true, false)
+	_check(bores.size() == 94 * 5 + 12 * 4, "round bores including service approaches")
+	for bay: MultiMeshInstance3D in bores:
+		var wall := bay.multimesh.mesh as CylinderMesh
+		_check(wall != null and not wall.cap_top and not wall.cap_bottom, "open bore")
+		if wall == null:
+			continue
+		# The headless renderer returns identity from get_instance_transform().
+		# Read the three rows of the stored transform, including the bore center.
+		var rows := bay.multimesh.buffer
+		var offset := Vector3(rows[3], rows[7], rows[11])
+		_check(absf(rows[1]) == 1 and wall.height >= 20, "lining along track")
+		_check(wall.top_radius == wall.bottom_radius and wall.top_radius >= 3, "train clearance")
+		var x := bay.global_position.x
+		var lane := 0 if bay.global_position.z > Route.point(0, x).z - 3.0 else 1
+		for end in [-10, 10]:
+			var center := bay.to_global(Vector3(end, 0, 0) + offset)
+			var rail := Route.point(lane, center.x)
+			_check(center.distance_to(rail + Vector3.UP * 0.9) < 0.001, "bore centered on rails")
+			var spacing := absf(rail.z - Route.point(1 - lane, center.x).z)
+			var radius := wall.top_radius * absf(bay.global_basis.z.z)
+			_check(2.0 * radius < spacing, "separate parallel tunnels")
+	for entrances in stretches.find_children("Portals", "Node3D", true, false):
+		for portal: Node3D in entrances.get_children():
+			var x := portal.global_position.x
+			var middle := Route.point(0, x).lerp(Route.point(1, x), 0.5)
+			_check(portal.global_position.distance_to(middle) < 0.001, "portal between tracks")
 
 
 func _test_timetable() -> void:
 	# Advance the simulation synchronously, with no passenger and no input.
 	for station in STATIONS:
 		game.clock = 0.0
-		player.position = Vector3((station - 2) * SPACING, 0, -9)
+		player.position = Route.STOPS[station] + Vector3(0, 0, -9)
 		game.run_line(0.0)
 		var stops := [0, 0]
 		var empty := [0, 0]
@@ -193,7 +258,51 @@ func _test_trip() -> void:
 	_tap(KEY_F)
 	await _walk(KEY_A, 93)
 	await _walk(KEY_S, 118)
-	_check(player.riding == null and player.position.z > 2, "exit")
+	_check(player.riding == null and player.local_z() > 2, "exit")
+
+
+func _test_bridge() -> void:
+	# Ride in the leading car downhill from Malachite and walk while it turns.
+	await _place(-2500, -3.46, -177)
+	await _walk(KEY_S, 98)
+	var train = game.trains[0]
+	var coach: Node3D = train.cars[2]
+	_check(player.riding == train, "board leading car")
+	game.clock = -120
+	await _walk(KEY_D, 93)
+	var standing := coach.to_local(player.position)
+	_check(absf(standing.y) < 0.001 and standing.x > 2.5, "walk on sloping floor")
+	_tap(KEY_F)
+	var seated := coach.to_local(player.position)
+	game.clock = -55
+	await _frames(8)
+	_check(
+		player.seated and coach.to_local(player.position).distance_to(seated) < 0.01, "keep seat"
+	)
+	_check(train.position.y < 6 and train.position.z < -50, "descent across river")
+	_check(train.basis.x.y < -0.01 and train.basis.x.z > 0.2, "grade and heading")
+	_check(game.get_node("Line/Bridge").is_visible_in_tree(), "bridge visible")
+	_check(not game.get_node("Line/Stations/River").is_visible_in_tree(), "distant station culled")
+	_tap(KEY_F)
+	_check(coach.to_local(player.position).distance_to(standing) < 0.01, "stand in leading car")
+
+
+func _test_clearance() -> void:
+	# Westbound cab on the turnout east of Zavod, next to the outer refuge.
+	var x := -4943.15
+	var z := Route.point(1, x).z - Route.STOPS[0].z
+	await _place(x, z - 1.965, 440.34, 1)
+	var west = game.trains[1]
+	var cab: Node3D = west.cars[2].get_node("Cab")
+	_check(not west.service and absf(cab.global_position.x - x) < 1, "cab next to refuge")
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = player.get_node("Shape").shape
+	query.transform = player.get_node("Shape").global_transform
+	query.exclude = [player.get_rid()]
+	query.collision_mask = Walker.PLATFORM_MASK
+	var space := player.get_world_3d().direct_space_state
+	_check(space.intersect_shape(query).is_empty(), "refuge clears turning cab")
+	_check(not game.get_node("Line/Bridge").visible, "distant bridge culled")
 
 
 func _test_service() -> void:
@@ -203,7 +312,7 @@ func _test_service() -> void:
 	_check(game.get_node("Audio/Voice").playing and west.service, "service announcement")
 	await _place(0, -10, 28)
 	await _walk(KEY_S, 84)
-	_check(player.riding == null and player.position.z < -7.9 and not west.boarding, "no boarding")
+	_check(player.riding == null and player.local_z() < -7.9 and not west.boarding, "no boarding")
 	await _place(0, 4, 25)
 	await _frames(700)
 	_check(game.trains[0].position.x > 50 and player.riding == null, "leaves without player")
@@ -216,11 +325,25 @@ func _test_station(station: int) -> void:
 		await _place(x + 36 * side, 13.07)
 		_key(KEY_SHIFT, true)
 		await _walk(KEY_W, 142)
-		_check(player.stair != 0 and player.position.y < -3, "downstairs")
+		_check(player.stair != 0 and player.position.y < Route.STOPS[station].y - 3, "downstairs")
 		await _walk(KEY_W, 165 if island else 216)
-		_check(player.stair == 0 and player.position.y == 0 and player.position.z < -10.3, "cross")
+		_check(
+			(
+				player.stair == 0
+				and player.position.y == Route.STOPS[station].y
+				and player.local_z() < -10.3
+			),
+			"cross"
+		)
 		await _walk(KEY_S, 314 if island else 366)
-		_check(player.stair == 0 and player.position.y == 0 and player.position.z > 12.08, "return")
+		_check(
+			(
+				player.stair == 0
+				and player.position.y == Route.STOPS[station].y
+				and player.local_z() > 12.08
+			),
+			"return"
+		)
 		_key(KEY_SHIFT, false)
 	await _place(x + 54.2, 26.5)
 	await _walk(KEY_D, 286)
@@ -228,7 +351,7 @@ func _test_station(station: int) -> void:
 	_key(KEY_SHIFT, true)
 	await _walk(KEY_D, 96)
 	await _walk(KEY_W, 127)
-	_check(player.position.z < 17.0, "inner passage")
+	_check(player.local_z() < 17.0, "inner passage")
 	await _walk(KEY_D, 165)
 	_check(player.position.x > x + 83, "deep wing")
 	_key(KEY_SHIFT, false)
@@ -243,26 +366,36 @@ func _test_platform(station: int, lane: int) -> void:
 	var time: float = (station - 2) * train.direction * STATION_CYCLE + (1 if lane == 0 else 100)
 	var side: int = train.direction * (-1 if island else 1)
 	await _place(x, z + 3.46 * side, time)
-	_check(is_equal_approx(train.position.z, z), "track at station %d, lane %d" % [station, lane])
+	_check(
+		is_equal_approx(train.position.z, Route.STOPS[station].z + z),
+		"track at station %d, lane %d" % [station, lane]
+	)
 	await _walk(KEY_W if side > 0 else KEY_S, 98)
 	var exit_only := (lane == 0 and station == 4) or (lane == 1 and station == 0)
 	_check(player.riding == (null if exit_only else train) and train.boarding, "platform door")
 	await _walk(KEY_S if side > 0 else KEY_W, 98)
-	_check(player.riding == null and absf(player.position.z - z) > 2.0, "back on platform")
+	_check(player.riding == null and absf(player.local_z() - z) > 2.0, "back on platform")
 	side = 1 if lane == 0 or island else -1
 	await _place(x - 42, z + 3 * side, time + 40)
 	await _walk(KEY_W if side > 0 else KEY_S, 78)
-	_check(player.track == lane and player.position.y < -0.9, "track access")
+	_check(
+		player.track == lane and player.position.y < Route.STOPS[station].y - 0.9, "track access"
+	)
 	await _walk(KEY_S if side > 0 else KEY_W, 90)
 	_check(
-		player.track == -1 and player.position.y == 0 and absf(player.position.z - z) > 2, "climb"
+		(
+			player.track == -1
+			and player.position.y == Route.STOPS[station].y
+			and absf(player.local_z() - z) > 2
+		),
+		"climb"
 	)
 
 
 func _test_tunnels() -> void:
 	await _place(-310, 0, 45, 0)
 	await _frames(9)
-	_check(absf(player.position.z) > 1.95 and player.track == 0, "refuge from passing train")
+	_check(absf(player.local_z()) > 1.95 and player.track == 0, "refuge from passing train")
 	_check(Route.EAST_SPURS.size() == 8 and Route.WEST_SPURS.size() == 4, "number of tunnel rooms")
 	for lane in 2:
 		var spurs: Array = Route.EAST_SPURS if lane == 0 else Route.WEST_SPURS
@@ -271,16 +404,16 @@ func _test_tunnels() -> void:
 			var time := 0 if x == -310 or abs(x) == 4830 else 45
 			await _place(x, z, time, lane)
 			await _walk(KEY_S if lane == 0 else KEY_W, 377)
-			_check(player.track == lane and absf(player.position.z - z) > 9, "tunnel room")
+			_check(player.track == lane and absf(player.local_z() - z) > 9, "tunnel room")
 			await _walk(KEY_W if lane == 0 else KEY_S, 377)
-			_check(absf(player.position.z - z) < 1.6, "back on tracks")
+			_check(absf(player.local_z() - z) < 1.6, "back on tracks")
 
 
 func _test_album() -> void:
 	for i in 15:
 		var pin: Vector3 = album.badges[i].global_position
 		var side := 1 if i == 13 else -1
-		await _place(pin.x, pin.z + side * 1.52)
+		await _place(pin.x, pin.z - Route.STOPS[i / 3].z + side * 1.52)
 		player.rotation.y = PI if side < 0 else 0
 		player.eyes.rotation.x = -0.19
 		await _frames(4)

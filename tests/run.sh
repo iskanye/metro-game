@@ -31,4 +31,7 @@ grep -Eq '^Metro tests: [1-9][0-9]* checks, 0 failures$' "$scratch/tests.log"
 echo 'Exporting and starting the game pack'
 run_godot export --export-pack macOS "$scratch/metro.pck"
 test -s "$scratch/metro.pck"
-run_godot smoke --path "$scratch" --main-pack "$scratch/metro.pck" --quit-after 30
+run_godot smoke --path "$scratch" --main-pack "$scratch/metro.pck" \
+	--script "$PWD/tests/smoke.gd" --quit-after 300 -- "$scratch/album.cfg"
+cat "$scratch/smoke.log"
+grep -qx 'PCK smoke test passed' "$scratch/smoke.log"

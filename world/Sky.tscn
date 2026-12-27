@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/dusk.jpg" id="dusk"]
+
+[sub_resource type="PanoramaSkyMaterial" id="panorama"]
+panorama = ExtResource("dusk")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("panorama")
+
+[sub_resource type="Environment" id="evening"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.62, 0.79, 1)
+ambient_light_energy = 0.63
+reflected_light_source = 1
+fog_enabled = true
+fog_light_color = Color(0.43, 0.31, 0.44, 1)
+fog_density = 0.004
+fog_sky_affect = 0.07
+adjustment_enabled = true
+adjustment_contrast = 1.09
+adjustment_saturation = 1.08
+
+[node name="Evening" type="WorldEnvironment"]
+process_mode = 1
+environment = SubResource("evening")

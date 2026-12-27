@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Track20.tscn" id="segment"]
+
+[node name="Track100" type="Node3D"]
+
+[node name="Segment0" parent="." instance=ExtResource("segment")]
+position = Vector3(-40, 0, 0)
+
+[node name="Segment1" parent="." instance=ExtResource("segment")]
+position = Vector3(-20, 0, 0)
+
+[node name="Segment2" parent="." instance=ExtResource("segment")]
+position = Vector3(0, 0, 0)
+
+[node name="Segment3" parent="." instance=ExtResource("segment")]
+position = Vector3(20, 0, 0)
+
+[node name="Segment4" parent="." instance=ExtResource("segment")]
+position = Vector3(40, 0, 0)

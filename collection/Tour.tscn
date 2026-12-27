@@ -46,7 +46,7 @@ script = ExtResource("album")
 [node name="Badges" type="Node3D" parent="."]
 
 [node name="Badge00" type="Sprite3D" parent="Badges"]
-position = Vector3(-5088, 1.43, 6.97)
+position = Vector3(-5088, 10.43, 126.97)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin0")
@@ -71,7 +71,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge01" type="Sprite3D" parent="Badges"]
-position = Vector3(-5067, 1.29, 25.58)
+position = Vector3(-5067, 10.29, 145.58)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin1")
@@ -96,7 +96,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge02" type="Sprite3D" parent="Badges"]
-position = Vector3(-4997, 1.27, 28.14)
+position = Vector3(-4997, 10.27, 148.14)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin2")
@@ -121,7 +121,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge03" type="Sprite3D" parent="Badges"]
-position = Vector3(-2480, 1.49, 6.69)
+position = Vector3(-2480, 30.49, -493.31)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin3")
@@ -146,7 +146,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge04" type="Sprite3D" parent="Badges"]
-position = Vector3(-2504, 1.01, 22.29)
+position = Vector3(-2504, 30.01, -477.71)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin4")
@@ -171,7 +171,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge05" type="Sprite3D" parent="Badges"]
-position = Vector3(-2565, 1.27, 28.14)
+position = Vector3(-2565, 30.27, -471.86)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin5")
@@ -271,7 +271,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge09" type="Sprite3D" parent="Badges"]
-position = Vector3(2472, 1.0, 6.81)
+position = Vector3(2472, 8, 401.81)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin9")
@@ -296,7 +296,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge10" type="Sprite3D" parent="Badges"]
-position = Vector3(2494, 0.85, 21.32)
+position = Vector3(2494, 7.85, 416.32)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin10")
@@ -321,7 +321,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge11" type="Sprite3D" parent="Badges"]
-position = Vector3(2567, 1.27, 28.14)
+position = Vector3(2567, 8.27, 423.14)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin11")
@@ -346,7 +346,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge12" type="Sprite3D" parent="Badges"]
-position = Vector3(5088, 1.39, 6.91)
+position = Vector3(5088, 31.39, -213.09)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin12")
@@ -371,7 +371,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge13" type="Sprite3D" parent="Badges"]
-position = Vector3(5040, 1.24, 19.41)
+position = Vector3(5040, 31.24, -200.59)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin13")
@@ -396,7 +396,7 @@ distance_fade_begin = 9.0
 distance_fade_length = 4.0
 
 [node name="Badge14" type="Sprite3D" parent="Badges"]
-position = Vector3(5007, 1.27, 28.14)
+position = Vector3(5007, 31.27, -191.86)
 pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin14")

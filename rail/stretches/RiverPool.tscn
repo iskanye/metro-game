@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Portal.tscn" id="portal"]
+[ext_resource type="Script" path="res://rail/alignment.gd" id="alignment"]
+[ext_resource type="PackedScene" path="res://rail/Section0.tscn" id="Section0"]
+[ext_resource type="PackedScene" path="res://rail/Section1.tscn" id="Section1"]
+[ext_resource type="PackedScene" path="res://rail/Section2.tscn" id="Section2"]
+[ext_resource type="PackedScene" path="res://rail/Section3.tscn" id="Section3"]
+[ext_resource type="PackedScene" path="res://rail/Section4.tscn" id="Section4"]
+[ext_resource type="PackedScene" path="res://rail/Section5.tscn" id="Section5"]
+[ext_resource type="PackedScene" path="res://rail/Section6.tscn" id="Section6"]
+[ext_resource type="PackedScene" path="res://rail/Section7.tscn" id="Section7"]
+[ext_resource type="PackedScene" path="res://rail/Section8.tscn" id="Section8"]
+[ext_resource type="PackedScene" path="res://rail/Section9.tscn" id="Section9"]
+[ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="Viaduct"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="Spur0"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
+
+[node name="RiverPool" type="Node3D"]
+script = ExtResource("alignment")
+
+[node name="East" type="Node3D" parent="."]
+
+[node name="Viaduct01" parent="East" groups=["line_sections"] instance=ExtResource("Section5")]
+position = Vector3(110, 0, 0)
+
+[node name="Viaduct02" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
+position = Vector3(210, 0, 0)
+
+[node name="Room03" parent="East" groups=["line_sections"] instance=ExtResource("Spur0")]
+position = Vector3(310, 0, 0)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Viaduct04" parent="East" groups=["line_sections"] instance=ExtResource("Section6")]
+position = Vector3(410, 0, 0)
+
+[node name="Viaduct05" parent="East" groups=["line_sections"] instance=ExtResource("Section6")]
+position = Vector3(510, 0, 0)
+
+[node name="Viaduct06" parent="East" groups=["line_sections"] instance=ExtResource("Section9")]
+position = Vector3(610, 0, 0)
+
+[node name="Viaduct07" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
+position = Vector3(710, 0, 0)
+
+[node name="Viaduct08" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
+position = Vector3(810, 0, 0)
+
+[node name="Viaduct09" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
+position = Vector3(910, 0, 0)
+
+[node name="Viaduct10" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
+position = Vector3(1010, 0, 0)
+
+[node name="Viaduct11" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
+position = Vector3(1110, 0, 0)
+
+[node name="Viaduct12" parent="East" groups=["line_sections"] instance=ExtResource("Section9")]
+position = Vector3(1210, 0, 0)
+
+[node name="Viaduct13" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
+position = Vector3(1310, 0, 0)
+
+[node name="Viaduct14" parent="East" groups=["line_sections"] instance=ExtResource("Section5")]
+position = Vector3(1410, 0, 0)
+
+[node name="Tunnel15" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(1510, 0, 0)
+
+[node name="Tunnel16" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
+position = Vector3(1610, 0, 0)
+
+[node name="Tunnel17" parent="East" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(1710, 0, 0)
+
+[node name="Tunnel18" parent="East" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(1810, 0, 0)
+
+[node name="Tunnel19" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(1910, 0, 0)
+
+[node name="Tunnel20" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(2010, 0, 0)
+
+[node name="Tunnel21" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
+position = Vector3(2110, 0, 0)
+
+[node name="Tunnel22" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
+position = Vector3(2210, 0, 0)
+
+[node name="Room23" parent="East" groups=["line_sections"] instance=ExtResource("Spur2")]
+position = Vector3(2310, 0, 0)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Tunnel24" parent="East" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(2410, 0, 0)
+
+[node name="West" type="Node3D" parent="."]
+
+[node name="Viaduct01" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(110, 0, 0)
+
+[node name="Viaduct02" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(210, 0, 0)
+
+[node name="Tunnel03" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
+position = Vector3(310, 0, 0)
+
+[node name="Viaduct04" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(410, 0, 0)
+
+[node name="Viaduct05" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(510, 0, 0)
+
+[node name="Viaduct06" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(610, 0, 0)
+
+[node name="Viaduct07" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(710, 0, 0)
+
+[node name="Viaduct08" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(810, 0, 0)
+
+[node name="Viaduct09" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(910, 0, 0)
+
+[node name="Viaduct10" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(1010, 0, 0)
+
+[node name="Viaduct11" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(1110, 0, 0)
+
+[node name="Viaduct12" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(1210, 0, 0)
+
+[node name="Viaduct13" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(1310, 0, 0)
+
+[node name="Viaduct14" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+position = Vector3(1410, 0, 0)
+
+[node name="Tunnel15" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(1510, 0, 0)
+
+[node name="Tunnel16" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
+position = Vector3(1610, 0, 0)
+
+[node name="Tunnel17" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(1710, 0, 0)
+
+[node name="Tunnel18" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(1810, 0, 0)
+
+[node name="Tunnel19" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(1910, 0, 0)
+
+[node name="Tunnel20" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
+position = Vector3(2010, 0, 0)
+
+[node name="Tunnel21" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
+position = Vector3(2110, 0, 0)
+
+[node name="Room22" parent="West" groups=["line_sections"] instance=ExtResource("Spur1")]
+position = Vector3(2210, 0, 0)
+
+[node name="Tunnel23" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(2310, 0, 0)
+
+[node name="Tunnel24" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]
+position = Vector3(2410, 0, 0)
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="Portal1" parent="Portals" instance=ExtResource("portal")]
+position = Vector3(260, 0, 0)
+
+[node name="Portal2" parent="Portals" instance=ExtResource("portal")]
+position = Vector3(360, 0, 0)
+rotation = Vector3(0, 3.14159265, 0)
+
+[node name="Portal3" parent="Portals" instance=ExtResource("portal")]
+position = Vector3(1460, 0, 0)

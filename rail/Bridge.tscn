@@ -1,0 +1,837 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/dusk.jpg" id="sky"]
+[ext_resource type="Shader" path="res://rail/river.gdshader" id="water"]
+[ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="concrete"]
+[ext_resource type="Texture2D" path="res://art/house4.png" id="house"]
+[ext_resource type="Texture2D" path="res://art/house1.png" id="flats"]
+[ext_resource type="PackedScene" path="res://models/Forest0.glb" id="trees"]
+[ext_resource type="PackedScene" path="res://models/Forest1.glb" id="pines"]
+[ext_resource type="PackedScene" path="res://rail/BridgeArch.tscn" id="arch"]
+
+[sub_resource type="ShaderMaterial" id="Surface"]
+shader = ExtResource("water")
+shader_parameter/sky = ExtResource("sky")
+
+[sub_resource type="PlaneMesh" id="River"]
+material = SubResource("Surface")
+size = Vector2(460, 460)
+
+[sub_resource type="StandardMaterial3D" id="Rock"]
+albedo_color = Color(0.65, 0.64, 0.69, 1)
+roughness = 0.8
+albedo_texture = ExtResource("concrete")
+uv1_triplanar = true
+uv1_scale = Vector3(0.18, 0.18, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Ground"]
+albedo_color = Color(0.3961, 0.3569, 0.4588, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Iron"]
+albedo_color = Color(0.15, 0.21, 0.34, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="RedOxide"]
+albedo_color = Color(0.81, 0.28, 0.17, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Lamps"]
+albedo_color = Color(1, 0.8, 0.48, 1)
+roughness = 0.8
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.89, 0.8, 0.68, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Navigation"]
+albedo_color = Color(1, 0.29, 0.14, 1)
+roughness = 0.8
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Windows"]
+albedo_color = Color(0.87, 0.81, 0.76, 1)
+roughness = 0.8
+albedo_texture = ExtResource("house")
+uv1_scale = Vector3(3, 2, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Balconies"]
+albedo_color = Color(0.9, 0.84, 0.8, 1)
+roughness = 0.8
+albedo_texture = ExtResource("flats")
+uv1_scale = Vector3(3, 2, 1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Slab"]
+material = SubResource("Rock")
+size = Vector3(100.48, 0.58, 11.86)
+
+[sub_resource type="BoxMesh" id="Girder"]
+material = SubResource("Iron")
+size = Vector3(100.48, 0.92, 8.48)
+
+[sub_resource type="BoxMesh" id="Crossbar"]
+material = SubResource("RedOxide")
+size = Vector3(0.68, 0.72, 14.05)
+
+[sub_resource type="BoxMesh" id="Cap"]
+material = SubResource("Rock")
+size = Vector3(4.42, 1.64, 14.5)
+
+[sub_resource type="BoxMesh" id="Pier"]
+material = SubResource("Rock")
+size = Vector3(3.7, 1, 8.4)
+
+[sub_resource type="BoxMesh" id="Block"]
+material = SubResource("Ground")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Granite"]
+material = SubResource("Rock")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Steel"]
+material = SubResource("Iron")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Vermilion"]
+material = SubResource("RedOxide")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Paint"]
+material = SubResource("Ivory")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Light"]
+material = SubResource("Lamps")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Beacon"]
+material = SubResource("Navigation")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Apartments"]
+material = SubResource("Windows")
+size = Vector3(32, 29, 13)
+
+[sub_resource type="BoxMesh" id="Tower"]
+material = SubResource("Balconies")
+size = Vector3(26, 31, 11)
+
+[sub_resource type="PrismMesh" id="Bow"]
+material = SubResource("Iron")
+size = Vector3(6.1, 3.8, 2.22)
+
+[sub_resource type="PrismMesh" id="BootStripe"]
+material = SubResource("RedOxide")
+size = Vector3(6.16, 3.8, 0.51)
+
+[sub_resource type="PrismMesh" id="Foredeck"]
+material = SubResource("Ivory")
+size = Vector3(6.02, 3.8, 0.54)
+
+[node name="Bridge" type="Node3D"]
+
+[node name="Berezka" type="MeshInstance3D" parent="."]
+position = Vector3(0, -9.6, -66.2)
+rotation = Vector3(0, -0.278, 0)
+mesh = SubResource("River")
+
+[node name="WestApproach" type="Node3D" parent="."]
+position = Vector3(-150, 6.49417, -115.068)
+rotation = Vector3(0, -0.339544, -0.019315)
+scale = Vector3(1.06075, 1, 1)
+
+[node name="Deck" type="MeshInstance3D" parent="WestApproach"]
+position = Vector3(0, -1.6, 0)
+mesh = SubResource("Slab")
+
+[node name="Girder" type="MeshInstance3D" parent="WestApproach"]
+position = Vector3(0, -2.16, 0)
+mesh = SubResource("Girder")
+
+[node name="WestSpan" type="Node3D" parent="."]
+position = Vector3(-50, 4.56482, -81.8037)
+rotation = Vector3(0, -0.302494, -0.017277)
+scale = Vector3(1.04772, 1, 1)
+
+[node name="Deck" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(0, -1.6, 0)
+mesh = SubResource("Slab")
+
+[node name="Girder" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(0, -2.16, 0)
+mesh = SubResource("Girder")
+
+[node name="NorthArch" parent="WestSpan" instance=ExtResource("arch")]
+position = Vector3(0, 0, -6.76)
+
+[node name="SouthArch" parent="WestSpan" instance=ExtResource("arch")]
+position = Vector3(0, 0, 6.76)
+
+[node name="WestBrace" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(-30, 8.446, 0)
+mesh = SubResource("Crossbar")
+
+[node name="WestTie" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(-30, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="Crown" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(0, 13.9, 0)
+mesh = SubResource("Crossbar")
+
+[node name="CenterTie" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(0, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastBrace" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(30, 8.446, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastTie" type="MeshInstance3D" parent="WestSpan"]
+position = Vector3(30, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastSpan" type="Node3D" parent="."]
+position = Vector3(50, 2.90398, -53.1686)
+rotation = Vector3(0, -0.254959, -0.014627)
+scale = Vector3(1.03352, 1, 1)
+
+[node name="Deck" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(0, -1.6, 0)
+mesh = SubResource("Slab")
+
+[node name="Girder" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(0, -2.16, 0)
+mesh = SubResource("Girder")
+
+[node name="NorthArch" parent="EastSpan" instance=ExtResource("arch")]
+position = Vector3(0, 0, -6.76)
+
+[node name="SouthArch" parent="EastSpan" instance=ExtResource("arch")]
+position = Vector3(0, 0, 6.76)
+
+[node name="WestBrace" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(-30, 8.446, 0)
+mesh = SubResource("Crossbar")
+
+[node name="WestTie" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(-30, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="Crown" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(0, 13.9, 0)
+mesh = SubResource("Crossbar")
+
+[node name="CenterTie" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(0, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastBrace" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(30, 8.446, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastTie" type="MeshInstance3D" parent="EastSpan"]
+position = Vector3(30, -1.62, 0)
+mesh = SubResource("Crossbar")
+
+[node name="EastApproach" type="Node3D" parent="."]
+position = Vector3(150, 1.57133, -30.1919)
+rotation = Vector3(0, -0.19634, -0.011314)
+scale = Vector3(1.01965, 1, 1)
+
+[node name="Deck" type="MeshInstance3D" parent="EastApproach"]
+position = Vector3(0, -1.6, 0)
+mesh = SubResource("Slab")
+
+[node name="Girder" type="MeshInstance3D" parent="EastApproach"]
+position = Vector3(0, -2.16, 0)
+mesh = SubResource("Girder")
+
+[node name="Piers" type="Node3D" parent="."]
+
+[node name="Capital1" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-200, 5.19852, -132.73)
+rotation = Vector3(0, -0.354702, 0)
+mesh = SubResource("Cap")
+
+[node name="Column1" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-200, -3.11074, -132.73)
+rotation = Vector3(0, -0.354702, 0)
+scale = Vector3(1, 15.7785, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital2" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-150, 4.14806, -114.618)
+rotation = Vector3(0, -0.339921, 0)
+mesh = SubResource("Cap")
+
+[node name="Column2" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-150, -3.63597, -114.618)
+rotation = Vector3(0, -0.339921, 0)
+scale = Vector3(1, 14.7281, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital3" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-100, 3.14982, -97.4073)
+rotation = Vector3(0, -0.322672, 0)
+mesh = SubResource("Cap")
+
+[node name="Column3" type="MeshInstance3D" parent="Piers"]
+position = Vector3(-100, -4.13509, -97.4073)
+rotation = Vector3(0, -0.322672, 0)
+scale = Vector3(1, 13.7298, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital4" type="MeshInstance3D" parent="Piers"]
+position = Vector3(0, 1.33981, -66.2001)
+rotation = Vector3(0, -0.280468, 0)
+mesh = SubResource("Cap")
+
+[node name="Column4" type="MeshInstance3D" parent="Piers"]
+position = Vector3(0, -5.0401, -66.2001)
+rotation = Vector3(0, -0.280468, 0)
+scale = Vector3(1, 11.9198, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital5" type="MeshInstance3D" parent="Piers"]
+position = Vector3(100, -0.171852, -40.137)
+rotation = Vector3(0, -0.227471, 0)
+mesh = SubResource("Cap")
+
+[node name="Column5" type="MeshInstance3D" parent="Piers"]
+position = Vector3(100, -5.79593, -40.137)
+rotation = Vector3(0, -0.227471, 0)
+scale = Vector3(1, 10.4081, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital6" type="MeshInstance3D" parent="Piers"]
+position = Vector3(150, -0.797152, -29.356)
+rotation = Vector3(0, -0.196748, 0)
+mesh = SubResource("Cap")
+
+[node name="Column6" type="MeshInstance3D" parent="Piers"]
+position = Vector3(150, -6.10858, -29.356)
+rotation = Vector3(0, -0.196748, 0)
+scale = Vector3(1, 9.78285, 1)
+mesh = SubResource("Pier")
+
+[node name="Capital7" type="MeshInstance3D" parent="Piers"]
+position = Vector3(200, -1.32549, -20.2468)
+rotation = Vector3(0, -0.163142, 0)
+mesh = SubResource("Cap")
+
+[node name="Column7" type="MeshInstance3D" parent="Piers"]
+position = Vector3(200, -6.37274, -20.2468)
+rotation = Vector3(0, -0.163142, 0)
+scale = Vector3(1, 9.25451, 1)
+mesh = SubResource("Pier")
+
+[node name="Banks" type="Node3D" parent="."]
+position = Vector3(0, 0, -66.2)
+rotation = Vector3(0, -0.278, 0)
+
+[node name="HighBank" type="Node3D" parent="Banks"]
+
+[node name="Terrace" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-194, -6, 0)
+scale = Vector3(104, 12, 444)
+mesh = SubResource("Block")
+
+[node name="Embankment" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-121, -5.75, 0)
+rotation = Vector3(0, 0, -0.144)
+scale = Vector3(44, 5.25, 440)
+mesh = SubResource("Granite")
+
+[node name="Quay" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-106, -9, 0)
+scale = Vector3(22, 6.6, 440)
+mesh = SubResource("Granite")
+
+[node name="Promenade" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-104, -5.63, 0)
+scale = Vector3(17, 0.24, 440)
+mesh = SubResource("Block")
+
+[node name="Parapet" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-95.5, -5.2, 0)
+scale = Vector3(0.82, 0.86, 440)
+mesh = SubResource("Granite")
+
+[node name="Wood1" parent="Banks/HighBank" instance=ExtResource("trees")]
+position = Vector3(-142, -1.1, -153)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.79, 0.71, 1)
+
+[node name="Wood2" parent="Banks/HighBank" instance=ExtResource("pines")]
+position = Vector3(-142, -1.1, -66)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.79, 0.71, 1)
+
+[node name="Wood3" parent="Banks/HighBank" instance=ExtResource("trees")]
+position = Vector3(-142, -1.1, 66)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.79, 0.71, 1)
+
+[node name="Wood4" parent="Banks/HighBank" instance=ExtResource("pines")]
+position = Vector3(-142, -1.1, 153)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.79, 0.71, 1)
+
+[node name="House1" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-159, 12, -139)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 0.827586, 1)
+mesh = SubResource("Apartments")
+
+[node name="Roof1" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-159, 24, -139)
+scale = Vector3(14, 0.76, 33)
+mesh = SubResource("Steel")
+
+[node name="House2" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-174, 16.5, -87)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1.06452, 1)
+mesh = SubResource("Tower")
+
+[node name="Roof2" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-174, 33, -87)
+scale = Vector3(14, 0.76, 27)
+mesh = SubResource("Steel")
+
+[node name="House3" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-169, 13, -46)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 0.896552, 1)
+mesh = SubResource("Apartments")
+
+[node name="Roof3" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-169, 26, -46)
+scale = Vector3(14, 0.76, 33)
+mesh = SubResource("Steel")
+
+[node name="House4" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-160, 15, 50)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 0.967742, 1)
+mesh = SubResource("Tower")
+
+[node name="Roof4" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-160, 30, 50)
+scale = Vector3(14, 0.76, 27)
+mesh = SubResource("Steel")
+
+[node name="House5" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-163, 10.5, 101)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 0.724138, 1)
+mesh = SubResource("Apartments")
+
+[node name="Roof5" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-163, 21, 101)
+scale = Vector3(14, 0.76, 33)
+mesh = SubResource("Steel")
+
+[node name="House6" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-154, 14, 132)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 0.903226, 1)
+mesh = SubResource("Tower")
+
+[node name="Roof6" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-154, 28, 132)
+scale = Vector3(14, 0.76, 27)
+mesh = SubResource("Steel")
+
+[node name="Lamp1" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, -146)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb1" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, -146)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp2" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, -119)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb2" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, -119)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp3" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, -92)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb3" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, -92)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp4" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, -65)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb4" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, -65)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp5" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, -38)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb5" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, -38)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp6" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, 32)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb6" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, 32)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp7" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, 59)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb7" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, 59)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp8" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, 86)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb8" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, 86)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp9" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, 113)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb9" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, 113)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Lamp10" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -3.15, 140)
+scale = Vector3(0.24, 4.76, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Bulb10" type="MeshInstance3D" parent="Banks/HighBank"]
+position = Vector3(-97, -0.72, 140)
+scale = Vector3(0.56, 0.75, 0.56)
+mesh = SubResource("Light")
+
+[node name="Meadow" type="Node3D" parent="Banks"]
+
+[node name="Ground" type="MeshInstance3D" parent="Banks/Meadow"]
+position = Vector3(174, -9.56, 0)
+scale = Vector3(152, 6.48, 444)
+mesh = SubResource("Block")
+
+[node name="Beach" type="MeshInstance3D" parent="Banks/Meadow"]
+position = Vector3(92, -10, 0)
+rotation = Vector3(0, 0, 0.224)
+scale = Vector3(19, 3.54, 442)
+mesh = SubResource("Granite")
+
+[node name="Wood1" parent="Banks/Meadow" instance=ExtResource("pines")]
+position = Vector3(109, -6.95, -153)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.79, 0.62, 1)
+
+[node name="Wood2" parent="Banks/Meadow" instance=ExtResource("trees")]
+position = Vector3(113, -6.95, -66)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.79, 0.79, 1)
+
+[node name="Wood3" parent="Banks/Meadow" instance=ExtResource("pines")]
+position = Vector3(109, -6.95, 66)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.79, 0.62, 1)
+
+[node name="Wood4" parent="Banks/Meadow" instance=ExtResource("trees")]
+position = Vector3(113, -6.95, 153)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.79, 0.79, 1)
+
+[node name="Spit1_1" type="MeshInstance3D" parent="Banks"]
+position = Vector3(-83, -11.8, -122)
+rotation = Vector3(0, 0.62, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove1_1" parent="Banks" instance=ExtResource("trees")]
+position = Vector3(-83, -9.6, -122)
+rotation = Vector3(0, 0.62, 0)
+scale = Vector3(0.79, 0.61, 1)
+
+[node name="Spit1_2" type="MeshInstance3D" parent="Banks"]
+position = Vector3(-46, -11.8, -144)
+rotation = Vector3(0, 0.46, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove1_2" parent="Banks" instance=ExtResource("pines")]
+position = Vector3(-46, -9.6, -144)
+rotation = Vector3(0, 0.46, 0)
+scale = Vector3(0.79, 0.77, 1)
+
+[node name="Spit1_3" type="MeshInstance3D" parent="Banks"]
+position = Vector3(16, -11.8, -158)
+rotation = Vector3(0, -0.12, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove1_3" parent="Banks" instance=ExtResource("trees")]
+position = Vector3(16, -9.6, -158)
+rotation = Vector3(0, -0.12, 0)
+scale = Vector3(0.79, 0.69, 1)
+
+[node name="Spit1_4" type="MeshInstance3D" parent="Banks"]
+position = Vector3(76, -11.8, -135)
+rotation = Vector3(0, -0.57, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove1_4" parent="Banks" instance=ExtResource("pines")]
+position = Vector3(76, -9.6, -135)
+rotation = Vector3(0, -0.57, 0)
+scale = Vector3(0.79, 0.9, 1)
+
+[node name="Spit2_1" type="MeshInstance3D" parent="Banks"]
+position = Vector3(-83, -11.8, 122)
+rotation = Vector3(0, -0.62, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove2_1" parent="Banks" instance=ExtResource("trees")]
+position = Vector3(-83, -9.6, 122)
+rotation = Vector3(0, 2.52159, 0)
+scale = Vector3(0.79, 0.61, 1)
+
+[node name="Spit2_2" type="MeshInstance3D" parent="Banks"]
+position = Vector3(-46, -11.8, 144)
+rotation = Vector3(0, -0.46, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove2_2" parent="Banks" instance=ExtResource("pines")]
+position = Vector3(-46, -9.6, 144)
+rotation = Vector3(0, 2.68159, 0)
+scale = Vector3(0.79, 0.77, 1)
+
+[node name="Spit2_3" type="MeshInstance3D" parent="Banks"]
+position = Vector3(16, -11.8, 158)
+rotation = Vector3(0, 0.12, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove2_3" parent="Banks" instance=ExtResource("trees")]
+position = Vector3(16, -9.6, 158)
+rotation = Vector3(0, 3.26159, 0)
+scale = Vector3(0.79, 0.69, 1)
+
+[node name="Spit2_4" type="MeshInstance3D" parent="Banks"]
+position = Vector3(76, -11.8, 135)
+rotation = Vector3(0, 0.57, 0.02)
+scale = Vector3(93, 7.8, 27)
+mesh = SubResource("Block")
+
+[node name="Grove2_4" parent="Banks" instance=ExtResource("pines")]
+position = Vector3(76, -9.6, 135)
+rotation = Vector3(0, 3.71159, 0)
+scale = Vector3(0.79, 0.9, 1)
+
+[node name="Pier" type="Node3D" parent="Banks"]
+position = Vector3(0, -9.6, 0)
+
+[node name="Pontoon" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(72, 0.2, 55)
+scale = Vector3(34, 1.08, 5)
+mesh = SubResource("Steel")
+
+[node name="Boardwalk" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(72, 0.78, 55)
+scale = Vector3(34, 0.16, 5.2)
+mesh = SubResource("Paint")
+
+[node name="Ramp" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(94, 2, 55)
+rotation = Vector3(0, 0, 0.172)
+scale = Vector3(15, 0.78, 4)
+mesh = SubResource("Granite")
+
+[node name="Bitt1" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(56, 0.62, 52.4)
+scale = Vector3(0.47, 2.1, 0.5)
+mesh = SubResource("Vermilion")
+
+[node name="Bitt2" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(65, 0.62, 52.4)
+scale = Vector3(0.47, 2.1, 0.5)
+mesh = SubResource("Vermilion")
+
+[node name="Bitt3" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(74, 0.62, 52.4)
+scale = Vector3(0.47, 2.1, 0.5)
+mesh = SubResource("Vermilion")
+
+[node name="Bitt4" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(83, 0.62, 52.4)
+scale = Vector3(0.47, 2.1, 0.5)
+mesh = SubResource("Vermilion")
+
+[node name="BeaconPost" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(56, 2.24, 56)
+scale = Vector3(0.44, 4.3, 0.44)
+mesh = SubResource("Vermilion")
+
+[node name="WhiteBand" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(56, 3, 56)
+scale = Vector3(0.48, 1.04, 0.48)
+mesh = SubResource("Paint")
+
+[node name="Signal" type="MeshInstance3D" parent="Banks/Pier"]
+position = Vector3(56, 4.61, 56)
+scale = Vector3(0.6, 0.59, 0.6)
+mesh = SubResource("Beacon")
+
+[node name="Ferry" type="Node3D" parent="Banks"]
+position = Vector3(51.5, -9.55, 54)
+
+[node name="Hull" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 0.38, 0)
+scale = Vector3(6.1, 2.22, 28.6)
+mesh = SubResource("Steel")
+
+[node name="Waterline" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 0.25, 0)
+scale = Vector3(6.16, 0.51, 28.66)
+mesh = SubResource("Vermilion")
+
+[node name="Deck" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 1.64, 0)
+scale = Vector3(6.02, 0.54, 28.57)
+mesh = SubResource("Paint")
+
+[node name="Bow" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 0.38, -16.14)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("Bow")
+
+[node name="BootStripe" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 0.25, -16.14)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("BootStripe")
+
+[node name="Foredeck" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 1.64, -16.14)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("Foredeck")
+
+[node name="Cabin" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.74, 0)
+scale = Vector3(5.18, 2, 21.5)
+mesh = SubResource("Paint")
+
+[node name="Windows" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, 0)
+scale = Vector3(5.26, 0.81, 21.57)
+mesh = SubResource("Light")
+
+[node name="Stanchion1" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, -10.5)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion2" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, -7)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion3" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, -3.5)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion4" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, 0)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion5" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, 3.5)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion6" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, 7)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Stanchion7" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 2.93, 10.5)
+scale = Vector3(5.34, 0.87, 0.24)
+mesh = SubResource("Steel")
+
+[node name="Awning" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 3.77, 0)
+scale = Vector3(5.92, 0.33, 23)
+mesh = SubResource("Steel")
+
+[node name="PilotHouse" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 4.83, -7.39)
+scale = Vector3(4.21, 2.08, 5)
+mesh = SubResource("Paint")
+
+[node name="BridgeWindows" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 5, -7.39)
+scale = Vector3(4.28, 1.06, 5.09)
+mesh = SubResource("Steel")
+
+[node name="Stack" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 5.18, 6)
+scale = Vector3(2.05, 3, 2.3)
+mesh = SubResource("Vermilion")
+
+[node name="StackCap" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 6.89, 6)
+scale = Vector3(2.19, 0.56, 2.46)
+mesh = SubResource("Steel")
+
+[node name="Mast" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 7.36, -6)
+scale = Vector3(0.22, 4.72, 0.22)
+mesh = SubResource("Paint")
+
+[node name="TopLight" type="MeshInstance3D" parent="Banks/Ferry"]
+position = Vector3(0, 9.78, -6)
+scale = Vector3(0.41, 0.41, 0.41)
+mesh = SubResource("Light")
