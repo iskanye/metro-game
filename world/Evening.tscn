@@ -12,7 +12,11 @@
 
 [ext_resource type="PackedScene" path="res://collection/Tour.tscn" id="tour"]
 
-[ext_resource type="Script" path="res://ride.gd" id="e0"]
+[ext_resource type="Script" path="res://world/metro.gd" id="e0"]
+
+[ext_resource type="Script" path="res://player/walker.gd" id="walker"]
+
+[ext_resource type="Script" path="res://sound/soundscape.gd" id="audio"]
 
 [ext_resource type="Texture2D" path="res://art/dusk.jpg" id="e1"]
 
@@ -76,7 +80,7 @@
 
 [ext_resource type="AudioStreamOggVorbis" path="res://sound/arrival.ogg" id="e31"]
 
-[ext_resource type="Shader" path="res://film.gdshader" id="e32"]
+[ext_resource type="Shader" path="res://shaders/film.gdshader" id="e32"]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="route_1"]
 
@@ -628,6 +632,7 @@ rotation = Vector3(0,-1.23,0)
 motion_mode = 1
 platform_floor_layers = 0
 platform_wall_layers = 0
+script = ExtResource("walker")
 
 [node name="Shape" type="CollisionShape3D" parent="Walker"]
 position = Vector3(0, 0.91, 0)
@@ -649,50 +654,70 @@ spot_angle = 33.0
 spot_angle_attenuation = 0.8
 spot_attenuation = 0.82
 
-[node name="Air" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("e19")
-volume_db = -10.0
-
-[node name="Step" type="AudioStreamPlayer" parent="."]
+[node name="Step" type="AudioStreamPlayer" parent="Walker"]
 process_mode = 1
 stream = ExtResource("e22")
 volume_db = -10.0
 
-[node name="Platform0" type="AudioStreamPlayer" parent="."]
+[node name="Audio" type="Node" parent="."]
 process_mode = 1
+script = ExtResource("audio")
+
+[node name="Air" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("e19")
+volume_db = -10.0
+
+[node name="Platform0" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e25")
 volume_db = -60.0
 
-[node name="Platform1" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Platform1" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e26")
 volume_db = -60.0
 
-[node name="Platform2" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Platform2" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e27")
 volume_db = -60.0
 
-[node name="Platform3" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Platform3" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e28")
 volume_db = -60.0
 
-[node name="Platform4" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Platform4" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e29")
 volume_db = -60.0
 
-[node name="Coach" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Coach" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e30")
 volume_db = -60.0
 
-[node name="Arrival" type="AudioStreamPlayer" parent="."]
-process_mode = 1
+[node name="Arrival" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("e31")
 volume_db = -60.0
+
+[node name="Voice" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_16")
+volume_db = -6.0
+
+[node name="Next0" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_17")
+volume_db = -6.0
+
+[node name="Next1" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_18")
+volume_db = -6.0
+
+[node name="Next2" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_19")
+volume_db = -6.0
+
+[node name="Next3" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_20")
+volume_db = -6.0
+
+[node name="Next4" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("route_21")
+volume_db = -6.0
 
 [node name="Grain" type="CanvasLayer" parent="."]
 process_mode = 1
@@ -1216,36 +1241,6 @@ max_distance = 88.0
 volume_db = -9
 unit_size = 12.0
 
-[node name="Voice" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_16")
-volume_db = -6.0
-
-[node name="Next0" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_17")
-volume_db = -6.0
-
-[node name="Next1" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_18")
-volume_db = -6.0
-
-[node name="Next2" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_19")
-volume_db = -6.0
-
-[node name="Next3" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_20")
-volume_db = -6.0
-
-[node name="Next4" type="AudioStreamPlayer" parent="."]
-process_mode = 1
-stream = ExtResource("route_21")
-volume_db = -6.0
-
 [node name="Tour" instance=ExtResource("tour") parent="."]
 process_mode = 1
 position = Vector3(0, 0, 0)
@@ -1258,3 +1253,11 @@ mesh = SubResource("s4")
 [node name="DepotWall2" type="MeshInstance3D" parent="Line"]
 position = Vector3(5400, 2, -6.2)
 mesh = SubResource("s4")
+
+[connection signal="interact" from="Walker" to="Tour" method="interact"]
+[connection signal="arrival" from="East" to="Audio" method="arrival"]
+[connection signal="service_warning" from="East" to="Audio" method="service_warning"]
+[connection signal="next_station" from="East" to="Audio" method="announce"]
+[connection signal="arrival" from="West" to="Audio" method="arrival"]
+[connection signal="service_warning" from="West" to="Audio" method="service_warning"]
+[connection signal="next_station" from="West" to="Audio" method="announce"]

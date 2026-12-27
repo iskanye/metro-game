@@ -6,7 +6,7 @@
 
 [ext_resource type="Texture2D" path="res://surfaces/marble_01.jpg" id="e0"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e1"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e1"]
 
 [ext_resource type="PackedScene" path="res://stations/details/ClockTower.glb" id="e2"]
 

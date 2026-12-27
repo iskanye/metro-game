@@ -1,5 +1,6 @@
 extends Node3D
 
+const Walker := preload("res://player/walker.gd")
 const TOTAL := 15
 const COMPLETE := (1 << TOTAL) - 1
 const PER_STOP := 3
@@ -11,7 +12,8 @@ var unsaved := false
 var time := 0.0
 var retry_delay := 0.0
 
-@onready var game = get_parent()
+@onready var walker: Walker = $"../Walker"
+@onready var exhibits := get_tree().get_nodes_in_group("exhibits")
 @onready var badges := $Badges.get_children()
 
 
@@ -32,7 +34,7 @@ func refresh() -> void:
 		$Information.get_node("Caption%d" % i).text = badges[i].get_meta(
 			"story" if found else "hint"
 		)
-	$Information/Count.text = "%d / 15" % count()
+	$Information/Count.text = "%d / %d" % [count(), TOTAL]
 	$Information/Pass.visible = full()
 	$Information/Empty.visible = not full()
 
@@ -72,12 +74,37 @@ func full() -> bool:
 	return mask == COMPLETE
 
 
+func interact() -> void:
+	if collect():
+		return
+	var item := nearby_exhibit()
+	if item:
+		item.activate()
+
+
+func nearby_exhibit() -> Node:
+	var badge_index := (walker.station + 1) * PER_STOP - 1
+	if walker.seated or walker.riding or walker.track >= 0 or not has_pin(badge_index):
+		return null
+	var point: Vector3 = badges[badge_index].global_position
+	var eyes := walker.eyes
+	var offset := point - eyes.global_position
+	if offset.length_squared() > 7.84 or offset.z <= 0.0:
+		return null
+	if offset.length_squared() > 0.61 and -eyes.global_basis.z.dot(offset.normalized()) < 0.45:
+		return null
+	for item in exhibits:
+		if item.global_position.distance_squared_to(point) < 4.0:
+			return item
+	return null
+
+
 func target() -> int:
-	if game.riding != null or game.track >= 0 or game.seated:
+	if walker.riding != null or walker.track >= 0 or walker.seated:
 		return -1
-	var eye: Camera3D = game.eyes
+	var eye: Camera3D = walker.eyes
 	for n in PER_STOP:
-		var i: int = game.station * PER_STOP + n
+		var i: int = walker.station * PER_STOP + n
 		if has_pin(i):
 			continue
 		var point: Vector3 = badges[i].global_position
@@ -87,7 +114,7 @@ func target() -> int:
 		if diff.length_squared() > 0.61 and -eye.global_basis.z.dot(diff.normalized()) < 0.52:
 			continue
 		var query := PhysicsRayQueryParameters3D.create(
-			eye.global_position, point, 1, [game.walker.get_rid()]
+			eye.global_position, point, Walker.PLATFORM_MASK, [walker.get_rid()]
 		)
 		if eye.get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			return i
@@ -105,7 +132,7 @@ func collect() -> bool:
 	if full():
 		$Stamp.play()
 	else:
-		$Clasp.pitch_scale = 0.91 + 0.085 * (i % 3)
+		$Clasp.pitch_scale = 0.91 + 0.085 * (i % PER_STOP)
 		$Clasp.play()
 	return true
 
@@ -120,7 +147,7 @@ func _physics_process(dt: float) -> void:
 			retry_save()
 	time += dt
 	for n in PER_STOP:
-		var i: int = game.station * PER_STOP + n
+		var i: int = walker.station * PER_STOP + n
 		if has_pin(i):
 			continue
 		var shine := pow(maxf(0.0, sin(time * 2.95 + i)), 4.0)

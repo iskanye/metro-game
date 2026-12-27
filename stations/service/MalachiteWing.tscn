@@ -12,7 +12,7 @@
 
 [ext_resource type="PackedScene" path="res://stations/service/Lockers.glb" id="e5"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e6"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e6"]
 
 [ext_resource type="PackedScene" path="res://stations/Bench.tscn" id="e7"]
 

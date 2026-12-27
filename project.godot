@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Бережск • Вечерняя линия"
-run/main_scene="res://Evening.tscn"
+run/main_scene="res://world/Evening.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 [display]
 window/size/viewport_width=1280

@@ -1,6 +1,8 @@
 extends SceneTree
 ## Runs against the real main scene at 60 physics ticks per second.
 
+const Route := preload("res://rail/line.gd")
+const Walker := preload("res://player/walker.gd")
 const STATIONS := 5
 const ISLANDS := [0, 1, 4]
 const SPACING := 2520.0
@@ -8,7 +10,8 @@ const STATION_CYCLE := 178.0
 const TEST_HZ := 60
 
 var game: Node
-var player: CharacterBody3D
+var player: Walker
+var album: Node
 var checks := 0
 var failures := 0
 var save_path := "user://test_metro_%d_%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
@@ -47,7 +50,8 @@ func _check(condition: bool, label: String) -> void:
 func _load_world() -> void:
 	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	game = main.instantiate()
-	game.get_node("Tour").save_path = save_path
+	album = game.get_node("Tour")
+	album.save_path = save_path
 	root.add_child(game)
 	current_scene = game
 	player = game.walker
@@ -91,10 +95,10 @@ func _walk(code: Key, frames: int) -> void:
 
 
 func _place(x: float, z: float, time := 0.0, track := -1) -> void:
-	game.riding = null
-	game.seated = false
-	game.stair = 0.0
-	game.track = track
+	player.riding = null
+	player.seated = false
+	player.stair = 0.0
+	player.track = track
 	game.clock = time
 	game.update_timer = 0.0
 	player.collision_mask = 2 if track >= 0 else 1
@@ -162,40 +166,47 @@ func _test_trip() -> void:
 	_check(east.direction == 1 and west.direction == -1 and game.clock < 1, "no train controls")
 	_tap(KEY_ESCAPE)
 	var frozen: float = game.clock
+	var torch := player.get_node("Eyes/Torch")
+	_tap(KEY_L)
+	_check(not torch.visible, "flashlight disabled on pause")
 	await _frames(20)
 	_check(game.clock == frozen, "pause")
 	_tap(KEY_ESCAPE)
+	_tap(KEY_L)
+	_check(torch.visible, "flashlight after pause")
+	_tap(KEY_L)
 	await _walk(KEY_W, 113)
-	_check(game.riding == east, "boarding")
+	_check(player.riding == east, "boarding")
 	await _walk(KEY_D, 93)
 	_tap(KEY_F)
-	_check(game.seated, "seat")
+	_check(player.seated, "seat")
 	game.clock = 22.3
 	await _frames(246)
-	_check(not east.boarding and game.riding == east, "departure")
+	_check(not east.boarding and player.riding == east, "departure")
+	_check(game.get_node("Audio/Next3").playing, "Basseyn announcement")
 	await _frames(34 * TEST_HZ)
-	_check(player.position.x > 400 and game.riding == east, "travelling")
+	_check(player.position.x > 400 and player.riding == east, "travelling")
 	await _frames(43 * TEST_HZ)
-	_check(game.station == 3 and game.riding == east, "past midpoint")
+	_check(player.station == 3 and player.riding == east, "past midpoint")
 	await _frames(72 * TEST_HZ)
-	_check(game.station == 3 and east.boarding, "arrival at Basseyn")
+	_check(player.station == 3 and east.boarding, "arrival at Basseyn")
 	_tap(KEY_F)
 	await _walk(KEY_A, 93)
 	await _walk(KEY_S, 118)
-	_check(game.riding == null and player.position.z > 2, "exit")
+	_check(player.riding == null and player.position.z > 2, "exit")
 
 
 func _test_service() -> void:
 	var west = game.trains[1]
 	await _place(0, 3.8, 14)
 	await _frames(136)
-	_check(game.get_node("Voice").playing and west.service, "service announcement")
+	_check(game.get_node("Audio/Voice").playing and west.service, "service announcement")
 	await _place(0, -10, 28)
 	await _walk(KEY_S, 84)
-	_check(game.riding == null and player.position.z < -7.9 and not west.boarding, "no boarding")
+	_check(player.riding == null and player.position.z < -7.9 and not west.boarding, "no boarding")
 	await _place(0, 4, 25)
 	await _frames(700)
-	_check(game.trains[0].position.x > 50 and game.riding == null, "leaves without player")
+	_check(game.trains[0].position.x > 50 and player.riding == null, "leaves without player")
 
 
 func _test_station(station: int) -> void:
@@ -205,11 +216,11 @@ func _test_station(station: int) -> void:
 		await _place(x + 36 * side, 13.07)
 		_key(KEY_SHIFT, true)
 		await _walk(KEY_W, 142)
-		_check(game.stair != 0 and player.position.y < -3, "downstairs")
+		_check(player.stair != 0 and player.position.y < -3, "downstairs")
 		await _walk(KEY_W, 165 if island else 216)
-		_check(game.stair == 0 and player.position.y == 0 and player.position.z < -10.3, "cross")
+		_check(player.stair == 0 and player.position.y == 0 and player.position.z < -10.3, "cross")
 		await _walk(KEY_S, 314 if island else 366)
-		_check(game.stair == 0 and player.position.y == 0 and player.position.z > 12.08, "return")
+		_check(player.stair == 0 and player.position.y == 0 and player.position.z > 12.08, "return")
 		_key(KEY_SHIFT, false)
 	await _place(x + 54.2, 26.5)
 	await _walk(KEY_D, 286)
@@ -227,52 +238,62 @@ func _test_platform(station: int, lane: int) -> void:
 	var train = game.trains[lane]
 	var island := station in ISLANDS
 	var x := (station - 2) * SPACING
-	var z: float = train.track_z(x)
+	var z := 0.0 if lane == 0 else (-18.4 if island else -6.2)
 	# Sample the first passenger run on each track, five seconds into its stop.
 	var time: float = (station - 2) * train.direction * STATION_CYCLE + (1 if lane == 0 else 100)
 	var side: int = train.direction * (-1 if island else 1)
 	await _place(x, z + 3.46 * side, time)
+	_check(is_equal_approx(train.position.z, z), "track at station %d, lane %d" % [station, lane])
 	await _walk(KEY_W if side > 0 else KEY_S, 98)
 	var exit_only := (lane == 0 and station == 4) or (lane == 1 and station == 0)
-	_check(game.riding == (null if exit_only else train) and train.boarding, "platform door")
+	_check(player.riding == (null if exit_only else train) and train.boarding, "platform door")
 	await _walk(KEY_S if side > 0 else KEY_W, 98)
-	_check(game.riding == null and absf(player.position.z - z) > 2.0, "back on platform")
+	_check(player.riding == null and absf(player.position.z - z) > 2.0, "back on platform")
 	side = 1 if lane == 0 or island else -1
 	await _place(x - 42, z + 3 * side, time + 40)
 	await _walk(KEY_W if side > 0 else KEY_S, 78)
-	_check(game.track == lane and player.position.y < -0.9, "track access")
+	_check(player.track == lane and player.position.y < -0.9, "track access")
 	await _walk(KEY_S if side > 0 else KEY_W, 90)
-	_check(game.track == -1 and player.position.y == 0 and absf(player.position.z - z) > 2, "climb")
+	_check(
+		player.track == -1 and player.position.y == 0 and absf(player.position.z - z) > 2, "climb"
+	)
 
 
 func _test_tunnels() -> void:
 	await _place(-310, 0, 45, 0)
 	await _frames(9)
-	_check(absf(player.position.z) > 1.95 and game.track == 0, "refuge from passing train")
-	_check(game.SPURS.size() == 8 and game.WEST_SPURS.size() == 4, "number of tunnel rooms")
+	_check(absf(player.position.z) > 1.95 and player.track == 0, "refuge from passing train")
+	_check(Route.EAST_SPURS.size() == 8 and Route.WEST_SPURS.size() == 4, "number of tunnel rooms")
 	for lane in 2:
-		var spurs: Array = game.SPURS if lane == 0 else game.WEST_SPURS
+		var spurs: Array = Route.EAST_SPURS if lane == 0 else Route.WEST_SPURS
 		var z := 0.0 if lane == 0 else -6.2
 		for x in spurs:
 			var time := 0 if x == -310 or abs(x) == 4830 else 45
 			await _place(x, z, time, lane)
 			await _walk(KEY_S if lane == 0 else KEY_W, 377)
-			_check(game.track == lane and absf(player.position.z - z) > 9, "tunnel room")
+			_check(player.track == lane and absf(player.position.z - z) > 9, "tunnel room")
 			await _walk(KEY_W if lane == 0 else KEY_S, 377)
 			_check(absf(player.position.z - z) < 1.6, "back on tracks")
 
 
 func _test_album() -> void:
 	for i in 15:
-		var pin: Vector3 = game.album.badges[i].global_position
+		var pin: Vector3 = album.badges[i].global_position
 		var side := 1 if i == 13 else -1
 		await _place(pin.x, pin.z + side * 1.52)
 		player.rotation.y = PI if side < 0 else 0
-		game.eyes.rotation.x = -0.19
+		player.eyes.rotation.x = -0.19
 		await _frames(4)
 		_tap(KEY_E)
-		_check(game.album.has_pin(i), "badge %d" % i)
-	_check(game.album.full() and game.album.get_node("Information/Pass").visible, "gold pass")
+		_check(album.has_pin(i), "badge %d" % i)
+		if i % 3 == 2:
+			_tap(KEY_E)
+			var active := false
+			for exhibit in get_nodes_in_group("exhibits"):
+				if exhibit.global_position.distance_to(pin) < 2.0 and exhibit.remaining > 0.0:
+					active = true
+			_check(active, "exhibit at station %d" % player.station)
+	_check(album.full() and album.get_node("Information/Pass").visible, "gold pass")
 	await _unload_world()
 	await _load_world()
-	_check(game.album.full() and game.album.get_node("Information/Pass").visible, "restored pass")
+	_check(album.full() and album.get_node("Information/Pass").visible, "restored pass")

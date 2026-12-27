@@ -6,7 +6,7 @@
 
 [ext_resource type="Texture2D" path="res://art/stone.png" id="e1"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e2"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e2"]
 
 [ext_resource type="PackedScene" path="res://stations/details/Amethyst.glb" id="e3"]
 

@@ -16,7 +16,7 @@
 
 [ext_resource type="PackedScene" path="res://rail/rooms/KinoSeat.glb" id="spur_e7"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="spur_e8"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="spur_e8"]
 
 [ext_resource type="Shader" path="res://rail/rooms/cinema.gdshader" id="spur_e9"]
 

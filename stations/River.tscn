@@ -14,9 +14,9 @@
 
 [ext_resource type="PackedScene" path="res://models/Sedan.glb" id="e4"]
 
-[ext_resource type="Script" path="res://traffic.gd" id="e5"]
+[ext_resource type="Script" path="res://ambience/traffic.gd" id="e5"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e6"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e6"]
 
 [ext_resource type="PackedScene" path="res://models/Taxi.glb" id="e7"]
 

@@ -1,0 +1,252 @@
+extends CharacterBody3D
+
+signal interact
+
+const Route := preload("res://rail/line.gd")
+const Train := preload("res://rail/schedule.gd")
+const PLATFORM_MASK := 1
+const TRACK_MASK := 2
+const STAIR_MASK := 4
+
+var station := Route.ORIGIN
+var seated := false
+var stride := 0.0
+var foot := 0.0
+var riding: Train
+var track := -1
+var stair := 0.0
+var stand_position := Vector3.ZERO
+
+@onready var eyes: Camera3D = $Eyes
+@onready var seats := $"../Line".find_children("Seat", "Marker3D", true, false)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var sensitivity := 0.0024 * eyes.fov / 73.0
+		rotate_y(-event.relative.x * sensitivity)
+		eyes.rotation.x = clampf(eyes.rotation.x - event.relative.y * sensitivity, -1.47, 1.47)
+	if event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_F:
+				sit()
+			KEY_L:
+				$Eyes/Torch.visible = not $Eyes/Torch.visible
+			KEY_E:
+				interact.emit()
+
+
+func sit() -> void:
+	if seated:
+		position = riding.to_global(stand_position) if riding else stand_position
+		seated = false
+		return
+	if track >= 0 or stair != 0:
+		return
+	var spot := position
+	var yaw := rotation.y
+	if riding:
+		var local: Vector3 = riding.to_local(spot)
+		var seat_offset := absf(wrapf(local.x, -10.0, 10.0))
+		if seat_offset < 1.2 or absf(seat_offset - 6) < 1.2 or seat_offset > 9.45:
+			return
+		stand_position = local
+		var side := 1 if local.z >= 0 else -1
+		local.z = side * 0.98
+		spot = riding.to_global(local)
+		yaw = riding.rotation.y + (0.0 if side > 0 else PI)
+	else:
+		var best := 1.8
+		for seat in seats:
+			var dist: float = seat.global_position.distance_to(position)
+			if dist < best:
+				best = dist
+				spot = seat.global_position
+				yaw = seat.global_rotation.y
+		if best == 1.8:
+			return
+		stand_position = position
+	position = spot
+	rotation.y = yaw
+	eyes.rotation.x = 0
+	seated = true
+
+
+func island() -> bool:
+	return Route.is_island(station)
+
+
+func local_x() -> float:
+	return position.x - Route.station_x(station)
+
+
+func place_on_platform(line: int, x: float, z: float) -> void:
+	seated = false
+	riding = null
+	track = -1
+	collision_mask = PLATFORM_MASK
+	var sign_z := 1 if line == 0 or island() else -1
+	if line == 0 and island() and z < 0.0:
+		sign_z = -1
+	var center := Route.station_x(station)
+	x = clampf(x, center - 58.0, center + 58.0)
+	position = Vector3(x, 0, Route.track_z(line, x) + sign_z * 2.85)
+
+
+func walk_tracks(train: Train) -> void:
+	var x := clampf(position.x, -5158.0, 5158.0)
+	var station_distance := absf(local_x())
+	var z0: float = Route.track_z(track, x)
+	var z := position.z - z0
+	var ramp := absf(station_distance - 42.0) < 1.05
+	var sign_z := 1.0 if track == 0 or island() else -1.0
+	var in_station := station_distance <= 60.5
+	var branch := Route.has_spur(track, x)
+	# A passing train automatically guides a walker to the recessed walkway.
+	var separation: float = absf(x - train.position.x)
+	var margin := 20.0 if train.service else 33.2
+	var approaching: bool = (x - train.position.x) * train.direction >= 0
+	var clearance := margin + (16.0 if approaching else 0.0)
+	var refuge := -1.0 if track == 0 else 1.0
+	if in_station:
+		if separation < clearance:
+			place_on_platform(track, x, z if not island() or track == 1 else 1.0)
+			return
+		var floor_limit := 1.269
+		if ramp and z * sign_z >= 1.57:
+			collision_mask = PLATFORM_MASK
+			track = -1
+			position = Vector3(x, 0, z0 + sign_z * 2.07)
+			return
+		if sign_z > 0:
+			z = clampf(z, -floor_limit, 1.58 if ramp else floor_limit)
+		else:
+			z = clampf(z, -1.58 if ramp else -floor_limit, floor_limit)
+	elif separation < clearance and absf(z) < 1.96:
+		if z * refuge < 0:
+			refuge = -refuge
+		z = move_toward(z, refuge * 1.97, 0.28)
+		if separation < margin + 1.1:
+			z = refuge * 1.97
+	if not in_station:
+		if not branch or track == 0:
+			z = maxf(z, -1.968)
+		if not branch or track == 1:
+			z = minf(z, 1.968)
+	var height := -1.08 + (1.08 * clampf((z * sign_z - 0.1) / 1.44, 0, 1) if ramp else 0.0)
+	position = Vector3(x, height, z + z0)
+
+
+func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
+	var x := local_x()
+	var z := position.z
+	var far_landing := -10.30 if island() else -14.76
+	if stair != 0.0:
+		position.x = clampf(position.x, stair - 1.026, stair + 1.026)
+		position.y = -4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
+		if z > 12.05 or z < far_landing:
+			stair = 0
+			collision_mask = PLATFORM_MASK
+		return
+	if (
+		absf(absf(x) - 36.0) < 1.049
+		and z > far_landing
+		and z < 12.05
+		and (previous.z >= 12.05 or previous.z <= far_landing)
+	):
+		stair = Route.station_x(station) + signf(x) * 36.0
+		collision_mask = STAIR_MASK
+		return
+	for lane in 2:
+		var car := trains[lane]
+		var center: float = Route.track_z(lane, position.x)
+		var d := z - center
+		var ramp_side := 1 if lane == 0 or island() else -1
+		if (
+			absf(absf(x) - 42.0) < 1.02
+			and d * ramp_side <= 1.95
+			and d * ramp_side > 0
+			and absf(car.position.x - position.x) > 51
+		):
+			track = lane
+			collision_mask = TRACK_MASK
+			position.z = center + ramp_side * 1.52
+			return
+		if absf(d) > 1.81:
+			continue
+		var dx: float = position.x - car.position.x
+		var door := absf(wrapf(dx, -10, 10))
+		if (
+			car.boarding
+			and not car.terminal
+			and absf(dx) < 27
+			and (door < 0.56 or absf(door - 6) < 0.56)
+			and d * car.side >= 0
+		):
+			if absf(d) < 1.415:
+				riding = car
+			return
+		position.z = center + signf(previous.z - center) * 1.811
+
+
+func on_moving_train() -> bool:
+	return riding != null and riding.speed > 0.001
+
+
+func advance(dt: float, clock: float, trains: Array[Train]) -> void:
+	var zoom := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	eyes.fov = move_toward(eyes.fov, 32.0 if zoom else 73.0, 179.0 * dt)
+	eyes.position.y = lerpf(eyes.position.y, 1.15 if seated else 1.61, minf(dt * 8, 1))
+	if not seated:
+		walk(trains)
+	eyes.rotation.z = 0.0028 * sin(clock * 3.0) * riding.speed if on_moving_train() else 0.0
+
+
+func walk(trains: Array[Train]) -> void:
+	var axes := Vector3(
+		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
+		0,
+		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
+	)
+	var pace := 4.8 if Input.is_physical_key_pressed(KEY_SHIFT) else 2.12
+	var previous := position
+	velocity = basis * axes.normalized() * pace
+	move_and_slide()
+	if riding:
+		var offset: Vector3 = riding.to_local(position)
+		if riding.boarding and offset.z * riding.side > 1.424:
+			riding = null
+	elif track >= 0:
+		walk_tracks(trains[track])
+	else:
+		walk_platform(previous, trains)
+	var dist := minf(0.081, position.distance_to(previous))
+	stride += dist * 4.35
+	foot -= dist
+	if dist > 0.001:
+		eyes.position.y += sin(stride * 2) * 0.004
+		if foot < 0:
+			$Step.pitch_scale = randf_range(0.85, 1.11) * (0.74 if track >= 0 else 1.0)
+			$Step.volume_db = -17 if riding else -13
+			$Step.play()
+			foot = 0.76
+
+
+func follow_train(car: Train, before: Transform3D, was_open: bool) -> void:
+	if riding == car:
+		var passenger := before.affine_inverse() * position
+		if was_open and not car.boarding:
+			if car.terminal:
+				place_on_platform(
+					car.line, car.position.x + roundf(passenger.x / 6.0) * 6.0, car.side
+				)
+				return
+			passenger.z = clampf(passenger.z, -1.045, 1.045)
+		position = car.to_global(passenger)
+		rotate_y(car.rotation.y - before.basis.get_euler().y)
+	elif was_open and not car.boarding and track < 0 and stair == 0.0:
+		var dz: float = position.z - car.position.z
+		if dz * car.side >= 0.0 and absf(dz) < 1.815 and absf(position.x - car.position.x) < 32:
+			position.z = car.position.z + car.side * 1.86

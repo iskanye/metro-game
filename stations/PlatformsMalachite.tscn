@@ -10,7 +10,7 @@
 
 [ext_resource type="Texture2D" path="res://art/iron.png" id="e4"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e5"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e5"]
 
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e6"]
 

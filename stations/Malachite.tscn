@@ -14,7 +14,7 @@
 
 [ext_resource type="Texture2D" path="res://art/era1.png" id="e4"]
 
-[ext_resource type="Shader" path="res://contact.gdshader" id="e5"]
+[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e5"]
 
 [ext_resource type="Texture2D" path="res://art/warning.png" id="e6"]
 
@@ -42,7 +42,7 @@
 
 [ext_resource type="PackedScene" path="res://models/Sedan.glb" id="e25"]
 
-[ext_resource type="Script" path="res://traffic.gd" id="e26"]
+[ext_resource type="Script" path="res://ambience/traffic.gd" id="e26"]
 
 [ext_resource type="PackedScene" path="res://models/Taxi.glb" id="e27"]
 

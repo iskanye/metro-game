@@ -1,11 +1,16 @@
 extends Node3D
 
+signal arrival
+signal service_warning
+signal next_station(index: int)
+
+const Route := preload("res://rail/line.gd")
+
 # Each run has an absolute slot. Only the nearest run on each track needs a model.
 const INTERVAL := 72.0
 const DWELL := 30.0
 const TRAVEL := 148.0
 const PERIOD := DWELL + TRAVEL
-const SPACING := 2520.0
 const RAMP := 16.0
 const LOCK := 26.5
 @export var line := 0
@@ -14,7 +19,7 @@ var side := 1
 var phase := -1000.0
 var serial := -999
 var service := false
-var stop := 2
+var stop := Route.ORIGIN
 var boarding := false
 var terminal := false
 var leaves: Array[Node3D] = []
@@ -29,7 +34,6 @@ var warning_event := ""
 var speed := 0.0
 var boards: Array[Node] = []
 
-@onready var game = get_parent()
 @onready var direction := 1 if line == 0 else -1
 
 
@@ -59,7 +63,7 @@ func _ready() -> void:
 
 
 func scheduled_time(clock: float, index: int) -> float:
-	return clock + (4.0 if line == 0 else -23.0) - (index - 2) * direction * PERIOD
+	return clock + (4.0 if line == 0 else -23.0) - (index - Route.ORIGIN) * direction * PERIOD
 
 
 func is_service(slot: int) -> bool:
@@ -67,19 +71,12 @@ func is_service(slot: int) -> bool:
 
 
 func distance_at(t: float) -> float:
-	var top := SPACING / (TRAVEL - RAMP)
+	var top := Route.SPACING / (TRAVEL - RAMP)
 	if t < RAMP:
 		return top * t * t / (2 * RAMP)
 	if TRAVEL - t < RAMP:
-		return SPACING - top * (TRAVEL - t) * (TRAVEL - t) / (2 * RAMP)
+		return Route.SPACING - top * (TRAVEL - t) * (TRAVEL - t) / (2 * RAMP)
 	return top * (t - RAMP * 0.5)
-
-
-func track_z(x: float) -> float:
-	if line == 0:
-		return 0.0
-	var gap := minf(absf(x + 2520.0), absf(absf(x) - 5040.0))
-	return -6.2 - 12.2 * clampf((260.0 - gap) / 200.0, 0.0, 1.0)
 
 
 func open_doors(amount: float) -> void:
@@ -101,7 +98,7 @@ func show_map() -> void:
 	var dest := stop + (direction if phase >= 0 else -direction)
 	var key := "map%d" % stop
 	if phase < 0:
-		key = "run%d%d" % [dest, stop] if dest in range(5) else key
+		key = "run%d%d" % [dest, stop] if dest in range(Route.NAMES.size()) else key
 	elif not terminal:
 		key = ("stop" if phase < DWELL else "run") + str(stop) + str(dest)
 	if printed == key:
@@ -114,9 +111,9 @@ func update_boards(clock: float, nearest: int) -> void:
 	var t := scheduled_time(clock, nearest)
 	var slot := floori(t / INTERVAL)
 	var when := fposmod(t, INTERVAL)
-	var at_end := nearest + direction not in range(5)
+	var at_end := nearest + direction not in range(Route.NAMES.size())
 	var route: String = (
-		"Конечная" if at_end else "До ст. «" + game.NAMES[4 if direction > 0 else 0] + "»"
+		"Конечная" if at_end else "До ст. «" + Route.NAMES[-1 if direction > 0 else 0] + "»"
 	)
 	var event := ""
 	if when >= DWELL:
@@ -142,7 +139,7 @@ func update_boards(clock: float, nearest: int) -> void:
 				board.get_node(face + "Time").text = event
 
 
-func tick(clock: float, nearest: int, observer: float) -> void:
+func tick(clock: float, nearest: int, observer: float, passenger_train: Node) -> void:
 	var base := scheduled_time(clock, nearest)
 	var slot := floori(base / INTERVAL)
 	var closest := INF
@@ -160,8 +157,8 @@ func tick(clock: float, nearest: int, observer: float) -> void:
 			dx = -distance_at(-t)
 		elif t > DWELL:
 			dx = distance_at(t - DWELL)
-		var train_x := (nearest - 2) * SPACING + direction * dx
-		if game.riding == self and i != old_slot:
+		var train_x := Route.station_x(nearest) + direction * dx
+		if passenger_train == self and i != old_slot:
 			continue
 		if absf(observer - train_x) < closest:
 			closest = absf(observer - train_x)
@@ -169,14 +166,14 @@ func tick(clock: float, nearest: int, observer: float) -> void:
 			serial = i
 			x = train_x
 	service = is_service(serial)
-	side = direction * (-1 if stop in [0, 1, 4] else 1)
-	terminal = stop + direction not in range(5)
+	side = direction * (-1 if Route.is_island(stop) else 1)
+	terminal = stop + direction not in range(Route.NAMES.size())
 	boarding = not service and phase >= 1.4 and phase < LOCK
 	var approaching := phase < 0
 	var travel_time := -phase if approaching else phase - DWELL
 	speed = clampf(minf(travel_time, TRAVEL - travel_time) / RAMP, 0, 1)
-	position = Vector3(x, 0, track_z(x))
-	rotation.y = -atan2(track_z(x + 25) - track_z(x - 25), 50.0)
+	position = Vector3(x, 0, Route.track_z(line, x))
+	rotation.y = -atan2(Route.track_z(line, x + 25) - Route.track_z(line, x - 25), 50.0)
 	visible = closest < 229.0 and absf(x) < 5350.0
 	$Train.visible = not service
 	$Service.visible = service
@@ -186,10 +183,12 @@ func tick(clock: float, nearest: int, observer: float) -> void:
 	open_doors(amount if not service else 0.0)
 	if not service and visible:
 		show_map()
-	update_sounds(closest, old_phase, old_slot, old_stop)
+	update_sounds(closest, old_phase, old_slot, old_stop, passenger_train)
 
 
-func update_sounds(closest: float, old_phase: float, old_slot: int, old_stop: int) -> void:
+func update_sounds(
+	closest: float, old_phase: float, old_slot: int, old_stop: int, passenger_train: Node
+) -> void:
 	if speed > 0.01 and closest < 93.0:
 		$Roll.volume_db = linear_to_db(0.17 * speed)
 		$Roll.pitch_scale = 0.78 + 0.38 * speed
@@ -200,15 +199,21 @@ func update_sounds(closest: float, old_phase: float, old_slot: int, old_stop: in
 	if closest >= 113.0:
 		return
 	var id := str(serial) + "_" + str(stop)
-	if service and phase >= -8.0 and phase <= 26.0 and warning_event != id and game.riding == null:
+	if (
+		service
+		and phase >= -8.0
+		and phase <= 26.0
+		and warning_event != id
+		and passenger_train == null
+	):
 		warning_event = id
-		game.service_warning()
+		service_warning.emit()
 	if old_slot != serial or old_stop != stop:
 		return
 	if old_phase < -5.0 and phase >= -5.0:
 		$Brake.play()
 	if old_phase < -19 and phase >= -19:
-		game.arrival()
+		arrival.emit()
 	if service:
 		return
 	if old_phase < 0 and phase >= 0:
@@ -217,5 +222,5 @@ func update_sounds(closest: float, old_phase: float, old_slot: int, old_stop: in
 		$Bell.play()
 	if old_phase < LOCK and phase >= LOCK:
 		$Door.play()
-	if old_phase < DWELL and phase >= DWELL and game.riding == self and not terminal:
-		game.announce(stop + direction)
+	if old_phase < DWELL and phase >= DWELL and passenger_train == self and not terminal:
+		next_station.emit(stop + direction)
