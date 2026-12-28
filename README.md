@@ -1,4 +1,4 @@
-# Бережск • Вечерняя линия
+# <img src="art/logo.svg" width="48" height="48" align="absmiddle" alt=""> Бережск • Вечерняя линия
 
 [![CI](https://github.com/iskanye/metro-game/actions/workflows/ci.yml/badge.svg)](https://github.com/iskanye/metro-game/actions/workflows/ci.yml)
 
@@ -28,6 +28,13 @@
 | Выйти из игры | Q на паузе |
 
 [Подробнее о поездках, источниках звука и текстурах](CREDITS.md)
+
+## Скриншоты
+
+[<img src=".github/malachite.jpg" width="49%" alt="Зелёные колонны центрального зала «Малахитовой»">](.github/malachite.jpg)
+[<img src=".github/carriage.jpg" width="49%" alt="Салон вагона с деревянными скамьями и видом на Бережку">](.github/carriage.jpg)
+[<img src=".github/bridge.jpg" width="49%" alt="Мост через Бережку на закате">](.github/bridge.jpg)
+[<img src=".github/pool.jpg" width="49%" alt="Служебный поезд на станции «Бассейн»">](.github/pool.jpg)
 
 ## Разработка
 

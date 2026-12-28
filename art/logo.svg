@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+	<title>Бережск • Вечерняя линия</title>
+	<rect width="128" height="128" rx="30" fill="#202344"/>
+	<path d="M39 88h12l-7 11h40l-7-11h12l18 25H93l-5-7H40l-5 7H21z" fill="#ff9859"/>
+	<rect x="26" y="14" width="76" height="76" rx="17" fill="#fff0cb"/>
+	<rect x="35" y="25" width="58" height="35" rx="8" fill="#202344"/>
+	<path d="M45 60a19 19 0 0 1 38 0z" fill="#ff9859"/>
+	<circle cx="44" cy="75" r="6" fill="#202344"/>
+	<circle cx="84" cy="75" r="6" fill="#202344"/>
+</svg>
