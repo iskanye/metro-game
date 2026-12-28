@@ -43,6 +43,7 @@
 | Что меняем | Где искать |
 | --- | --- |
 | Игровое время, пауза, порядок обновления мира | [world/metro.gd](world/metro.gd) |
+| Закатный свет и тени | [world/Sky.tscn](world/Sky.tscn), [shaders/occlusion.gdshader](shaders/occlusion.gdshader) и [shaders/column.gdshader](shaders/column.gdshader) |
 | Игрок, камера, посадка, лестницы и ходьба по путям | [player/Walker.tscn](player/Walker.tscn) и [player/walker.gd](player/walker.gd) |
 | Трасса, уклоны и положение колей | [rail/line.gd](rail/line.gd), [rail/alignment.gd](rail/alignment.gd) и [rail/stretches](rail/stretches) |
 | Рельсы, тоннели, эстакады и мост | [rail/Track20.tscn](rail/Track20.tscn), [rail/Tunnel20.tscn](rail/Tunnel20.tscn), [rail/Viaduct.tscn](rail/Viaduct.tscn) и [rail/Bridge.tscn](rail/Bridge.tscn) |
@@ -59,6 +60,8 @@
 [Tunnel100.tscn](rail/Tunnel100.tscn) объединяет пять отрезков круглого тоннеля и освещение. Сцены `Section0`–`Section3` задают отделку и цвет света. В узле Portals каждого перегона стоят въезды с эстакад. У служебных комнат средний отрезок заменён расширенной камерой с боковым выходом.
 
 При переносе станции сверьте её координаты в `STOPS` и `Line/Stations`, положение значков в [Tour.tscn](collection/Tour.tscn) и примыкание моста. Порядок значков важен для сохранений. На пассажирской [схеме](art/Berezhsk.svg) станции расположены в один ряд. Чтобы обновить все полосы на платформах и в поездах, выполните `godot --script res://art/print_strips.gd` в графическом режиме из корня проекта. В игре используются готовые PNG.
+
+На открытых участках солнце освещает объекты со слоем `Sunlight`. Для целой ветки сцены добавьте её корень в группу `sunlit`. При запуске игры дочерние модели получат этот слой. Тени вагонов от солнца задают упрощённые формы `SunShadow`. Фонарь использует геометрию первого слоя, чтобы свет проходил через открытые двери.
 
 Для локальных проверок нужны Bash, Make, Python и Godot. Установите инструменты GDScript в виртуальное окружение из корня проекта.
 

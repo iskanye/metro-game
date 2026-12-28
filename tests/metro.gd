@@ -25,6 +25,7 @@ func _run() -> void:
 	await _load_world()
 	_test_alignment()
 	_test_lining()
+	_test_lighting()
 	_test_timetable()
 	await _test_trip()
 	await _test_bridge()
@@ -172,6 +173,30 @@ func _test_lining() -> void:
 			_check(portal.global_position.distance_to(middle) < 0.001, "portal between tracks")
 
 
+func _test_lighting() -> void:
+	var sun: DirectionalLight3D = game.sun
+	var torch := player.get_node("Eyes/Torch") as SpotLight3D
+	_check(sun.is_visible_in_tree() and sun.shadow_enabled, "sun at Zarechye")
+	_check(torch.shadow_enabled and not torch.visible, "flashlight starts off")
+	for station in game.get_node("Line/Stations").get_children():
+		for path in ["EastBed", "Building/Platforms/Part2"]:
+			var deck := station.get_node(path + "/Segment0/Deck") as MeshInstance3D
+			var lit := (deck.layers & sun.light_cull_mask) != 0
+			_check(lit == (station.name == "River"), "sunlight only on outdoor station tracks")
+	for train: Node in game.trains:
+		var shadows := train.find_children("SunShadow", "MeshInstance3D", true, false)
+		_check(shadows.size() == 5, "three passenger and two service car shadows")
+		for shadow: MeshInstance3D in shadows:
+			_check(
+				(
+					shadow.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+					and (shadow.layers & sun.shadow_caster_mask) != 0
+					and (shadow.layers & torch.shadow_caster_mask) == 0
+				),
+				"car shadow follows the sun without blocking the flashlight"
+			)
+
+
 func _test_timetable() -> void:
 	# Advance the simulation synchronously, with no passenger and no input.
 	for station in STATIONS:
@@ -255,6 +280,7 @@ func _test_trip() -> void:
 	_check(player.station == 3 and player.riding == east, "past midpoint")
 	await _frames(72 * TEST_HZ)
 	_check(player.station == 3 and east.boarding, "arrival at Basseyn")
+	_check(not game.sun.visible, "sun off at covered station")
 	_tap(KEY_F)
 	await _walk(KEY_A, 93)
 	await _walk(KEY_S, 118)
@@ -282,6 +308,7 @@ func _test_bridge() -> void:
 	_check(train.position.y < 6 and train.position.z < -50, "descent across river")
 	_check(train.basis.x.y < -0.01 and train.basis.x.z > 0.2, "grade and heading")
 	_check(game.get_node("Line/Bridge").is_visible_in_tree(), "bridge visible")
+	_check(game.sun.is_visible_in_tree(), "sun returns on bridge")
 	_check(not game.get_node("Line/Stations/River").is_visible_in_tree(), "distant station culled")
 	_tap(KEY_F)
 	_check(coach.to_local(player.position).distance_to(standing) < 0.01, "stand in leading car")

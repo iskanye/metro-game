@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" path="res://player/walker.gd" id="walker"]
 [ext_resource type="AudioStreamWAV" path="res://sound/step.wav" id="step"]
+[ext_resource type="Shader" path="res://shaders/occlusion.gdshader" id="occlusion"]
+
+[sub_resource type="ShaderMaterial" id="Occlusion"]
+render_priority = 124
+shader = ExtResource("occlusion")
+
+[sub_resource type="QuadMesh" id="Screen"]
+material = SubResource("Occlusion")
+size = Vector2(2, 2)
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.265
@@ -24,14 +33,23 @@ fov = 73.0
 near = 0.038
 far = 183.0
 
+[node name="ContactShadows" type="MeshInstance3D" parent="Eyes"]
+position = Vector3(0, 0, -0.5)
+cast_shadow = 0
+mesh = SubResource("Screen")
+
 [node name="Torch" type="SpotLight3D" parent="Eyes"]
 visible = false
 position = Vector3(0.08,-0.1,0)
 light_color = Color(1.0,0.89,0.71,1)
-light_energy = 4.7
-spot_range = 23.0
+light_energy = 3.5
+shadow_enabled = true
+shadow_caster_mask = 1
+shadow_bias = 0.065
+shadow_normal_bias = 1.5
+spot_range = 14.0
 spot_angle = 33.0
-spot_angle_attenuation = 0.8
+spot_angle_attenuation = 1.6
 spot_attenuation = 0.82
 
 [node name="Step" type="AudioStreamPlayer" parent="."]

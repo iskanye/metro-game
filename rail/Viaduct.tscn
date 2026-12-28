@@ -5,9 +5,9 @@
 
 [node name="Viaduct" type="Node3D" groups=["viaduct"]]
 
-[node name="Track" parent="." instance=ExtResource("track")]
+[node name="Track" parent="." groups=["sunlit"] instance=ExtResource("track")]
 
-[node name="Trim" type="Node3D" parent="."]
+[node name="Trim" type="Node3D" parent="." groups=["sunlit"]]
 
 [node name="Bay0" parent="Trim" instance=ExtResource("railing")]
 position = Vector3(-40, 0, 0)

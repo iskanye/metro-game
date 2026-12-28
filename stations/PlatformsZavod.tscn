@@ -10,7 +10,7 @@
 
 [ext_resource type="Texture2D" path="res://art/iron.png" id="e4"]
 
-[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e5"]
+[ext_resource type="Shader" path="res://shaders/column.gdshader" id="e5"]
 
 [ext_resource type="PackedScene" path="res://models/Clock.glb" id="e6"]
 
@@ -327,7 +327,7 @@ shader = ExtResource("e5")
 
 [sub_resource type="PlaneMesh" id="s66"]
 material = SubResource("s65")
-size = Vector2(3.3,3.5)
+size = Vector2(6, 6)
 
 [sub_resource type="BoxMesh" id="s67"]
 material = SubResource("s19")

@@ -10,12 +10,18 @@ var last_visible := INF
 var update_timer := 0.0
 
 @onready var sections := get_tree().get_nodes_in_group("line_sections")
+@onready var sun: DirectionalLight3D = $Evening/Sun
 @onready var walker: Walker = $Walker
 @onready var trains: Array[Train] = [$East, $West]
 @onready var audio: Soundscape = $Audio
 
 
 func _ready() -> void:
+	# Only the exposed instances of shared scenes (tracks, benches) face the sun.
+	for branch in get_tree().get_nodes_in_group("sunlit"):
+		var meshes := branch.find_children("*", "GeometryInstance3D", true, false)
+		for mesh: GeometryInstance3D in meshes:
+			mesh.layers |= sun.light_cull_mask
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	run_line(0.0)
 
@@ -24,8 +30,12 @@ func update_view() -> void:
 	var here := walker.position.x
 	if absf(here - last_visible) > 15.0:
 		last_visible = here
+		var outdoors := false
 		for section in sections:
 			section.visible = absf(here - section.position.x) < 310
+			if section.visible and section.is_in_group("viaduct"):
+				outdoors = true
+		sun.visible = outdoors
 		$Line/Bridge.visible = absf(here - $Line/Bridge.position.x) < 450
 
 

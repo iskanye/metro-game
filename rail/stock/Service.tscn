@@ -337,6 +337,9 @@ roughness = 0.77
 material = SubResource("s75")
 size = Vector3(0.055, 2.414, 2.26)
 
+[sub_resource type="BoxMesh" id="CarShadow"]
+size = Vector3(16.81, 2.96, 2.935)
+
 [node name="TrackSurvey" type="Node3D"]
 
 
@@ -344,6 +347,11 @@ size = Vector3(0.055, 2.414, 2.26)
 position = Vector3(-8.594, 0, 0)
 rotation = Vector3(0, 3.14159, 0)
 
+[node name="SunShadow" type="MeshInstance3D" parent="Inspection0"]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")
 
 [node name="Part3" type="MeshInstance3D" parent="Inspection0"]
 position = Vector3(0, -0.088, 0)
@@ -1921,6 +1929,11 @@ distance_fade_length = 22.0
 [node name="Inspection1" type="Node3D" parent="."]
 position = Vector3(8.594, 0, 0)
 
+[node name="SunShadow" type="MeshInstance3D" parent="Inspection1"]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")
 
 [node name="Part354" type="MeshInstance3D" parent="Inspection1"]
 position = Vector3(0, -0.088, 0)

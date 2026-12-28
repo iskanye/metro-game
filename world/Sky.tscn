@@ -13,7 +13,7 @@ background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2
 ambient_light_color = Color(0.66, 0.62, 0.79, 1)
-ambient_light_energy = 0.63
+ambient_light_energy = 0.54
 reflected_light_source = 1
 fog_enabled = true
 fog_light_color = Color(0.43, 0.31, 0.44, 1)
@@ -26,3 +26,18 @@ adjustment_saturation = 1.08
 [node name="Evening" type="WorldEnvironment"]
 process_mode = 1
 environment = SubResource("evening")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.21, 2.16, 0)
+light_color = Color(1, 0.68, 0.43, 1)
+light_energy = 1.05
+light_specular = 0.3
+light_cull_mask = 2
+shadow_enabled = true
+shadow_caster_mask = 2
+shadow_bias = 0.035
+shadow_normal_bias = 0.85
+directional_shadow_mode = 0
+directional_shadow_fade_start = 0.65
+directional_shadow_max_distance = 36.0
+sky_mode = 1

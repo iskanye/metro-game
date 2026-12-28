@@ -152,7 +152,7 @@ mesh = SubResource("Slab")
 position = Vector3(0, -2.16, 0)
 mesh = SubResource("Girder")
 
-[node name="WestSpan" type="Node3D" parent="."]
+[node name="WestSpan" type="Node3D" parent="." groups=["sunlit"]]
 position = Vector3(-50, 4.56482, -81.8037)
 rotation = Vector3(0, -0.302494, -0.017277)
 scale = Vector3(1.04772, 1, 1)
@@ -195,7 +195,7 @@ mesh = SubResource("Crossbar")
 position = Vector3(30, -1.62, 0)
 mesh = SubResource("Crossbar")
 
-[node name="EastSpan" type="Node3D" parent="."]
+[node name="EastSpan" type="Node3D" parent="." groups=["sunlit"]]
 position = Vector3(50, 2.90398, -53.1686)
 rotation = Vector3(0, -0.254959, -0.014627)
 scale = Vector3(1.03352, 1, 1)

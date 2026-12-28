@@ -83,6 +83,9 @@ shading_mode = 0
 material = SubResource("s10")
 size = Vector2(0.71,0.18)
 
+[sub_resource type="BoxMesh" id="CarShadow"]
+size = Vector3(19.86, 2.96, 2.94)
+
 [node name="Elektrichka" type="Node3D"]
 
 
@@ -97,6 +100,23 @@ position = Vector3(0, 0, 0)
 [node name="Car2" instance=ExtResource("lagoon") parent="."]
 position = Vector3(20, 0, 0)
 
+[node name="SunShadow" type="MeshInstance3D" parent="Car0"]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")
+
+[node name="SunShadow" type="MeshInstance3D" parent="Car1"]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")
+
+[node name="SunShadow" type="MeshInstance3D" parent="Car2"]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")
 
 [node name="Part5" type="MeshInstance3D" parent="."]
 position = Vector3(-10, 1.09, -0.6)

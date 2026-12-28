@@ -93,7 +93,7 @@ position = Vector3(0, 0, 0)
 
 [node name="View" parent="Stations/River" instance=ExtResource("RiverView")]
 
-[node name="EastBed" parent="Stations/River" instance=ExtResource("bed")]
+[node name="EastBed" parent="Stations/River" groups=["sunlit"] instance=ExtResource("bed")]
 
 [node name="Pool" type="Node3D" parent="Stations" groups=["line_sections"]]
 position = Vector3(2520, 7, 395)
