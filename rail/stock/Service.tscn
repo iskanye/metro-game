@@ -164,17 +164,17 @@ modulate = Color(1.0,0.8784,0.6353,1)
 outline_size = 0
 
 [node name="Part203" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(5.427, 0, -0.26)
+position = Vector3(5.427, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part204" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(6.65, 0, -0.26)
+position = Vector3(6.65, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part205" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(7.764, 0, -0.26)
+position = Vector3(7.764, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
@@ -185,12 +185,12 @@ mesh = ExtResource("mesh1")
 material_override = SubResource("s65")
 
 [node name="Part207" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(-2.198, 0, -0.242)
+position = Vector3(-2.198, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Part208" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(2.198, 0, -0.242)
+position = Vector3(2.198, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 1, 1)
 
@@ -255,15 +255,15 @@ modulate = Color(1.0,0.8784,0.6353,1)
 outline_size = 0
 
 [node name="Part338" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(5.427, 0, 0.26)
+position = Vector3(5.427, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part339" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(6.65, 0, 0.26)
+position = Vector3(6.65, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part340" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(7.764, 0, 0.26)
+position = Vector3(7.764, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part341" type="MeshInstance3D" parent="Inspection0" groups=["route_maps"]]
@@ -272,11 +272,11 @@ mesh = ExtResource("mesh1")
 material_override = SubResource("s65")
 
 [node name="Part342" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(-2.198, 0, 0.242)
+position = Vector3(-2.198, 0, 0.35)
 scale = Vector3(1, 1, 1)
 
 [node name="Part343" instance=ExtResource("e5") parent="Inspection0"]
-position = Vector3(2.198, 0, 0.242)
+position = Vector3(2.198, 0, 0.35)
 scale = Vector3(1, 1, 1)
 
 [node name="Cab" type="Node3D" parent="Inspection0"]
@@ -467,17 +467,17 @@ modulate = Color(1.0,0.8784,0.6353,1)
 outline_size = 0
 
 [node name="Part554" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(5.427, 0, -0.26)
+position = Vector3(5.427, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part555" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(6.65, 0, -0.26)
+position = Vector3(6.65, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part556" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(7.764, 0, -0.26)
+position = Vector3(7.764, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(0.875, 1, 1)
 
@@ -488,12 +488,12 @@ mesh = ExtResource("mesh1")
 material_override = SubResource("s65")
 
 [node name="Part558" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(-2.198, 0, -0.242)
+position = Vector3(-2.198, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Part559" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(2.198, 0, -0.242)
+position = Vector3(2.198, 0, -0.35)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 1, 1)
 
@@ -558,15 +558,15 @@ modulate = Color(1.0,0.8784,0.6353,1)
 outline_size = 0
 
 [node name="Part689" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(5.427, 0, 0.26)
+position = Vector3(5.427, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part690" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(6.65, 0, 0.26)
+position = Vector3(6.65, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part691" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(7.764, 0, 0.26)
+position = Vector3(7.764, 0, 0.35)
 scale = Vector3(0.875, 1, 1)
 
 [node name="Part692" type="MeshInstance3D" parent="Inspection1" groups=["route_maps"]]
@@ -575,11 +575,11 @@ mesh = ExtResource("mesh1")
 material_override = SubResource("s65")
 
 [node name="Part693" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(-2.198, 0, 0.242)
+position = Vector3(-2.198, 0, 0.35)
 scale = Vector3(1, 1, 1)
 
 [node name="Part694" instance=ExtResource("e5") parent="Inspection1"]
-position = Vector3(2.198, 0, 0.242)
+position = Vector3(2.198, 0, 0.35)
 scale = Vector3(1, 1, 1)
 
 [node name="Cab" type="Node3D" parent="Inspection1"]

@@ -401,19 +401,7 @@ func _test_signs() -> void:
 				front.visible and front.text == destinations[train.line], "front cab destination"
 			)
 			for car: Node3D in model.cars:
-				var maps := [0, 0]
-				for panel: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
-					if panel.is_in_group("route_maps"):
-						maps[0 if panel.position.z < 0 else 1] += 1
-						_check(
-							(
-								panel.get_parent() == car
-								and absf(panel.position.x) < 6
-								and absf(panel.position.z) > 1
-							),
-							"side maps only"
-						)
-				_check(maps == [2, 2], "two route maps on each side")
+				_check(Geometry.maps_fit(car), "two maps per side between windows and ceiling")
 			for label: Label3D in model.find_children("*", "Label3D", true, false):
 				_check(not label.text.contains("ПРИСЛОН"), "no warning above doors")
 				if label.visible and label != front:
@@ -425,11 +413,16 @@ func _test_fleet() -> void:
 	var numbers := {}
 	for train in game.trains:
 		var designs := {}
+		for i in 2:
+			var car: Node3D = train.get_node("Service/Inspection%d" % i)
+			_check(Geometry.survey_fits(car), "separate consoles and vents inside survey car")
 		for model in train.fleet:
 			var design: String = model.cars[1].scene_file_path
 			designs[design] = true
+			_check(Geometry.gangways_fit(model), "covered, unobstructed gangways in " + design)
 			_check(model.gates.size() == 18 and model.leaves.size() == 36, "six doors per car")
 			for car: Node3D in model.cars:
+				_check(Geometry.seats_fit(car), "seat rows clear the grab poles in " + design)
 				_check(car.scene_file_path == design, "same interior and body throughout train")
 				var labels := car.find_children("Number*", "Label3D", true, false)
 				_check(labels.size() >= 2, "carriage numbers on both sides")

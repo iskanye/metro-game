@@ -155,6 +155,62 @@ static func portal_fits(building: Node3D, z: float, side: int) -> bool:
 	return true
 
 
+static func maps_fit(car: Node3D) -> bool:
+	var maps := [0, 0]
+	for panel: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+		if not panel.is_in_group("route_maps"):
+			continue
+		if panel.get_parent() != car or absf(panel.position.x) >= 6 or absf(panel.position.z) <= 1:
+			return false
+		var bounds := panel.transform * panel.get_aabb()
+		if bounds.position.y < 2.0 or bounds.end.y > 2.42:
+			return false
+		maps[0 if panel.position.z < 0 else 1] += 1
+	return maps == [2, 2]
+
+
+static func gangways_fit(model: Node3D) -> bool:
+	var parts := model.find_children("*", "MeshInstance3D", true, false)
+	for x in [-10, 10]:
+		for z in [-0.46, 0, 0.46]:
+			var p := model.to_global(Vector3(x, 0, z))
+			if not _intersects(parts, p + Vector3.UP * 2.08, p + Vector3.UP * 2.2):
+				return false
+			if _intersects(parts, p + Vector3.UP * 0.1, p + Vector3.UP * 2.05):
+				return false
+	return true
+
+
+static func _model_bounds(part: Node3D) -> AABB:
+	var mesh := part.get_child(0) as MeshInstance3D
+	return part.transform * mesh.transform * mesh.get_aabb()
+
+
+static func seats_fit(car: Node3D) -> bool:
+	var rows := car.find_children("*Seats*", "Node3D", false, false)
+	for row in rows:
+		var bounds := _model_bounds(row)
+		# The poles flank each doorway at 0.96 m from its center.
+		for door in [-6, 0, 6]:
+			if bounds.position.x < door + 0.99 and bounds.end.x > door - 0.99:
+				return false
+	return rows.size() == 8
+
+
+static func survey_fits(car: Node3D) -> bool:
+	var interior := _model_bounds(car.get_node("Interior"))
+	if interior.position.x < -8.4 or interior.end.x > 8.4:
+		return false
+	var consoles := 0
+	for part in car.get_children():
+		if part.scene_file_path == "res://rail/stock/Console.glb":
+			var bounds := _model_bounds(part)
+			if bounds.position.z < 0 and bounds.end.z > 0:
+				return false
+			consoles += 1
+	return consoles == 10
+
+
 static func _blocked(faces: PackedVector3Array, start: Vector3, end: Vector3) -> bool:
 	for i in range(0, faces.size(), 3):
 		if (

@@ -188,7 +188,8 @@ position = Vector3(-3, 0.201, -1.098)
 shape = SubResource("s68")
 
 [node name="Part244" type="MeshInstance3D" parent="." groups=["route_maps"]]
-position = Vector3(-3, 2.247, -1.287)
+position = Vector3(-3, 2.211, -1.287)
+scale = Vector3(1, 0.8, 1)
 mesh = ExtResource("mesh0")
 material_override = SubResource("s71")
 
@@ -217,7 +218,8 @@ position = Vector3(3, 0.201, -1.098)
 shape = SubResource("s68")
 
 [node name="Part283" type="MeshInstance3D" parent="." groups=["route_maps"]]
-position = Vector3(3, 2.247, -1.287)
+position = Vector3(3, 2.211, -1.287)
+scale = Vector3(1, 0.8, 1)
 mesh = ExtResource("mesh0")
 material_override = SubResource("s71")
 
@@ -362,8 +364,9 @@ position = Vector3(-3, 0.201, 1.098)
 shape = SubResource("s68")
 
 [node name="Part508" type="MeshInstance3D" parent="." groups=["route_maps"]]
-position = Vector3(-3, 2.247, 1.287)
+position = Vector3(-3, 2.211, 1.287)
 rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(1, 0.8, 1)
 mesh = ExtResource("mesh0")
 material_override = SubResource("s71")
 
@@ -392,8 +395,9 @@ position = Vector3(3, 0.201, 1.098)
 shape = SubResource("s68")
 
 [node name="Part547" type="MeshInstance3D" parent="." groups=["route_maps"]]
-position = Vector3(3, 2.247, 1.287)
+position = Vector3(3, 2.211, 1.287)
 rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(1, 0.8, 1)
 mesh = ExtResource("mesh0")
 material_override = SubResource("s71")
 

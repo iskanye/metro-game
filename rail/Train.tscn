@@ -2,6 +2,7 @@
 
 [ext_resource type="ArrayMesh" path="res://rail/meshes/TrainPanel1.res" id="mesh0"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/TrainPanel4.res" id="mesh1"]
+[ext_resource type="PackedScene" path="res://rail/stock/Gangway.glb" id="gangway"]
 
 [sub_resource type="StandardMaterial3D" id="s0"]
 albedo_color = Color(0.1255,0.149,0.2,1)
@@ -15,6 +16,9 @@ albedo_color = Color(0.4471,0.4745,0.5216,1)
 roughness = 0.77
 
 [node name="Train" type="Node3D"]
+
+[node name="WestGangway" parent="." instance=ExtResource("gangway")]
+position = Vector3(-10, 0, 0)
 
 [node name="WestLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-10, 1.09, -0.6)
@@ -42,6 +46,9 @@ shape = SubResource("s2")
 position = Vector3(-10, 0, 0)
 mesh = ExtResource("mesh1")
 material_override = SubResource("s3")
+
+[node name="EastGangway" parent="." instance=ExtResource("gangway")]
+position = Vector3(10, 0, 0)
 
 [node name="EastLeft" type="MeshInstance3D" parent="."]
 position = Vector3(10, 1.09, -0.6)
