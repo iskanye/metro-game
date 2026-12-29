@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://player/walker.gd" id="walker"]
+[ext_resource type="Script" path="res://player/touch.gd" id="touch"]
 [ext_resource type="AudioStreamWAV" path="res://sound/step.wav" id="step"]
 [ext_resource type="Shader" path="res://shaders/occlusion.gdshader" id="occlusion"]
 
@@ -22,6 +23,10 @@ motion_mode = 1
 platform_floor_layers = 0
 platform_wall_layers = 0
 script = ExtResource("walker")
+
+[node name="Touch" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("touch")
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.91, 0)
@@ -56,3 +61,8 @@ spot_attenuation = 0.82
 process_mode = 1
 stream = ExtResource("step")
 volume_db = -10.0
+
+[connection signal="look" from="Touch" to="." method="look"]
+[connection signal="sit" from="Touch" to="." method="sit"]
+[connection signal="torch" from="Touch" to="." method="toggle_torch"]
+[connection signal="interact" from="Touch" to="." method="use"]

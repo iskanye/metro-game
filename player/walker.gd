@@ -4,9 +4,11 @@ signal interact
 
 const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
+const Touch := preload("res://player/touch.gd")
 const PLATFORM_MASK := 1
 const TRACK_MASK := 2
 const STAIR_MASK := 4
+const FAST_PACE := 4.8
 
 var station := Route.ORIGIN
 var seated := false
@@ -18,14 +20,13 @@ var stair := 0.0
 var stand_position := Vector3.ZERO
 
 @onready var eyes: Camera3D = $Eyes
+@onready var touch: Touch = $Touch
 @onready var seats := $"../Line".find_children("Seat", "Marker3D", true, false)
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var sensitivity := 0.0024 * eyes.fov / 73.0
-		rotate_y(-event.relative.x * sensitivity)
-		eyes.rotation.x = clampf(eyes.rotation.x - event.relative.y * sensitivity, -1.47, 1.47)
+		look(event.relative * 0.0024)
 	if event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -33,9 +34,23 @@ func _input(event: InputEvent) -> void:
 			KEY_F:
 				sit()
 			KEY_L:
-				$Eyes/Torch.visible = not $Eyes/Torch.visible
+				toggle_torch()
 			KEY_E:
-				interact.emit()
+				use()
+
+
+func look(delta: Vector2) -> void:
+	delta *= eyes.fov / 73.0
+	rotate_y(-delta.x)
+	eyes.rotation.x = clampf(eyes.rotation.x - delta.y, -1.47, 1.47)
+
+
+func toggle_torch() -> void:
+	$Eyes/Torch.visible = not $Eyes/Torch.visible
+
+
+func use() -> void:
+	interact.emit()
 
 
 func sit() -> void:
@@ -207,7 +222,7 @@ func on_moving_train() -> bool:
 
 
 func advance(dt: float, clock: float, trains: Array[Train]) -> void:
-	var zoom := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var zoom := touch.zoom or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	eyes.fov = move_toward(eyes.fov, 32.0 if zoom else 73.0, 179.0 * dt)
 	eyes.position.y = lerpf(eyes.position.y, 1.15 if seated else 1.61, minf(dt * 8, 1))
 	if not seated:
@@ -221,9 +236,12 @@ func walk(trains: Array[Train]) -> void:
 		0,
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
 	)
-	var pace := 4.8 if Input.is_physical_key_pressed(KEY_SHIFT) else 2.12
+	var pace := FAST_PACE if Input.is_physical_key_pressed(KEY_SHIFT) else 2.12
+	if axes == Vector3.ZERO:
+		axes = Vector3(touch.movement.x, 0, touch.movement.y)
+		pace = FAST_PACE
 	var previous := position
-	velocity = basis * axes.normalized() * pace
+	velocity = basis * axes.limit_length() * pace
 	move_and_slide()
 	if riding:
 		var car := riding.carriage_at(position)

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://art/manual.png" id="e0"]
+[ext_resource type="PackedScene" path="res://collection/TouchGuide.tscn" id="touch"]
 
 [ext_resource type="Texture2D" path="res://art/Berezhsk.svg" id="e1"]
 
@@ -260,9 +261,13 @@ outline_size = 0
 modulate = Color(0.9686,0.8941,0.7882,1)
 text = "З А Р Е Ч Ь Е      /      С П Р А В О Ч Н А Я       •       И Н Ф О Р М А Ц И Я"
 
-[node name="Part22" type="MeshInstance3D" parent="."]
+[node name="KeyboardGuide" type="MeshInstance3D" parent="."]
 position = Vector3(-3.31, 1.474, 0.121)
 mesh = SubResource("s11")
+
+[node name="TouchGuide" parent="." instance=ExtResource("touch")]
+visible = false
+position = Vector3(-3.31, 1.474, 0.121)
 
 [node name="RouteMap" type="MeshInstance3D" parent="."]
 position = Vector3(-1.04, 1.474, 0.121)
