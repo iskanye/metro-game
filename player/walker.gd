@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 signal interact
+signal pause_requested
+signal gamepad_changed(active: bool)
 
 const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
@@ -25,6 +27,13 @@ var stand_position := Vector3.ZERO
 @onready var touch: Touch = $Touch
 @onready var gamepad: Gamepad = $Gamepad
 @onready var seats := get_tree().get_nodes_in_group("bench_seats")
+
+
+func _ready() -> void:
+	# Connections from nested scene children to the world are lost on export.
+	touch.pause_requested.connect(pause_requested.emit)
+	gamepad.pause_requested.connect(pause_requested.emit)
+	gamepad.active_changed.connect(gamepad_changed.emit)
 
 
 func _input(event: InputEvent) -> void:
