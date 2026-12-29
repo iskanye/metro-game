@@ -56,6 +56,25 @@ static func passages_fit(platforms: Node3D, station: int) -> bool:
 	return true
 
 
+static func coffers_fit(building: Node3D) -> bool:
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	for i in 30:
+		var lamp: MeshInstance3D = building.get_node("Coffer%d" % i)
+		var rim: MeshInstance3D = building.get_node("CofferRim%d" % i)
+		var bounds := lamp.transform * lamp.get_aabb()
+		var trim := rim.transform * rim.get_aabb()
+		if absf(bounds.position.y - trim.end.y) > 0.001:
+			return false
+		# Check the full radius at the widest part of the neighbouring capitals.
+		var center := building.to_global(Vector3(lamp.position.x, 6.24, lamp.position.z))
+		var radius := maxf(bounds.size.z, trim.size.z) * 0.5
+		for side: int in [-1, 1]:
+			var end := center + Vector3.BACK * side * (radius + 0.03)
+			if _intersects(parts, center, end, lamp):
+				return false
+	return true
+
+
 static func hangers_fit(building: Node3D) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
 	var supports := building.get_node("Platforms").find_children("Hangers", "Node3D", true, false)

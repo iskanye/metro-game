@@ -246,6 +246,8 @@ func _test_alignment() -> void:
 
 
 func _test_platform_edges() -> void:
+	var hall := game.get_node("Line/Stations/Malachite/Building")
+	_check(Geometry.coffers_fit(hall), "Malachite lights clear the column capitals")
 	for station: Node3D in game.get_node("Line/Stations").get_children():
 		var index := station.get_index()
 		var west := Route.point(1, station.position.x).z - station.position.z
@@ -254,10 +256,8 @@ func _test_platform_edges() -> void:
 		_check(Geometry.passages_fit(platforms, index), "stair openings at %s" % station.name)
 		_check(Geometry.hangers_fit(building), "sign hangers at %s" % station.name)
 		for section: Vector2 in Geometry.CEILINGS[index]:
-			_check(
-				Geometry.ceiling_fits(building, section),
-				"continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
-			)
+			var label := "continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
+			_check(Geometry.ceiling_fits(building, section), label)
 		var edges := [1.54, west - 1.54]
 		if Route.is_island(index):
 			edges = [1.54, -1.54, west + 1.54]
