@@ -484,13 +484,13 @@ material_override = SubResource("s10")
 
 [node name="Part85" type="MeshInstance3D" parent="."]
 position = Vector3(-60, 6.42, -3.1)
-scale = Vector3(1, 1, 1.94)
+scale = Vector3(1, 1, 1.791246)
 mesh = ExtResource("mesh3")
 material_override = SubResource("s10")
 
 [node name="Part90" type="MeshInstance3D" parent="."]
 position = Vector3(60, 6.42, -3.1)
-scale = Vector3(1, 1, 1.94)
+scale = Vector3(1, 1, 1.791246)
 mesh = ExtResource("mesh3")
 material_override = SubResource("s10")
 

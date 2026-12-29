@@ -269,10 +269,13 @@ func _test_platform_edges() -> void:
 			var drain := station.get_node("Building/Platforms/Drain") as MeshInstance3D
 			_check(Geometry.drain_fits(drain, 60.0), "continuous station drain")
 		if index != Route.ORIGIN:
-			var portals: MeshInstance3D = station.get_node("Building/Platforms/Portals")
+			var building: Node3D = station.get_node("Building")
 			for z in [0.0, west]:
 				for side in [-1, 1]:
-					_check(Geometry.portal_fits(portals, z, side), "sealed portal and open bore")
+					_check(
+						Geometry.portal_fits(building, z, side),
+						"portal at %s, track %s, end %s" % [station.name, z, side]
+					)
 		for z in edges:
 			_check_platform_joints(station, z)
 

@@ -59,20 +59,44 @@ static func drain_fits(drain: MeshInstance3D, half_length: float) -> bool:
 	return true
 
 
-static func portal_fits(portals: MeshInstance3D, z: float, side: int) -> bool:
+static func portal_fits(building: Node3D, z: float, side: int) -> bool:
+	var portals: MeshInstance3D = building.get_node("Platforms/Portals")
 	var faces: PackedVector3Array = portals.transform * portals.mesh.get_faces()
-	for height in [0.9, 3.1, 4.3, 5.2]:
-		var start := Vector3(58 * side, height, z)
-		var end := Vector3(62 * side, height, z)
-		var blocked := false
-		for i in range(0, faces.size(), 3):
-			var hit = Geometry3D.segment_intersects_triangle(
-				start, end, faces[i], faces[i + 1], faces[i + 2]
-			)
-			if hit != null:
-				blocked = true
-				break
-		# The bore is open for the train and sealed above the crown.
-		if blocked != (height > 3.92):
+	var center := Vector3(60 * side, 0, z)
+	var along := Vector3.RIGHT * 2.0
+	for height: float in [0.9, 3.1, 4.3, 5.2]:
+		var p := center + Vector3.UP * height
+		if _blocked(faces, p - along, p + along) != (height > 3.92):
 			return false
+	# Both jambs and both shoulders must follow the same profile about the track.
+	var front := center - Vector3.RIGHT * side * 0.45
+	var depth := Vector3.RIGHT * 0.15
+	for section: Vector2 in [Vector2(1.94, 0.9), Vector2(1.55, 3.1), Vector2(0.92, 3.6)]:
+		for direction: int in [-1, 1]:
+			var edge := front + Vector3(0, section.y, section.x * direction)
+			var margin := Vector3.BACK * 0.04 * direction
+			if _blocked(faces, edge - margin - depth, edge - margin + depth):
+				return false
+			if not _blocked(faces, edge + margin - depth, edge + margin + depth):
+				return false
+	# A separate end wall can mask a correctly shaped portal just above the railing.
+	var local := building.global_transform.affine_inverse()
+	for part: MeshInstance3D in building.find_children("*", "MeshInstance3D", true, false):
+		var pose := local * part.global_transform
+		for offset in [-1.6, 1.6]:
+			var p := center + Vector3(0, 2.92, offset)
+			if (pose * part.get_aabb()).intersects_segment(p - along, p + along) == null:
+				continue
+			if _blocked(pose * part.mesh.get_faces(), p - along, p + along):
+				return false
 	return true
+
+
+static func _blocked(faces: PackedVector3Array, start: Vector3, end: Vector3) -> bool:
+	for i in range(0, faces.size(), 3):
+		if (
+			Geometry3D.segment_intersects_triangle(start, end, faces[i], faces[i + 1], faces[i + 2])
+			!= null
+		):
+			return true
+	return false

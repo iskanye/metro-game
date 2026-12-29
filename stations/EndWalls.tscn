@@ -3,10 +3,10 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/HallFascia.res" id="Fascia"]
 
 [sub_resource type="BoxOccluder3D" id="West"]
-size = Vector3(0.4, 7.9, 32.3)
+size = Vector3(0.4, 7.9, 31.68)
 
 [sub_resource type="BoxOccluder3D" id="East"]
-size = Vector3(0.4, 7.9, 23.4)
+size = Vector3(0.4, 7.9, 22.78)
 
 [sub_resource type="StandardMaterial3D" id="Paint"]
 vertex_color_use_as_albedo = true
@@ -16,11 +16,11 @@ roughness = 0.77
 [node name="EndWalls" type="Node3D"]
 
 [node name="West" type="OccluderInstance3D" parent="."]
-position = Vector3(-60, 3.95, 17.8)
+position = Vector3(-60, 3.95, 18.11)
 occluder = SubResource("West")
 
 [node name="East" type="OccluderInstance3D" parent="."]
-position = Vector3(60, 3.95, 13.35)
+position = Vector3(60, 3.95, 13.66)
 occluder = SubResource("East")
 
 [node name="Fascia" type="MeshInstance3D" parent="."]

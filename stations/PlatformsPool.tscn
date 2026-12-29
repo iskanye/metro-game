@@ -348,7 +348,8 @@ mesh = ExtResource("mesh5")
 material_override = SubResource("s0")
 
 [node name="Part172" type="MeshInstance3D" parent="."]
-position = Vector3(-59.78, 1.6, -12.32)
+position = Vector3(-59.78, 1.6, -12.66)
+scale = Vector3(1, 1, 0.925764)
 mesh = ExtResource("mesh6")
 material_override = SubResource("s4")
 
@@ -605,7 +606,8 @@ mesh = ExtResource("mesh5")
 material_override = SubResource("s0")
 
 [node name="Part394" type="MeshInstance3D" parent="."]
-position = Vector3(59.78, 1.6, -12.32)
+position = Vector3(59.78, 1.6, -12.66)
+scale = Vector3(1, 1, 0.925764)
 mesh = ExtResource("mesh6")
 material_override = SubResource("s4")
 
