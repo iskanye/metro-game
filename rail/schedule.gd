@@ -69,8 +69,10 @@ func _ready() -> void:
 
 
 func configure_cab(cab: Node3D, tail: bool, paint: Material = null) -> void:
-	if cab.has_node("Destination"):
-		cab.get_node("Destination").text = destination.to_upper()
+	var label := cab.get_node_or_null("Destination") as Label3D
+	if label:
+		label.text = destination.to_upper()
+		label.visible = not tail
 	cab.get_node("Headlight").visible = not tail
 	# Override the glass on the instance only. Both directions share the imported mesh.
 	var body := cab.get_node("Body").get_child(0) as MeshInstance3D

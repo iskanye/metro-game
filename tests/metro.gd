@@ -244,6 +244,7 @@ func _test_signs() -> void:
 			_check(arrow * sign_node.position.x < 0, "arrow points back to stairs")
 			arrows += 1
 		_check(arrows == 4, "crossing signs at both ends")
+	var destinations := [Route.NAMES[-1].to_upper(), Route.NAMES[0].to_upper()]
 	for train in game.trains:
 		for cab: Node3D in train.find_children("Cab", "Node3D", true, false):
 			var head: bool = cab.global_basis.z.x * train.direction > 0
@@ -251,9 +252,16 @@ func _test_signs() -> void:
 			var mesh := cab.get_node("Body").get_child(0) as MeshInstance3D
 			var glass := mesh.get_surface_override_material(1) as ShaderMaterial
 			_check(glass.get_shader_parameter("tail") != head, "tail markers")
-			if cab.has_node("Destination"):
-				var end: String = Route.NAMES[-1 if train.line == 0 else 0]
-				_check(cab.get_node("Destination").text == end.to_upper(), "cab destination")
+		for model in train.fleet:
+			var front_car: Node = model.cars[2 if train.line == 0 else 0]
+			var front := front_car.get_node("Cab/Destination") as Label3D
+			_check(
+				front.visible and front.text == destinations[train.line], "front cab destination"
+			)
+			for label: Label3D in model.find_children("*", "Label3D", true, false):
+				if label.visible and label != front:
+					_check(label.text not in destinations, "destination only on front cab")
+					_check(label.text != "ВЕЧЕРНЯЯ ЛИНИЯ", "no line name on cars")
 
 
 func _test_fleet() -> void:
