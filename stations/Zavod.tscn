@@ -42,9 +42,9 @@
 [ext_resource type="PackedScene" path="res://stations/details/ZavodDetails.tscn" id="exhibits"]
 [ext_resource type="PackedScene" path="res://stations/ConcourseOccluders.tscn" id="occluders"]
 [ext_resource type="PackedScene" path="res://stations/EndWalls.tscn" id="ends"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodPanel27.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodPanel29.res" id="mesh1"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodPanel142.res" id="mesh2"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodTrackArch.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodGalleryArch.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/ZavodHallArch.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel1.res" id="mesh3"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePlatformSlab2.res" id="mesh4"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade11.res" id="mesh5"]
@@ -385,24 +385,6 @@ albedo_texture = ExtResource("e39")
 uv1_triplanar = true
 uv1_scale = Vector3(0.26, 0.26, 0.26)
 
-[sub_resource type="MultiMesh" id="TrackVault"]
-transform_format = 1
-instance_count = 12
-mesh = ExtResource("mesh0")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 0.130522854, -0.991445301, -2.27713, 0, 0.991445301, 0.130522854, 5.24474, 1, 0, 0, 0, 0, 0.382680887, -0.923880587, -0.94321, 0, 0.923880587, 0.382680887, 4.88732, 1, 0, 0, 0, 0, 0.608761316, -0.793353427, 0.25274, 0, 0.793353427, 0.608761316, 4.19684, 1, 0, 0, 0, 0, 0.793353626, -0.608761057, 1.22923, 0, 0.608761057, 0.793353626, 3.22035, 1, 0, 0, 0, 0, 0.923879564, -0.382683357, 1.91971, 0, 0.382683357, 0.923879564, 2.0244, 1, 0, 0, 0, 0, 0.991444821, -0.130526496, 2.27713, 0, 0.130526496, 0.991444821, 0.69048, 1, 0, 0, 0, 0, 0.991444821, 0.130526496, 2.27713, 0, -0.130526496, 0.991444821, -0.69048, 1, 0, 0, 0, 0, 0.923879564, 0.382683357, 1.91971, 0, -0.382683357, 0.923879564, -2.024395, 1, 0, 0, 0, 0, 0.793353626, 0.608761057, 1.22923, 0, -0.608761057, 0.793353626, -3.220348, 1, 0, 0, 0, 0, 0.608761316, 0.793353427, 0.25274, 0, -0.793353427, 0.608761316, -4.19684, 1, 0, 0, 0, 0, 0.382680887, 0.923880587, -0.94321, 0, -0.923880587, 0.382680887, -4.88732, 1, 0, 0, 0, 0, 0.130522854, 0.991445301, -2.27713, 0, -0.991445301, 0.130522854, -5.24474)
-
-[sub_resource type="MultiMesh" id="GalleryVault"]
-transform_format = 1
-instance_count = 12
-mesh = ExtResource("mesh1")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 0.130522854, -0.991445301, -1.46787, 0, 0.991445301, 0.130522854, 3.380815, 1, 0, 0, 0, 0, 0.382680887, -0.923880587, -0.60801, 0, 0.923880587, 0.382680887, 3.150415, 1, 0, 0, 0, 0, 0.608761316, -0.793353427, 0.16292, 0, 0.793353427, 0.608761316, 2.705315, 1, 0, 0, 0, 0, 0.793353626, -0.608761057, 0.79237, 0, 0.608761057, 0.793353626, 2.075915, 1, 0, 0, 0, 0, 0.923879564, -0.382683357, 1.23747, 0, 0.382683357, 0.923879564, 1.305015, 1, 0, 0, 0, 0, 0.991444821, -0.130526496, 1.46787, 0, 0.130526496, 0.991444821, 0.445115, 1, 0, 0, 0, 0, 0.991444821, 0.130526496, 1.46787, 0, -0.130526496, 0.991444821, -0.445085, 1, 0, 0, 0, 0, 0.923879564, 0.382683357, 1.23747, 0, -0.382683357, 0.923879564, -1.304935, 1, 0, 0, 0, 0, 0.793353626, 0.608761057, 0.79237, 0, -0.608761057, 0.793353626, -2.075865, 1, 0, 0, 0, 0, 0.608761316, 0.793353427, 0.16292, 0, -0.793353427, 0.608761316, -2.705315, 1, 0, 0, 0, 0, 0.382680887, 0.923880587, -0.60801, 0, -0.923880587, 0.382680887, -3.150415, 1, 0, 0, 0, 0, 0.130522854, 0.991445301, -1.46787, 0, -0.991445301, 0.130522854, -3.380815)
-
-[sub_resource type="MultiMesh" id="HallVault"]
-transform_format = 1
-instance_count = 12
-mesh = ExtResource("mesh2")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 0.130522854, -0.991445301, -1.919845, 0, 0.991445301, 0.130522854, 4.4218, 1, 0, 0, 0, 0, 0.382680887, -0.923880587, -0.795225, 0, 0.923880587, 0.382680887, 4.1205, 1, 0, 0, 0, 0, 0.608761316, -0.793353427, 0.213085, 0, 0.793353427, 0.608761316, 3.5384, 1, 0, 0, 0, 0, 0.793353626, -0.608761057, 1.036365, 0, 0.608761057, 0.793353626, 2.7151, 1, 0, 0, 0, 0, 0.923879564, -0.382683357, 1.618505, 0, 0.382683357, 0.923879564, 1.7068, 1, 0, 0, 0, 0, 0.991444821, -0.130526496, 1.919845, 0, 0.130526496, 0.991444821, 0.5821, 1, 0, 0, 0, 0, 0.991444821, 0.130526496, 1.919845, 0, -0.130526496, 0.991444821, -0.5821, 1, 0, 0, 0, 0, 0.923879564, 0.382683357, 1.618505, 0, -0.382683357, 0.923879564, -1.7068, 1, 0, 0, 0, 0, 0.793353626, 0.608761057, 1.036365, 0, -0.608761057, 0.793353626, -2.7151, 1, 0, 0, 0, 0, 0.608761316, 0.793353427, 0.213085, 0, -0.793353427, 0.608761316, -3.5384, 1, 0, 0, 0, 0, 0.382680887, 0.923880587, -0.795225, 0, -0.923880587, 0.382680887, -4.1205, 1, 0, 0, 0, 0, 0.130522854, 0.991445301, -1.919845, 0, -0.991445301, 0.130522854, -4.4218)
-
 [sub_resource type="StandardMaterial3D" id="Paint"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
@@ -608,14 +590,14 @@ shape = SubResource("s25")
 position = Vector3(-56, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault0" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault0" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault0" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault0" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part127" type="OmniLight3D" parent="."]
@@ -674,14 +656,14 @@ shape = SubResource("s25")
 position = Vector3(-48, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault1" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault1" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault1" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault1" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part174" type="OmniLight3D" parent="."]
@@ -740,14 +722,14 @@ shape = SubResource("s25")
 position = Vector3(-40, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault2" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault2" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault2" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault2" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part221" type="OmniLight3D" parent="."]
@@ -806,14 +788,14 @@ shape = SubResource("s25")
 position = Vector3(-32, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault3" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault3" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault3" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault3" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part268" type="OmniLight3D" parent="."]
@@ -872,14 +854,14 @@ shape = SubResource("s25")
 position = Vector3(-24, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault4" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault4" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault4" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault4" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part315" type="OmniLight3D" parent="."]
@@ -938,14 +920,14 @@ shape = SubResource("s25")
 position = Vector3(-16, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault5" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault5" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault5" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault5" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part362" type="OmniLight3D" parent="."]
@@ -1004,14 +986,14 @@ shape = SubResource("s25")
 position = Vector3(-8, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault6" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault6" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault6" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault6" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part409" type="OmniLight3D" parent="."]
@@ -1070,14 +1052,14 @@ shape = SubResource("s25")
 position = Vector3(0, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault7" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault7" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault7" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault7" type="MeshInstance3D" parent="."]
 position = Vector3(0, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part456" type="OmniLight3D" parent="."]
@@ -1136,14 +1118,14 @@ shape = SubResource("s25")
 position = Vector3(8, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault8" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault8" type="MeshInstance3D" parent="."]
 position = Vector3(8, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault8" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault8" type="MeshInstance3D" parent="."]
 position = Vector3(8, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part503" type="OmniLight3D" parent="."]
@@ -1202,14 +1184,14 @@ shape = SubResource("s25")
 position = Vector3(16, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault9" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault9" type="MeshInstance3D" parent="."]
 position = Vector3(16, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault9" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault9" type="MeshInstance3D" parent="."]
 position = Vector3(16, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part550" type="OmniLight3D" parent="."]
@@ -1268,14 +1250,14 @@ shape = SubResource("s25")
 position = Vector3(24, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault10" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault10" type="MeshInstance3D" parent="."]
 position = Vector3(24, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault10" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault10" type="MeshInstance3D" parent="."]
 position = Vector3(24, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part597" type="OmniLight3D" parent="."]
@@ -1334,14 +1316,14 @@ shape = SubResource("s25")
 position = Vector3(32, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault11" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault11" type="MeshInstance3D" parent="."]
 position = Vector3(32, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault11" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault11" type="MeshInstance3D" parent="."]
 position = Vector3(32, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part644" type="OmniLight3D" parent="."]
@@ -1400,14 +1382,14 @@ shape = SubResource("s25")
 position = Vector3(40, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault12" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault12" type="MeshInstance3D" parent="."]
 position = Vector3(40, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault12" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault12" type="MeshInstance3D" parent="."]
 position = Vector3(40, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part691" type="OmniLight3D" parent="."]
@@ -1466,14 +1448,14 @@ shape = SubResource("s25")
 position = Vector3(48, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault13" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault13" type="MeshInstance3D" parent="."]
 position = Vector3(48, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault13" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault13" type="MeshInstance3D" parent="."]
 position = Vector3(48, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part738" type="OmniLight3D" parent="."]
@@ -1532,14 +1514,14 @@ shape = SubResource("s25")
 position = Vector3(56, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault14" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault14" type="MeshInstance3D" parent="."]
 position = Vector3(56, 5.33761, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s5")
 
-[node name="GalleryVault14" type="MultiMeshInstance3D" parent="."]
+[node name="GalleryVault14" type="MeshInstance3D" parent="."]
 position = Vector3(56, 6.09296, 10.999985)
-multimesh = SubResource("GalleryVault")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s28")
 
 [node name="Part785" type="OmniLight3D" parent="."]
@@ -2821,9 +2803,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault0" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault0" type="MeshInstance3D" parent="."]
 position = Vector3(-60, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1446" type="StaticBody3D" parent="."]
@@ -2837,9 +2819,9 @@ position = Vector3(-60, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault1" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault1" type="MeshInstance3D" parent="."]
 position = Vector3(-60, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1464" type="StaticBody3D" parent="."]
@@ -2878,9 +2860,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault2" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault2" type="MeshInstance3D" parent="."]
 position = Vector3(-54, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1485" type="StaticBody3D" parent="."]
@@ -2894,9 +2876,9 @@ position = Vector3(-54, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault3" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault3" type="MeshInstance3D" parent="."]
 position = Vector3(-54, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1503" type="StaticBody3D" parent="."]
@@ -2935,9 +2917,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault4" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault4" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1524" type="StaticBody3D" parent="."]
@@ -2951,9 +2933,9 @@ position = Vector3(-48, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault5" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault5" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1542" type="StaticBody3D" parent="."]
@@ -2992,9 +2974,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault6" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault6" type="MeshInstance3D" parent="."]
 position = Vector3(-42, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1563" type="StaticBody3D" parent="."]
@@ -3008,9 +2990,9 @@ position = Vector3(-42, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault7" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault7" type="MeshInstance3D" parent="."]
 position = Vector3(-42, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1581" type="StaticBody3D" parent="."]
@@ -3049,9 +3031,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault8" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault8" type="MeshInstance3D" parent="."]
 position = Vector3(-36, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1602" type="StaticBody3D" parent="."]
@@ -3065,9 +3047,9 @@ position = Vector3(-36, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault9" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault9" type="MeshInstance3D" parent="."]
 position = Vector3(-36, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1620" type="StaticBody3D" parent="."]
@@ -3106,9 +3088,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault10" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault10" type="MeshInstance3D" parent="."]
 position = Vector3(-30, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1641" type="StaticBody3D" parent="."]
@@ -3122,9 +3104,9 @@ position = Vector3(-30, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault11" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault11" type="MeshInstance3D" parent="."]
 position = Vector3(-30, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1659" type="StaticBody3D" parent="."]
@@ -3163,9 +3145,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault12" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault12" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1680" type="StaticBody3D" parent="."]
@@ -3179,9 +3161,9 @@ position = Vector3(-24, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault13" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault13" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1698" type="StaticBody3D" parent="."]
@@ -3220,9 +3202,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault14" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault14" type="MeshInstance3D" parent="."]
 position = Vector3(-18, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1719" type="StaticBody3D" parent="."]
@@ -3236,9 +3218,9 @@ position = Vector3(-18, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault15" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault15" type="MeshInstance3D" parent="."]
 position = Vector3(-18, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1737" type="StaticBody3D" parent="."]
@@ -3277,9 +3259,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault16" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault16" type="MeshInstance3D" parent="."]
 position = Vector3(-12, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1758" type="StaticBody3D" parent="."]
@@ -3293,9 +3275,9 @@ position = Vector3(-12, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault17" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault17" type="MeshInstance3D" parent="."]
 position = Vector3(-12, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1776" type="StaticBody3D" parent="."]
@@ -3334,9 +3316,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault18" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault18" type="MeshInstance3D" parent="."]
 position = Vector3(-6, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1797" type="StaticBody3D" parent="."]
@@ -3350,9 +3332,9 @@ position = Vector3(-6, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault19" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault19" type="MeshInstance3D" parent="."]
 position = Vector3(-6, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1815" type="StaticBody3D" parent="."]
@@ -3391,9 +3373,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault20" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault20" type="MeshInstance3D" parent="."]
 position = Vector3(0, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1836" type="StaticBody3D" parent="."]
@@ -3407,9 +3389,9 @@ position = Vector3(0, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault21" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault21" type="MeshInstance3D" parent="."]
 position = Vector3(0, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1854" type="StaticBody3D" parent="."]
@@ -3448,9 +3430,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault22" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault22" type="MeshInstance3D" parent="."]
 position = Vector3(6, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1875" type="StaticBody3D" parent="."]
@@ -3464,9 +3446,9 @@ position = Vector3(6, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault23" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault23" type="MeshInstance3D" parent="."]
 position = Vector3(6, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1893" type="StaticBody3D" parent="."]
@@ -3505,9 +3487,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault24" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault24" type="MeshInstance3D" parent="."]
 position = Vector3(12, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1914" type="StaticBody3D" parent="."]
@@ -3521,9 +3503,9 @@ position = Vector3(12, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault25" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault25" type="MeshInstance3D" parent="."]
 position = Vector3(12, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1932" type="StaticBody3D" parent="."]
@@ -3562,9 +3544,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault26" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault26" type="MeshInstance3D" parent="."]
 position = Vector3(18, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1953" type="StaticBody3D" parent="."]
@@ -3578,9 +3560,9 @@ position = Vector3(18, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault27" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault27" type="MeshInstance3D" parent="."]
 position = Vector3(18, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1971" type="StaticBody3D" parent="."]
@@ -3619,9 +3601,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault28" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault28" type="MeshInstance3D" parent="."]
 position = Vector3(24, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part1992" type="StaticBody3D" parent="."]
@@ -3635,9 +3617,9 @@ position = Vector3(24, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault29" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault29" type="MeshInstance3D" parent="."]
 position = Vector3(24, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2010" type="StaticBody3D" parent="."]
@@ -3676,9 +3658,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault30" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault30" type="MeshInstance3D" parent="."]
 position = Vector3(30, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2031" type="StaticBody3D" parent="."]
@@ -3692,9 +3674,9 @@ position = Vector3(30, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault31" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault31" type="MeshInstance3D" parent="."]
 position = Vector3(30, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2049" type="StaticBody3D" parent="."]
@@ -3733,9 +3715,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault32" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault32" type="MeshInstance3D" parent="."]
 position = Vector3(36, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2070" type="StaticBody3D" parent="."]
@@ -3749,9 +3731,9 @@ position = Vector3(36, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault33" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault33" type="MeshInstance3D" parent="."]
 position = Vector3(36, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2088" type="StaticBody3D" parent="."]
@@ -3790,9 +3772,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault34" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault34" type="MeshInstance3D" parent="."]
 position = Vector3(42, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2109" type="StaticBody3D" parent="."]
@@ -3806,9 +3788,9 @@ position = Vector3(42, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault35" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault35" type="MeshInstance3D" parent="."]
 position = Vector3(42, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2127" type="StaticBody3D" parent="."]
@@ -3847,9 +3829,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault36" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault36" type="MeshInstance3D" parent="."]
 position = Vector3(48, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2148" type="StaticBody3D" parent="."]
@@ -3863,9 +3845,9 @@ position = Vector3(48, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault37" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault37" type="MeshInstance3D" parent="."]
 position = Vector3(48, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2166" type="StaticBody3D" parent="."]
@@ -3904,9 +3886,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault38" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault38" type="MeshInstance3D" parent="."]
 position = Vector3(54, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2187" type="StaticBody3D" parent="."]
@@ -3920,9 +3902,9 @@ position = Vector3(54, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault39" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault39" type="MeshInstance3D" parent="."]
 position = Vector3(54, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2205" type="StaticBody3D" parent="."]
@@ -3961,9 +3943,9 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="HallVault40" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault40" type="MeshInstance3D" parent="."]
 position = Vector3(60, 4.491995, 20)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2226" type="StaticBody3D" parent="."]
@@ -3977,9 +3959,9 @@ position = Vector3(60, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault41" type="MultiMeshInstance3D" parent="."]
+[node name="HallVault41" type="MeshInstance3D" parent="."]
 position = Vector3(60, 4.491995, 29)
-multimesh = SubResource("HallVault")
+mesh = ExtResource("mesh2")
 material_override = SubResource("s5")
 
 [node name="Part2244" type="StaticBody3D" parent="."]

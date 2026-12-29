@@ -46,7 +46,7 @@
 [ext_resource type="PackedScene" path="res://stations/details/PeaceDetails.tscn" id="exhibits"]
 [ext_resource type="PackedScene" path="res://stations/ConcourseOccluders.tscn" id="occluders"]
 [ext_resource type="PackedScene" path="res://stations/EndWalls.tscn" id="ends"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PeacePanel36.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/PeaceTrackArch.res" id="mesh0"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel1.res" id="mesh1"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePlatformSlab2.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade11.res" id="mesh3"]
@@ -398,12 +398,6 @@ roughness = 0.77
 albedo_texture = ExtResource("e50")
 shading_mode = 0
 
-[sub_resource type="MultiMesh" id="TrackVault"]
-transform_format = 1
-instance_count = 12
-mesh = ExtResource("mesh0")
-buffer = PackedFloat32Array(1, 0, 0, 0, 0, 0.130522854, -0.991445301, -2.242695, 0, 0.991445301, 0.130522854, 5.16543, 1, 0, 0, 0, 0, 0.382680887, -0.923880587, -0.928955, 0, 0.923880587, 0.382680887, 4.81341, 1, 0, 0, 0, 0, 0.608761316, -0.793353427, 0.248915, 0, 0.793353427, 0.608761316, 4.13337, 1, 0, 0, 0, 0, 0.793353626, -0.608761057, 1.210635, 0, 0.608761057, 0.793353626, 3.17165, 1, 0, 0, 0, 0, 0.923879564, -0.382683357, 1.890675, 0, 0.382683357, 0.923879564, 1.99378, 1, 0, 0, 0, 0, 0.991444821, -0.130526496, 2.242695, 0, 0.130526496, 0.991444821, 0.68004, 1, 0, 0, 0, 0, 0.991444821, 0.130526496, 2.242695, 0, -0.130526496, 0.991444821, -0.68004, 1, 0, 0, 0, 0, 0.923879564, 0.382683357, 1.890675, 0, -0.382683357, 0.923879564, -1.993781, 1, 0, 0, 0, 0, 0.793353626, 0.608761057, 1.210635, 0, -0.608761057, 0.793353626, -3.171647, 1, 0, 0, 0, 0, 0.608761316, 0.793353427, 0.248915, 0, -0.793353427, 0.608761316, -4.13337, 1, 0, 0, 0, 0, 0.382680887, 0.923880587, -0.928955, 0, -0.923880587, 0.382680887, -4.81341, 1, 0, 0, 0, 0, 0.130522854, 0.991445301, -2.242695, 0, -0.991445301, 0.130522854, -5.16543)
-
 [sub_resource type="StandardMaterial3D" id="Paint"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
@@ -607,9 +601,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-56, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault0" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault0" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part296" instance=ExtResource("e8") parent="."]
@@ -694,9 +688,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-48, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault1" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault1" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part334" instance=ExtResource("e8") parent="."]
@@ -781,9 +775,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-40, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault2" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault2" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part372" instance=ExtResource("e8") parent="."]
@@ -868,9 +862,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-32, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault3" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault3" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part410" instance=ExtResource("e8") parent="."]
@@ -955,9 +949,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-24, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault4" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault4" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part448" instance=ExtResource("e8") parent="."]
@@ -1042,9 +1036,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-16, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault5" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault5" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part486" instance=ExtResource("e8") parent="."]
@@ -1129,9 +1123,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-8, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault6" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault6" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part524" instance=ExtResource("e8") parent="."]
@@ -1216,9 +1210,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(0, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault7" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault7" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part562" instance=ExtResource("e8") parent="."]
@@ -1303,9 +1297,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(8, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault8" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault8" type="MeshInstance3D" parent="."]
 position = Vector3(8, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part600" instance=ExtResource("e8") parent="."]
@@ -1390,9 +1384,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(16, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault9" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault9" type="MeshInstance3D" parent="."]
 position = Vector3(16, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part638" instance=ExtResource("e8") parent="."]
@@ -1477,9 +1471,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(24, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault10" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault10" type="MeshInstance3D" parent="."]
 position = Vector3(24, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part676" instance=ExtResource("e8") parent="."]
@@ -1564,9 +1558,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(32, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault11" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault11" type="MeshInstance3D" parent="."]
 position = Vector3(32, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part714" instance=ExtResource("e8") parent="."]
@@ -1651,9 +1645,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(40, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault12" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault12" type="MeshInstance3D" parent="."]
 position = Vector3(40, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part752" instance=ExtResource("e8") parent="."]
@@ -1738,9 +1732,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(48, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault13" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault13" type="MeshInstance3D" parent="."]
 position = Vector3(48, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part790" instance=ExtResource("e8") parent="."]
@@ -1825,9 +1819,9 @@ scale = Vector3(1, 1, 1)
 position = Vector3(56, 0, 2.29)
 scale = Vector3(1, 1, 1)
 
-[node name="TrackVault14" type="MultiMeshInstance3D" parent="."]
+[node name="TrackVault14" type="MeshInstance3D" parent="."]
 position = Vector3(56, 5.462735, 2.29)
-multimesh = SubResource("TrackVault")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
 [node name="Part828" instance=ExtResource("e8") parent="."]

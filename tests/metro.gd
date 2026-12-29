@@ -26,6 +26,7 @@ func _run() -> void:
 	await _load_world()
 	_test_models()
 	_test_alignment()
+	_test_platform_edges()
 	_test_lining()
 	_test_lighting()
 	_test_signs()
@@ -237,6 +238,53 @@ func _test_alignment() -> void:
 	_check(count == 1020, "both tracks including depots")
 
 
+func _test_platform_edges() -> void:
+	for station: Node3D in game.get_node("Line/Stations").get_children():
+		var index := station.get_index()
+		var west := Route.point(1, station.position.x).z - station.position.z
+		var edges := [1.54, west - 1.54]
+		if Route.is_island(index):
+			edges = [1.54, -1.54, west + 1.54]
+			var arches := station.get_node("Building/Platforms").find_children(
+				"Vault*", "MeshInstance3D", true, false
+			)
+			_check(arches.size() == 15, "one continuous arch per column pair")
+			for arch: MeshInstance3D in arches:
+				var bounds := arch.transform * arch.get_aabb()
+				_check(absf(bounds.position.y - 4.79) < 0.001, "arch starts on capitals")
+				_check(absf(bounds.end.y - 7.0) < 0.001, "arch meets ceiling")
+		for z in edges:
+			_check_platform_joints(station, z)
+
+
+func _check_platform_joints(station: Node3D, z: float) -> void:
+	# Check the rendered lip, including the narrower slabs at the stairs.
+	var building := station.get_node("Building")
+	var spans: Array[Vector2] = []
+	for part in building.get_children() + building.get_node("Platforms").get_children():
+		if not part is MeshInstance3D:
+			continue
+		var bounds: AABB = part.transform * part.get_aabb()
+		if bounds.position.y > 0.001 or bounds.end.y < -0.001:
+			continue
+		var faces: PackedVector3Array = part.transform * part.mesh.get_faces()
+		for i in range(0, faces.size(), 3):
+			if maxf(absf(faces[i].y), maxf(absf(faces[i + 1].y), absf(faces[i + 2].y))) > 0.001:
+				continue
+			for j in 3:
+				var a := faces[i + j]
+				var b := faces[i + (j + 1) % 3]
+				# Short edges belong to the end barriers.
+				if absf(a.z - z) < 0.001 and absf(b.z - z) < 0.001 and absf(a.x - b.x) > 1:
+					spans.append(Vector2(minf(a.x, b.x), maxf(a.x, b.x)))
+	spans.sort()
+	var end := -60.0
+	for span in spans:
+		_check(absf(end - span.x) < 0.001, "flush platform joint at %s" % station.name)
+		end = span.y
+	_check(absf(end - 60.0) < 0.001, "continuous 120 m platform at %s" % station.name)
+
+
 func _test_lining() -> void:
 	var stretches := game.get_node("Line/Stretches")
 	var bores := stretches.find_children("Bay*", "MultiMeshInstance3D", true, false)
@@ -328,7 +376,22 @@ func _test_signs() -> void:
 			_check(
 				front.visible and front.text == destinations[train.line], "front cab destination"
 			)
+			for car: Node3D in model.cars:
+				var maps := [0, 0]
+				for panel: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+					if panel.is_in_group("route_maps"):
+						maps[0 if panel.position.z < 0 else 1] += 1
+						_check(
+							(
+								panel.get_parent() == car
+								and absf(panel.position.x) < 6
+								and absf(panel.position.z) > 1
+							),
+							"side maps only"
+						)
+				_check(maps == [2, 2], "two route maps on each side")
 			for label: Label3D in model.find_children("*", "Label3D", true, false):
+				_check(not label.text.contains("ПРИСЛОН"), "no warning above doors")
 				if label.visible and label != front:
 					_check(label.text not in destinations, "destination only on front cab")
 					_check(label.text != "ВЕЧЕРНЯЯ ЛИНИЯ", "no line name on cars")

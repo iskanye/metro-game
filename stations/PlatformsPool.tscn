@@ -1142,7 +1142,7 @@ metadata/stop = 3
 metadata/line = 1
 
 [node name="Hangers" parent="Display628" instance=ExtResource("hangers")]
-scale = Vector3(1.72, 4.134, 1)
+scale = Vector3(1.72, 1.274, 1)
 
 [node name="Display640" parent="." instance=ExtResource("board")]
 position = Vector3(4, 2.966, -10.25)
@@ -1150,7 +1150,7 @@ metadata/stop = 3
 metadata/line = 1
 
 [node name="Hangers" parent="Display640" instance=ExtResource("hangers")]
-scale = Vector3(1.72, 4.134, 1)
+scale = Vector3(1.72, 1.274, 1)
 
 [node name="Display652" parent="." instance=ExtResource("board")]
 position = Vector3(20, 2.966, -10.25)
@@ -1158,7 +1158,7 @@ metadata/stop = 3
 metadata/line = 1
 
 [node name="Hangers" parent="Display652" instance=ExtResource("hangers")]
-scale = Vector3(1.72, 4.134, 1)
+scale = Vector3(1.72, 1.274, 1)
 
 [node name="Sign664" type="Node3D" parent="."]
 position = Vector3(-49, 2.704, 4.22)
@@ -1179,7 +1179,7 @@ position = Vector3(-49, 2.704, -10.38)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign668" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 4.396, 1)
+scale = Vector3(1.02, 1.536, 1)
 
 [node name="Part672" type="Label3D" parent="Sign668"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -1208,7 +1208,7 @@ position = Vector3(49, 2.704, -10.38)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign676" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 4.396, 1)
+scale = Vector3(1.02, 1.536, 1)
 
 [node name="Part680" type="Label3D" parent="Sign676"]
 position = Vector3(0.04, 0.007, 0.046)

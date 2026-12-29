@@ -5090,7 +5090,7 @@ layers = 3
 surface_material_override/0 = SubResource("Paint")
 
 [node name="Architecture1" type="MeshInstance3D" parent="."]
-position = Vector3(-1, 3.429, 14.522)
+position = Vector3(-1, 3.409, 14.522)
 mesh = ExtResource("mesh43")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5360,7 +5360,7 @@ surface_material_override/1 = SubResource("Lit")
 surface_material_override/2 = SubResource("s89")
 
 [node name="Architecture48" type="MeshInstance3D" parent="."]
-position = Vector3(-48.075, 2.901, 15.438)
+position = Vector3(-48.075, 2.885, 15.438)
 mesh = ExtResource("mesh85")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5376,7 +5376,7 @@ surface_material_override/1 = SubResource("Lit")
 surface_material_override/2 = SubResource("s96")
 
 [node name="Architecture50" type="MeshInstance3D" parent="."]
-position = Vector3(-34.198, 2.63, 16.343)
+position = Vector3(-34.198, 2.612, 16.343)
 mesh = ExtResource("mesh87")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5394,7 +5394,7 @@ surface_material_override/2 = SubResource("s89")
 surface_material_override/3 = SubResource("s96")
 
 [node name="Architecture52" type="MeshInstance3D" parent="."]
-position = Vector3(-18.587, 3.689, 13.901)
+position = Vector3(-18.587, 3.659, 13.901)
 mesh = ExtResource("mesh89")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5408,7 +5408,7 @@ surface_material_override/1 = SubResource("Lit")
 surface_material_override/2 = SubResource("s96")
 
 [node name="Architecture54" type="MeshInstance3D" parent="."]
-position = Vector3(13.75, 4.041, 13.009)
+position = Vector3(13.75, 4.001, 13.009)
 mesh = ExtResource("mesh90")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5422,7 +5422,7 @@ surface_material_override/2 = SubResource("s89")
 surface_material_override/3 = SubResource("s96")
 
 [node name="Architecture56" type="MeshInstance3D" parent="."]
-position = Vector3(31.969, 2.637, 16.457)
+position = Vector3(31.969, 2.62, 16.457)
 mesh = ExtResource("mesh91")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
@@ -5439,7 +5439,7 @@ surface_material_override/2 = SubResource("s89")
 surface_material_override/3 = SubResource("s96")
 
 [node name="Architecture58" type="MeshInstance3D" parent="."]
-position = Vector3(46.63, 2.97, 15.217)
+position = Vector3(46.63, 2.955, 15.217)
 mesh = ExtResource("mesh93")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")

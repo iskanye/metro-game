@@ -260,14 +260,6 @@ pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
 outline_size = 0
 
-[node name="Part299" type="Label3D" parent="."]
-position = Vector3(-6, 2.197, -1.259)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
-outline_size = 0
-
 [node name="Fixed10" parent="." instance=ExtResource("Leaf")]
 position = Vector3(-0.41, 0, -1.42272)
 rotation = Vector3(0, 3.14159265, 0)
@@ -291,14 +283,6 @@ pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
 outline_size = 0
 
-[node name="Part336" type="Label3D" parent="."]
-position = Vector3(0, 2.197, -1.259)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
-outline_size = 0
-
 [node name="Fixed20" parent="." instance=ExtResource("Leaf")]
 position = Vector3(5.59, 0, -1.42272)
 rotation = Vector3(0, 3.14159265, 0)
@@ -320,14 +304,6 @@ text = "БЕРЕЖСК"
 font_size = 56
 pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
-outline_size = 0
-
-[node name="Part373" type="Label3D" parent="."]
-position = Vector3(6, 2.197, -1.259)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
 outline_size = 0
 
 [node name="Part380" type="StaticBody3D" parent="."]
@@ -484,15 +460,6 @@ pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
 outline_size = 0
 
-[node name="Part586" type="Label3D" parent="."]
-position = Vector3(-6, 2.197, 1.259)
-rotation = Vector3(0, 3.14159, 0)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
-outline_size = 0
-
 [node name="LeafL1" parent="." instance=ExtResource("Leaf")]
 position = Vector3(-0.41, 0, 1.42272)
 
@@ -513,15 +480,6 @@ pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
 outline_size = 0
 
-[node name="Part623" type="Label3D" parent="."]
-position = Vector3(0, 2.197, 1.259)
-rotation = Vector3(0, 3.14159, 0)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
-outline_size = 0
-
 [node name="LeafL2" parent="." instance=ExtResource("Leaf")]
 position = Vector3(5.59, 0, 1.42272)
 
@@ -540,15 +498,6 @@ text = "БЕРЕЖСК"
 font_size = 56
 pixel_size = 0.00299
 modulate = Color(1.0,0.8863,0.6353,1)
-outline_size = 0
-
-[node name="Part660" type="Label3D" parent="."]
-position = Vector3(6, 2.197, 1.259)
-rotation = Vector3(0, 3.14159, 0)
-text = "НЕ ПРИСЛОНЯТЬСЯ"
-font_size = 56
-pixel_size = 0.00284
-modulate = Color(1.0,0.9255,0.8392,1)
 outline_size = 0
 
 [node name="Part662" type="StaticBody3D" parent="."]

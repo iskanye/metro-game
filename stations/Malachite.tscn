@@ -42,8 +42,8 @@
 [ext_resource type="PackedScene" path="res://stations/details/MalachiteDetails.tscn" id="exhibits"]
 [ext_resource type="PackedScene" path="res://stations/ConcourseOccluders.tscn" id="occluders"]
 [ext_resource type="PackedScene" path="res://stations/EndWalls.tscn" id="ends"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel36.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel37.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePendant.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePendantRim.res" id="mesh1"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel1.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePlatformSlab2.res" id="mesh3"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade11.res" id="mesh4"]
@@ -362,18 +362,6 @@ size = Vector3(0.43, 1.04, 1.87)
 [sub_resource type="BoxShape3D" id="s183"]
 size = Vector3(4.9, 2, 4.9)
 
-[sub_resource type="MultiMesh" id="Coffer"]
-transform_format = 1
-instance_count = 8
-mesh = ExtResource("mesh0")
-buffer = PackedFloat32Array(1, 0, 0, 2.32, 0, 1, 0, 0, 0, 0, 1, 0, 0.707106897, 0, -0.707106666, 1.6405, 0, 1, 0, 0, 0.707106666, 0, 0.707106897, 1.6405, -0.000003673, 0, -1, 0, 0, 1, 0, 0, 1, 0, -0.000003673, 2.32, -0.707103606, 0, -0.707109956, -1.6405, 0, 1, 0, 0, 0.707109956, 0, -0.707103606, 1.6405, -1, 0, -0.000002654, -2.32, 0, 1, 0, 0, 0.000002654, 0, -1, 0, -0.707107359, 0, 0.707106203, -1.6405, 0, 1, 0, 0, -0.707106203, 0, -0.707107359, -1.6405, 0.00000102, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0.00000102, -2.32, 0.707108801, 0, 0.707104762, 1.6405, 0, 1, 0, 0, -0.707104762, 0, 0.707108801, -1.6405)
-
-[sub_resource type="MultiMesh" id="CofferRim"]
-transform_format = 1
-instance_count = 8
-mesh = ExtResource("mesh1")
-buffer = PackedFloat32Array(1, 0, 0, 2.32, 0, 1, 0, 0, 0, 0, 1, 0, 0.707106897, 0, -0.707106666, 1.6405, 0, 1, 0, 0, 0.707106666, 0, 0.707106897, 1.6405, -0.000003673, 0, -1, 0, 0, 1, 0, 0, 1, 0, -0.000003673, 2.32, -0.707103606, 0, -0.707109956, -1.6405, 0, 1, 0, 0, 0.707109956, 0, -0.707103606, 1.6405, -1, 0, -0.000002654, -2.32, 0, 1, 0, 0, 0.000002654, 0, -1, 0, -0.707107359, 0, 0.707106203, -1.6405, 0, 1, 0, 0, -0.707106203, 0, -0.707107359, -1.6405, 0.00000102, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0.00000102, -2.32, 0.707108801, 0, 0.707104762, 1.6405, 0, 1, 0, 0, -0.707104762, 0, 0.707108801, -1.6405)
-
 [sub_resource type="StandardMaterial3D" id="Paint"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
@@ -565,24 +553,24 @@ position = Vector3(-56, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part143"]
 shape = SubResource("s30")
 
-[node name="Coffer0" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer0" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim0" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim0" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer1" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer1" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim1" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim1" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part183" type="OmniLight3D" parent="."]
@@ -627,24 +615,24 @@ position = Vector3(-48, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part201"]
 shape = SubResource("s30")
 
-[node name="Coffer2" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer2" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim2" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim2" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer3" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer3" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim3" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim3" type="MeshInstance3D" parent="."]
 position = Vector3(-48, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part241" type="OmniLight3D" parent="."]
@@ -689,24 +677,24 @@ position = Vector3(-40, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part259"]
 shape = SubResource("s30")
 
-[node name="Coffer4" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer4" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim4" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim4" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer5" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer5" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim5" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim5" type="MeshInstance3D" parent="."]
 position = Vector3(-40, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part299" type="OmniLight3D" parent="."]
@@ -751,24 +739,24 @@ position = Vector3(-32, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part317"]
 shape = SubResource("s30")
 
-[node name="Coffer6" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer6" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim6" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim6" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer7" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer7" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim7" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim7" type="MeshInstance3D" parent="."]
 position = Vector3(-32, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part357" type="OmniLight3D" parent="."]
@@ -813,24 +801,24 @@ position = Vector3(-24, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part375"]
 shape = SubResource("s30")
 
-[node name="Coffer8" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer8" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim8" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim8" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer9" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer9" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim9" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim9" type="MeshInstance3D" parent="."]
 position = Vector3(-24, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part415" type="OmniLight3D" parent="."]
@@ -875,24 +863,24 @@ position = Vector3(-16, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part433"]
 shape = SubResource("s30")
 
-[node name="Coffer10" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer10" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim10" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim10" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer11" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer11" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim11" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim11" type="MeshInstance3D" parent="."]
 position = Vector3(-16, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part473" type="OmniLight3D" parent="."]
@@ -937,24 +925,24 @@ position = Vector3(-8, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part491"]
 shape = SubResource("s30")
 
-[node name="Coffer12" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer12" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim12" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim12" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer13" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer13" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim13" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim13" type="MeshInstance3D" parent="."]
 position = Vector3(-8, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part531" type="OmniLight3D" parent="."]
@@ -999,24 +987,24 @@ position = Vector3(0, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part549"]
 shape = SubResource("s30")
 
-[node name="Coffer14" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer14" type="MeshInstance3D" parent="."]
 position = Vector3(0, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim14" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim14" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer15" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer15" type="MeshInstance3D" parent="."]
 position = Vector3(0, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim15" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim15" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part589" type="OmniLight3D" parent="."]
@@ -1061,24 +1049,24 @@ position = Vector3(8, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part607"]
 shape = SubResource("s30")
 
-[node name="Coffer16" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer16" type="MeshInstance3D" parent="."]
 position = Vector3(8, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim16" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim16" type="MeshInstance3D" parent="."]
 position = Vector3(8, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer17" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer17" type="MeshInstance3D" parent="."]
 position = Vector3(8, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim17" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim17" type="MeshInstance3D" parent="."]
 position = Vector3(8, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part647" type="OmniLight3D" parent="."]
@@ -1123,24 +1111,24 @@ position = Vector3(16, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part665"]
 shape = SubResource("s30")
 
-[node name="Coffer18" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer18" type="MeshInstance3D" parent="."]
 position = Vector3(16, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim18" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim18" type="MeshInstance3D" parent="."]
 position = Vector3(16, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer19" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer19" type="MeshInstance3D" parent="."]
 position = Vector3(16, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim19" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim19" type="MeshInstance3D" parent="."]
 position = Vector3(16, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part705" type="OmniLight3D" parent="."]
@@ -1185,24 +1173,24 @@ position = Vector3(24, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part723"]
 shape = SubResource("s30")
 
-[node name="Coffer20" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer20" type="MeshInstance3D" parent="."]
 position = Vector3(24, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim20" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim20" type="MeshInstance3D" parent="."]
 position = Vector3(24, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer21" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer21" type="MeshInstance3D" parent="."]
 position = Vector3(24, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim21" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim21" type="MeshInstance3D" parent="."]
 position = Vector3(24, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part763" type="OmniLight3D" parent="."]
@@ -1247,24 +1235,24 @@ position = Vector3(32, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part781"]
 shape = SubResource("s30")
 
-[node name="Coffer22" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer22" type="MeshInstance3D" parent="."]
 position = Vector3(32, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim22" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim22" type="MeshInstance3D" parent="."]
 position = Vector3(32, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer23" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer23" type="MeshInstance3D" parent="."]
 position = Vector3(32, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim23" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim23" type="MeshInstance3D" parent="."]
 position = Vector3(32, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part821" type="OmniLight3D" parent="."]
@@ -1309,24 +1297,24 @@ position = Vector3(40, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part839"]
 shape = SubResource("s30")
 
-[node name="Coffer24" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer24" type="MeshInstance3D" parent="."]
 position = Vector3(40, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim24" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim24" type="MeshInstance3D" parent="."]
 position = Vector3(40, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer25" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer25" type="MeshInstance3D" parent="."]
 position = Vector3(40, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim25" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim25" type="MeshInstance3D" parent="."]
 position = Vector3(40, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part879" type="OmniLight3D" parent="."]
@@ -1371,24 +1359,24 @@ position = Vector3(48, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part897"]
 shape = SubResource("s30")
 
-[node name="Coffer26" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer26" type="MeshInstance3D" parent="."]
 position = Vector3(48, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim26" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim26" type="MeshInstance3D" parent="."]
 position = Vector3(48, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer27" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer27" type="MeshInstance3D" parent="."]
 position = Vector3(48, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim27" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim27" type="MeshInstance3D" parent="."]
 position = Vector3(48, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part937" type="OmniLight3D" parent="."]
@@ -1433,24 +1421,24 @@ position = Vector3(56, 2, 14.4)
 [node name="Solid" type="CollisionShape3D" parent="Part955"]
 shape = SubResource("s30")
 
-[node name="Coffer28" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer28" type="MeshInstance3D" parent="."]
 position = Vector3(56, 6.02, 3)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim28" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim28" type="MeshInstance3D" parent="."]
 position = Vector3(56, 5.622, 3)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
-[node name="Coffer29" type="MultiMeshInstance3D" parent="."]
+[node name="Coffer29" type="MeshInstance3D" parent="."]
 position = Vector3(56, 6.02, 11)
-multimesh = SubResource("Coffer")
+mesh = ExtResource("mesh0")
 material_override = SubResource("s35")
 
-[node name="CofferRim29" type="MultiMeshInstance3D" parent="."]
+[node name="CofferRim29" type="MeshInstance3D" parent="."]
 position = Vector3(56, 5.622, 11)
-multimesh = SubResource("CofferRim")
+mesh = ExtResource("mesh1")
 material_override = SubResource("s7")
 
 [node name="Part995" type="OmniLight3D" parent="."]
