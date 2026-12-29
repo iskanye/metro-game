@@ -5,14 +5,11 @@
 [ext_resource type="PackedScene" path="res://rail/stock/Lagoon.tscn" id="car"]
 [ext_resource type="PackedScene" path="res://rail/stock/Cab.tscn" id="cab"]
 [ext_resource type="PackedScene" path="res://rail/stock/LinerCab.glb" id="body"]
+[ext_resource type="ArrayMesh" path="res://rail/stock/meshes/ArchiveTrainPartition.res" id="mesh0"]
 
 [sub_resource type="StandardMaterial3D" id="Lining"]
 albedo_color = Color(0.7569, 0.851, 0.851, 1)
 roughness = 0.77
-
-[sub_resource type="BoxMesh" id="Partition"]
-size = Vector3(2.95, 2.4, 0.15)
-material = SubResource("Lining")
 
 [node name="Lagoon" instance=ExtResource("train")]
 script = ExtResource("stock")
@@ -34,7 +31,8 @@ rotation = Vector3(0, -1.5707963, 0)
 
 [node name="Partition" type="MeshInstance3D" parent="Car0/Cab"]
 position = Vector3(0, 1.2, 0)
-mesh = SubResource("Partition")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Lining")
 
 [node name="Cab" parent="Car2" instance=ExtResource("cab")]
 position = Vector3(10, 0, 0)
@@ -44,4 +42,5 @@ rotation = Vector3(0, 1.5707963, 0)
 
 [node name="Partition" type="MeshInstance3D" parent="Car2/Cab"]
 position = Vector3(0, 1.2, 0)
-mesh = SubResource("Partition")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Lining")

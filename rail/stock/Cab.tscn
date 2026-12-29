@@ -1,25 +1,20 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://art/route.png" id="route"]
+[ext_resource type="ArrayMesh" path="res://rail/stock/meshes/Cabmap.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/stock/meshes/CabLining0.res" id="mesh1"]
 
 [sub_resource type="StandardMaterial3D" id="map_paper"]
 shading_mode = 0
 albedo_texture = ExtResource("route")
 
-[sub_resource type="QuadMesh" id="map"]
-material = SubResource("map_paper")
-size = Vector2(2.24,0.56)
-
-[sub_resource type="StandardMaterial3D" id="s0"]
-albedo_color = Color(0.1255,0.149,0.2,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="MapFrame"]
-material = SubResource("s0")
-size = Vector3(2.31, 0.63, 0.166)
-
 [sub_resource type="BoxShape3D" id="Wall"]
 size = Vector3(2.95, 2.4, 1.25)
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.77
 
 [node name="Cab" type="Node3D"]
 
@@ -54,11 +49,13 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="MapFrame" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.504, -0.206)
-mesh = SubResource("MapFrame")
-
 [node name="EndMap" type="MeshInstance3D" parent="." groups=["route_maps"]]
 position = Vector3(0, 1.504, -0.29)
 rotation = Vector3(0, 3.141593, 0)
-mesh = SubResource("map")
+mesh = ExtResource("mesh0")
+material_override = SubResource("map_paper")
+
+[node name="Lining0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.504, -0.206)
+mesh = ExtResource("mesh1")
+surface_material_override/0 = SubResource("Paint")

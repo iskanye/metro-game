@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="concrete"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Track20Sleeper.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Track20Deck.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Track20Rail.res" id="mesh2"]
 
 [sub_resource type="StandardMaterial3D" id="Concrete"]
 albedo_color = Color(0.4549,0.4353,0.4784,1)
@@ -9,48 +12,40 @@ albedo_texture = ExtResource("concrete")
 uv1_triplanar = true
 uv1_scale = Vector3(0.34, 0.34, 0.34)
 
-[sub_resource type="BoxMesh" id="Deck"]
-material = SubResource("Concrete")
-size = Vector3(20, 0.28, 4.6)
-
 [sub_resource type="StandardMaterial3D" id="Steel"]
 albedo_color = Color(0.4471,0.4745,0.5216,1)
 roughness = 0.77
-
-[sub_resource type="BoxMesh" id="Rail"]
-material = SubResource("Steel")
-size = Vector3(20, 0.18, 0.107)
 
 [sub_resource type="StandardMaterial3D" id="Wood"]
 albedo_color = Color(0.2784,0.2078,0.2196,1)
 roughness = 0.77
 
-[sub_resource type="BoxMesh" id="Sleeper"]
-material = SubResource("Wood")
-size = Vector3(0.25, 0.08, 2.7)
-
 [sub_resource type="MultiMesh" id="Sleepers"]
 transform_format = 1
 instance_count = 38
-mesh = SubResource("Sleeper")
+mesh = ExtResource("mesh0")
 buffer = PackedFloat32Array(1, 0, 0, -9.73684, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -9.21053, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -8.68421, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -8.15789, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -7.63158, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -7.10526, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -6.57895, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -6.05263, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -5.52632, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -4.47368, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -3.94737, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -3.42105, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -2.89474, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -2.36842, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -1.84211, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -1.31579, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -0.789474, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, -0.263158, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0.263158, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0.789474, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.31579, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1.84211, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2.36842, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2.89474, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3.42105, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 3.94737, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 4.47368, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 5, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 5.52632, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6.05263, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 6.57895, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.10526, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7.63158, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 8.15789, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 8.68421, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9.21053, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 9.73684, 0, 1, 0, 0, 0, 0, 1, 0)
 
 [node name="Track20" type="Node3D"]
 
 [node name="Deck" type="MeshInstance3D" parent="."]
 position = Vector3(0, -1.27, 0)
-mesh = SubResource("Deck")
+mesh = ExtResource("mesh1")
+material_override = SubResource("Concrete")
 
 [node name="LeftRail" type="MeshInstance3D" parent="."]
 position = Vector3(0, -1.07, -0.76)
-mesh = SubResource("Rail")
+mesh = ExtResource("mesh2")
+material_override = SubResource("Steel")
 
 [node name="RightRail" type="MeshInstance3D" parent="."]
 position = Vector3(0, -1.07, 0.76)
-mesh = SubResource("Rail")
+mesh = ExtResource("mesh2")
+material_override = SubResource("Steel")
 
 [node name="Sleepers" type="MultiMeshInstance3D" parent="."]
 position = Vector3(0, -1.12, 0)
 visibility_range_end = 110.0
 visibility_range_end_margin = 8.0
 multimesh = SubResource("Sleepers")
+material_override = SubResource("Wood")

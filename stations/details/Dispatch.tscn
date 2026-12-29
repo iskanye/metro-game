@@ -1,14 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="AudioStreamOggVorbis" path="res://stations/details/Relay.ogg" id="fx"]
-
 [ext_resource type="Script" path="res://stations/details/exhibit.gd" id="e0"]
-
 [ext_resource type="Texture2D" path="res://art/boards.png" id="e1"]
-
 [ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e2"]
-
 [ext_resource type="PackedScene" path="res://stations/details/Switchboard.glb" id="e3"]
+[ext_resource type="ArrayMesh" path="res://stations/details/meshes/AquariumShade17.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://stations/details/meshes/DispatchPanel24.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://stations/details/meshes/DispatchArchitecture0.res" id="mesh2"]
 
 [sub_resource type="StandardMaterial3D" id="s0"]
 albedo_color = Color(0.298,0.2157,0.1882,1)
@@ -17,192 +16,31 @@ albedo_texture = ExtResource("e1")
 uv1_triplanar = true
 uv1_scale = Vector3(0.6, 0.6, 0.6)
 
-[sub_resource type="BoxMesh" id="s1"]
-material = SubResource("s0")
-size = Vector3(3.376, 0.936, 0.913)
-
-[sub_resource type="StandardMaterial3D" id="s2"]
-albedo_color = Color(0.1529,0.1451,0.1922,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s3"]
-material = SubResource("s2")
-size = Vector3(3.506, 0.213, 1.012)
-
-[sub_resource type="StandardMaterial3D" id="s4"]
-albedo_color = Color(0.6549,0.2902,0.1412,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s5"]
-material = SubResource("s4")
-size = Vector3(3.62, 0.178, 1.223)
-
-[sub_resource type="StandardMaterial3D" id="s6"]
-albedo_color = Color(0.8706,0.8235,0.6784,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s7"]
-material = SubResource("s6")
-size = Vector3(3.64, 0.024, 1.23)
-
-[sub_resource type="StandardMaterial3D" id="s8"]
-albedo_color = Color(1.0,0.7804,0.5294,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="BoxMesh" id="s9"]
-material = SubResource("s8")
-size = Vector3(3.64, 0.025, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="s10"]
-albedo_color = Color(0.0784,0.1255,0.1686,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s11"]
-material = SubResource("s10")
-size = Vector3(2.978, 0.497, 0.072)
-
-[sub_resource type="StandardMaterial3D" id="s12"]
-albedo_color = Color(0.7529,0.6078,0.3882,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s13"]
-material = SubResource("s12")
-size = Vector3(2.852, 0.011, 0.013)
-
-[sub_resource type="BoxMesh" id="s14"]
-material = SubResource("s4")
-size = Vector3(0.043, 0.66, 0.03)
-
-[sub_resource type="BoxMesh" id="s15"]
-material = SubResource("s4")
-size = Vector3(0.047, 0.655, 0.038)
-
 [sub_resource type="ShaderMaterial" id="s16"]
 shader = ExtResource("e2")
 
-[sub_resource type="PlaneMesh" id="s17"]
-material = SubResource("s16")
-size = Vector2(5.63,2.88)
-
 [sub_resource type="BoxShape3D" id="s18"]
 size = Vector3(3.58, 1.64, 1.277)
-
-[sub_resource type="StandardMaterial3D" id="s19"]
-albedo_color = Color(0.1255,0.149,0.2,1)
-roughness = 0.77
-
-[sub_resource type="CylinderMesh" id="s20"]
-material = SubResource("s19")
-top_radius = 0.053
-bottom_radius = 0.053
-height = 0.025
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s21"]
-albedo_color = Color(0.5216,0.2549,0.1529,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="CylinderMesh" id="s22"]
-material = SubResource("s21")
-top_radius = 0.035
-bottom_radius = 0.035
-height = 0.023
-radial_segments = 12
-rings = 1
 
 [sub_resource type="StandardMaterial3D" id="s23"]
 albedo_color = Color(0.5137,1.0,0.5843,1)
 roughness = 0.77
 shading_mode = 0
 
-[sub_resource type="BoxMesh" id="s24"]
-material = SubResource("s23")
-size = Vector3(0.074, 0.071, 0.02)
-
-[sub_resource type="StandardMaterial3D" id="s25"]
-albedo_color = Color(0.1451,0.1412,0.1647,1)
+[sub_resource type="StandardMaterial3D" id="Paint"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
 roughness = 0.77
 
-[sub_resource type="CylinderMesh" id="s26"]
-material = SubResource("s25")
-top_radius = 0.089
-bottom_radius = 0.089
-height = 0.15
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s27"]
-albedo_color = Color(1.0,0.6,0.2431,1)
+[sub_resource type="StandardMaterial3D" id="Lit"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
 roughness = 0.77
 shading_mode = 0
-
-[sub_resource type="CylinderMesh" id="s28"]
-material = SubResource("s27")
-top_radius = 0.103
-bottom_radius = 0.103
-height = 0.188
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s29"]
-albedo_color = Color(0.4471,0.4745,0.5216,1)
-roughness = 0.77
-
-[sub_resource type="CylinderMesh" id="s30"]
-material = SubResource("s29")
-top_radius = 0.112
-bottom_radius = 0.112
-height = 0.035
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s31"]
-albedo_color = Color(0.4863,0.8431,0.5882,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="CylinderMesh" id="s32"]
-material = SubResource("s31")
-top_radius = 0.103
-bottom_radius = 0.103
-height = 0.188
-radial_segments = 12
-rings = 1
 
 [node name="Dispatch" type="Node3D" groups=["exhibits"]]
 script = ExtResource("e0")
 action_text = "Проверить сигналы"
-
-[node name="Part2" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.468, 0)
-mesh = SubResource("s1")
-
-[node name="Part3" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.114, 0)
-mesh = SubResource("s3")
-
-[node name="Part4" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.965, 0.193)
-mesh = SubResource("s5")
-
-[node name="Part5" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.058, 0.229)
-mesh = SubResource("s7")
-
-[node name="Part6" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.041, 0.851)
-mesh = SubResource("s9")
-
-[node name="Part7" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.565, 0.467)
-mesh = SubResource("s11")
-
-[node name="Part8" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.337, 0.515)
-mesh = SubResource("s13")
 
 [node name="Part9" type="Label3D" parent="."]
 position = Vector3(0, 0.66, 0.517)
@@ -220,22 +58,6 @@ outline_size = 2
 modulate = Color(0.9137,0.8471,0.7216,1)
 text = "Дежурный пульт первой очереди"
 
-[node name="Part11" type="MeshInstance3D" parent="."]
-position = Vector3(-1.554, 0.581, 0.467)
-mesh = SubResource("s14")
-
-[node name="Part12" type="MeshInstance3D" parent="."]
-position = Vector3(-1.61, 0.562, -0.467)
-mesh = SubResource("s15")
-
-[node name="Part13" type="MeshInstance3D" parent="."]
-position = Vector3(1.554, 0.581, 0.467)
-mesh = SubResource("s14")
-
-[node name="Part14" type="MeshInstance3D" parent="."]
-position = Vector3(1.61, 0.562, -0.467)
-mesh = SubResource("s15")
-
 [node name="Part15" type="Label3D" parent="."]
 position = Vector3(0, 0.618, -0.469)
 rotation = Vector3(0, 3.14159, 0)
@@ -247,11 +69,11 @@ text = "СИГНАЛЬНЫЙ ПОСТ  № 1"
 
 [node name="Part16" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.023, 0.19)
-mesh = SubResource("s17")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s16")
 
 [node name="StandCollision" type="StaticBody3D" parent="."]
 position = Vector3(0, 0.82, 0.162)
-
 
 [node name="Solid" type="CollisionShape3D" parent="StandCollision"]
 shape = SubResource("s18")
@@ -270,119 +92,10 @@ distance_fade_length = 22.0
 position = Vector3(0, 1.073, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part21" type="MeshInstance3D" parent="."]
-position = Vector3(-1.05, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part22" type="MeshInstance3D" parent="."]
-position = Vector3(-1.05, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part23" type="MeshInstance3D" parent="."]
-position = Vector3(-0.84, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part24" type="MeshInstance3D" parent="."]
-position = Vector3(-0.84, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part25" type="MeshInstance3D" parent="."]
-position = Vector3(-0.63, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part26" type="MeshInstance3D" parent="."]
-position = Vector3(-0.63, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part27" type="MeshInstance3D" parent="."]
-position = Vector3(-0.42, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part28" type="MeshInstance3D" parent="."]
-position = Vector3(-0.42, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part29" type="MeshInstance3D" parent="."]
-position = Vector3(-0.21, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part30" type="MeshInstance3D" parent="."]
-position = Vector3(-0.21, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part31" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part32" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part33" type="MeshInstance3D" parent="."]
-position = Vector3(0.21, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part34" type="MeshInstance3D" parent="."]
-position = Vector3(0.21, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part35" type="MeshInstance3D" parent="."]
-position = Vector3(0.42, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part36" type="MeshInstance3D" parent="."]
-position = Vector3(0.42, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part37" type="MeshInstance3D" parent="."]
-position = Vector3(0.63, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part38" type="MeshInstance3D" parent="."]
-position = Vector3(0.63, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part39" type="MeshInstance3D" parent="."]
-position = Vector3(0.84, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part40" type="MeshInstance3D" parent="."]
-position = Vector3(0.84, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
-[node name="Part41" type="MeshInstance3D" parent="."]
-position = Vector3(1.05, 2.332, 0.251)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s20")
-
-[node name="Part42" type="MeshInstance3D" parent="."]
-position = Vector3(1.05, 2.332, 0.268)
-rotation = Vector3(1.5708, 0, 0)
-mesh = SubResource("s22")
-
 [node name="Signal" type="MeshInstance3D" parent="."]
 position = Vector3(-1.05, 2.332, 0.293)
-mesh = SubResource("s24")
+mesh = ExtResource("mesh1")
+material_override = SubResource("s23")
 
 [node name="Part44" type="Label3D" parent="."]
 position = Vector3(-0.867, 1.823, 0.319)
@@ -408,30 +121,6 @@ outline_size = 2
 modulate = Color(1.0,0.8667,0.6392,1)
 text = "ПУТЬ  II"
 
-[node name="Part47" type="MeshInstance3D" parent="."]
-position = Vector3(-1.184, 2.427, 0)
-mesh = SubResource("s26")
-
-[node name="Part48" type="MeshInstance3D" parent="."]
-position = Vector3(-1.184, 2.581, 0)
-mesh = SubResource("s28")
-
-[node name="Part49" type="MeshInstance3D" parent="."]
-position = Vector3(-1.184, 2.69, 0)
-mesh = SubResource("s30")
-
-[node name="Part50" type="MeshInstance3D" parent="."]
-position = Vector3(1.184, 2.427, 0)
-mesh = SubResource("s26")
-
-[node name="Part51" type="MeshInstance3D" parent="."]
-position = Vector3(1.184, 2.581, 0)
-mesh = SubResource("s32")
-
-[node name="Part52" type="MeshInstance3D" parent="."]
-position = Vector3(1.184, 2.69, 0)
-mesh = SubResource("s30")
-
 [node name="Sound" type="AudioStreamPlayer3D" parent="."]
 position = Vector3(0, 1.65, 0.5)
 stream = ExtResource("fx")
@@ -446,3 +135,10 @@ light_color = Color(0.49, 1, 0.41, 1)
 light_energy = 0.0
 omni_range = 2.4
 omni_attenuation = 0.7
+
+[node name="Architecture0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.885, 0.204)
+mesh = ExtResource("mesh2")
+surface_material_override/0 = SubResource("s0")
+surface_material_override/1 = SubResource("Paint")
+surface_material_override/2 = SubResource("Lit")

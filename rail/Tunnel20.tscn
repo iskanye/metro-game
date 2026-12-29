@@ -1,5 +1,12 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20LiningMesh.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20JointsMesh.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20CablesMesh.res" id="mesh2"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20ConduitsMesh.res" id="mesh3"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20ClampsMesh.res" id="mesh4"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Tunnel20DistanceFog.res" id="mesh5"]
+
 [sub_resource type="StandardMaterial3D" id="Concrete"]
 albedo_color = Color(0.39, 0.41, 0.45, 1)
 cull_mode = 2
@@ -17,118 +24,74 @@ roughness = 0.46
 albedo_color = Color(0.78, 0.36, 0.084, 1)
 roughness = 0.58
 
-[sub_resource type="CylinderMesh" id="LiningMesh"]
-material = SubResource("Concrete")
-top_radius = 3.02
-bottom_radius = 3.02
-height = 20.01
-radial_segments = 48
-rings = 0
-cap_top = false
-cap_bottom = false
-flip_faces = true
-
 [sub_resource type="MultiMesh" id="Lining"]
 transform_format = 1
 instance_count = 1
-mesh = SubResource("LiningMesh")
+mesh = ExtResource("mesh0")
 buffer = PackedFloat32Array(0, -1, 0, 0, 1, 0, 0, 0.9, 0, 0, 1, 0)
-
-[sub_resource type="TorusMesh" id="JointsMesh"]
-material = SubResource("Iron")
-inner_radius = 2.937
-outer_radius = 3.032
-rings = 48
-ring_segments = 6
 
 [sub_resource type="MultiMesh" id="Joints"]
 transform_format = 1
 instance_count = 8
-mesh = SubResource("JointsMesh")
+mesh = ExtResource("mesh1")
 buffer = PackedFloat32Array(0, -1, 0, -10.0, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, -7.5, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, -5.0, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, -2.5, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, 0.0, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, 2.5, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, 5.0, 1, 0, 0, 0.9, 0, 0, 1, 0, 0, -1, 0, 7.5, 1, 0, 0, 0.9, 0, 0, 1, 0)
-
-[sub_resource type="CylinderMesh" id="CablesMesh"]
-material = SubResource("Rubber")
-top_radius = 0.065
-bottom_radius = 0.065
-height = 20.01
-radial_segments = 8
-rings = 0
-cap_top = false
-cap_bottom = false
 
 [sub_resource type="MultiMesh" id="Cables"]
 transform_format = 1
 instance_count = 8
-mesh = SubResource("CablesMesh")
+mesh = ExtResource("mesh2")
 buffer = PackedFloat32Array(0, -1, 0, 0, 1, 0, 0, 0.2, 0, 0, 1, -2.77, 0, -1, 0, 0, 1, 0, 0, 0.37, 0, 0, 1, -2.8, 0, -1, 0, 0, 1, 0, 0, 0.54, 0, 0, 1, -2.82, 0, -1, 0, 0, 1, 0, 0, 2.93, 0, 0, 1, -2.02, 0, -1, 0, 0, 1, 0, 0, 0.2, 0, 0, 1, 2.77, 0, -1, 0, 0, 1, 0, 0, 0.37, 0, 0, 1, 2.8, 0, -1, 0, 0, 1, 0, 0, 0.54, 0, 0, 1, 2.82, 0, -1, 0, 0, 1, 0, 0, 2.93, 0, 0, 1, 2.02)
-
-[sub_resource type="CylinderMesh" id="ConduitsMesh"]
-material = SubResource("Ochre")
-top_radius = 0.041
-bottom_radius = 0.041
-height = 20.01
-radial_segments = 8
-rings = 0
-cap_top = false
-cap_bottom = false
 
 [sub_resource type="MultiMesh" id="Conduits"]
 transform_format = 1
 instance_count = 2
-mesh = SubResource("ConduitsMesh")
+mesh = ExtResource("mesh3")
 buffer = PackedFloat32Array(0, -1, 0, 0, 1, 0, 0, 0.72, 0, 0, 1, -2.84, 0, -1, 0, 0, 1, 0, 0, 0.72, 0, 0, 1, 2.84)
-
-[sub_resource type="BoxMesh" id="ClampsMesh"]
-material = SubResource("Iron")
-size = Vector3(0.74, 0.095, 0.35)
 
 [sub_resource type="MultiMesh" id="Clamps"]
 transform_format = 1
 instance_count = 8
-mesh = SubResource("ClampsMesh")
+mesh = ExtResource("mesh4")
 buffer = PackedFloat32Array(0, -1, 0, -10, 1, 0, 0, 0.46, 0, 0, 1, -2.89, 0, -1, 0, -10, 1, 0, 0, 0.46, 0, 0, 1, 2.89, 0, -1, 0, -5, 1, 0, 0, 0.46, 0, 0, 1, -2.89, 0, -1, 0, -5, 1, 0, 0, 0.46, 0, 0, 1, 2.89, 0, -1, 0, 0, 1, 0, 0, 0.46, 0, 0, 1, -2.89, 0, -1, 0, 0, 1, 0, 0, 0.46, 0, 0, 1, 2.89, 0, -1, 0, 5, 1, 0, 0, 0.46, 0, 0, 1, -2.89, 0, -1, 0, 5, 1, 0, 0, 0.46, 0, 0, 1, 2.89)
 
 [sub_resource type="StandardMaterial3D" id="Shadow"]
 shading_mode = 0
 albedo_color = Color(0.055, 0.036, 0.09, 1)
 
-[sub_resource type="CylinderMesh" id="DistanceFog"]
-material = SubResource("Shadow")
-top_radius = 3.04
-bottom_radius = 3.04
-height = 0.02
-radial_segments = 24
-rings = 0
-
 [node name="Tunnel20" type="MultiMeshInstance3D"]
 multimesh = SubResource("Lining")
+material_override = SubResource("Concrete")
 
 [node name="DistanceFog" type="MeshInstance3D" parent="."]
 editor_description = "Скрывает небо на границе дальности камеры в длинных тоннелях."
 position = Vector3(0, 0.9, 0)
 rotation = Vector3(0, 0, 1.57079633)
-mesh = SubResource("DistanceFog")
+mesh = ExtResource("mesh5")
 cast_shadow = 0
 visibility_range_begin = 155.0
 visibility_range_end = 185.0
+material_override = SubResource("Shadow")
 
 [node name="Joints" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Joints")
 visibility_range_end = 95.0
 visibility_range_end_margin = 8.0
+material_override = SubResource("Iron")
 
 [node name="Cables" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Cables")
 visibility_range_end = 115.0
 visibility_range_end_margin = 8.0
+material_override = SubResource("Rubber")
 
 [node name="Conduits" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Conduits")
 visibility_range_end = 115.0
 visibility_range_end_margin = 8.0
+material_override = SubResource("Ochre")
 
 [node name="Clamps" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Clamps")
 visibility_range_end = 55.0
 visibility_range_end_margin = 8.0
+material_override = SubResource("Iron")

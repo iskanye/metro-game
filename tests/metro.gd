@@ -24,6 +24,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _load_world()
+	_test_models()
 	_test_alignment()
 	_test_lining()
 	_test_lighting()
@@ -64,11 +65,13 @@ func _check(condition: bool, label: String) -> void:
 func _load_world() -> void:
 	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	game = main.instantiate()
+	player = game.get_node("Walker")
+	for stretch in game.get_node("Line/Stretches").get_children():
+		_check(stretch is Marker3D, "editor keeps distant track sections unloaded")
 	album = game.get_node("Tour")
 	album.save_path = save_path
 	root.add_child(game)
 	current_scene = game
-	player = game.walker
 	await _frames(5)
 
 
@@ -165,6 +168,38 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 	await _frames(4)
 
 
+func _test_models() -> void:
+	var line := game.get_node("Line")
+	for mesh: MeshInstance3D in game.find_children("*", "MeshInstance3D", true, false):
+		_check(mesh.mesh is ArrayMesh, "prebuilt mesh")
+	for batch: MultiMeshInstance3D in game.find_children("*", "MultiMeshInstance3D", true, false):
+		_check(batch.multimesh.mesh is ArrayMesh, "prebuilt multimesh")
+	for stretch in line.get_node("Stretches").get_children():
+		_check(stretch.has_node("East") and stretch.has_node("West"), "both tracks loaded")
+	for station in line.get_node("Stations").get_children():
+		for path in ["Building", "View"]:
+			var part := station.get_node(path)
+			_check(
+				part.get_child_count() > 0 and not part.scene_file_path.is_empty(), "station loaded"
+			)
+	for train: Node in game.trains:
+		var hulls := train.find_children("Hull", "Node3D", true, false)
+		_check(hulls.size() == 11, "nine passenger and two service bodies")
+		for hull in hulls:
+			var shell := hull.get_child(0) as MeshInstance3D
+			var bounds := shell.get_aabb()
+			_check(bounds.position.z >= -1.54 and bounds.end.z <= 1.54, "car body width")
+			_check(bounds.size.x > 16.7 and bounds.size.x < 20.0, "car body length")
+		for model in train.fleet:
+			for leaf: Node3D in model.leaves:
+				var panel := leaf.get_child(0) as MeshInstance3D
+				var bounds := leaf.transform * panel.get_aabb()
+				_check(bounds.size.y > 1.95 and bounds.size.x > 0.81, "full door panel")
+				var center := absf(bounds.get_center().z)
+				var half := bounds.size.z * 0.5
+				_check(center - half > 1.36 and center + half < 1.477, "door fits wall pocket")
+
+
 func _test_alignment() -> void:
 	var stations := game.get_node("Line/Stations") as Node3D
 	var sleepers: MultiMesh = stations.get_child(0).get_node("EastBed/Segment0/Sleepers").multimesh
@@ -206,17 +241,26 @@ func _test_lining() -> void:
 	var stretches := game.get_node("Line/Stretches")
 	var bores := stretches.find_children("Bay*", "MultiMeshInstance3D", true, false)
 	_check(bores.size() == 94 * 5 + 12 * 4, "round bores including service approaches")
+	var inspected := {}
 	for bay: MultiMeshInstance3D in bores:
-		var wall := bay.multimesh.mesh as CylinderMesh
-		_check(wall != null and not wall.cap_top and not wall.cap_bottom, "open bore")
-		if wall == null:
-			continue
+		var wall := bay.multimesh.mesh
+		var bounds := wall.get_aabb()
+		if not inspected.has(wall):
+			inspected[wall] = true
+			_check(bounds.position.y <= -10 and bounds.end.y >= 10, "full bore length")
+			var faces := wall.get_faces()
+			_check(not faces.is_empty(), "lining has geometry")
+			for i in range(0, faces.size(), 3):
+				for j in 3:
+					var a := faces[i + j].slide(Vector3.UP)
+					var b := faces[i + (j + 1) % 3].slide(Vector3.UP)
+					var edge := Geometry3D.get_closest_point_to_segment(Vector3.ZERO, a, b)
+					_check(edge.length() >= 3, "open bore and train clearance")
 		# The headless renderer returns identity from get_instance_transform().
 		# Read the three rows of the stored transform, including the bore center.
 		var rows := bay.multimesh.buffer
 		var offset := Vector3(rows[3], rows[7], rows[11])
-		_check(absf(rows[1]) == 1 and wall.height >= 20, "lining along track")
-		_check(wall.top_radius == wall.bottom_radius and wall.top_radius >= 3, "train clearance")
+		_check(absf(rows[1]) == 1, "lining along track")
 		var x := bay.global_position.x
 		var lane := 0 if bay.global_position.z > Route.point(0, x).z - 3.0 else 1
 		for end in [-10, 10]:
@@ -224,7 +268,7 @@ func _test_lining() -> void:
 			var rail := Route.point(lane, center.x)
 			_check(center.distance_to(rail + Vector3.UP * 0.9) < 0.001, "bore centered on rails")
 			var spacing := absf(rail.z - Route.point(1 - lane, center.x).z)
-			var radius := wall.top_radius * absf(bay.global_basis.z.z)
+			var radius := bounds.size.z * 0.5 * absf(bay.global_basis.z.z)
 			_check(2.0 * radius < spacing, "separate parallel tunnels")
 	for entrances in stretches.find_children("Portals", "Node3D", true, false):
 		for portal: Node3D in entrances.get_children():

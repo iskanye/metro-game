@@ -1,15 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://stations/meshes/ToTrainsPanel.res" id="mesh0"]
+
 [sub_resource type="StandardMaterial3D" id="Enamel"]
 albedo_color = Color(0.09, 0.149, 0.212, 1)
 roughness = 0.77
 
-[sub_resource type="BoxMesh" id="Panel"]
-material = SubResource("Enamel")
-size = Vector3(3.55, 0.69, 0.085)
-
 [node name="ToTrains" type="MeshInstance3D"]
-mesh = SubResource("Panel")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Enamel")
 
 [node name="Direction" type="Label3D" parent="."]
 position = Vector3(0, 0, 0.048)

@@ -1,34 +1,40 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="viaduct"]
-
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e1"]
-
 [ext_resource type="Texture2D" path="res://art/house5.png" id="e2"]
-
 [ext_resource type="Texture2D" path="res://art/house1.png" id="e3"]
-
 [ext_resource type="Texture2D" path="res://art/house4.png" id="e4"]
-
 [ext_resource type="PackedScene" path="res://models/Forest1.glb" id="e5"]
-
 [ext_resource type="Texture2D" path="res://art/brick.png" id="e6"]
-
 [ext_resource type="PackedScene" path="res://models/Spruce0.glb" id="e7"]
-
 [ext_resource type="PackedScene" path="res://models/Spruce1.glb" id="e8"]
-
 [ext_resource type="PackedScene" path="res://models/Spruce2.glb" id="e9"]
-
 [ext_resource type="Texture2D" path="res://art/house6.png" id="e10"]
-
-[sub_resource type="StandardMaterial3D" id="s6"]
-albedo_color = Color(0.2314,0.2235,0.251,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s7"]
-material = SubResource("s6")
-size = Vector3(100, 0.3, 200)
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street0.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street1.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street2.res" id="mesh2"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street3.res" id="mesh3"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street4.res" id="mesh4"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street5.res" id="mesh5"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street6.res" id="mesh6"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street1.res" id="mesh7"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street4.res" id="mesh8"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street3.res" id="mesh9"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street10.res" id="mesh10"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street14.res" id="mesh11"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street12.res" id="mesh12"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street17.res" id="mesh13"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street18.res" id="mesh14"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street15.res" id="mesh15"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section4Street16.res" id="mesh16"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street18.res" id="mesh17"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street19.res" id="mesh18"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street20.res" id="mesh19"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street9.res" id="mesh20"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street10.res" id="mesh21"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section6Street11.res" id="mesh22"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/Section7Street25.res" id="mesh23"]
 
 [sub_resource type="StandardMaterial3D" id="s8"]
 albedo_color = Color(0.5333,0.502,0.6,1)
@@ -37,19 +43,11 @@ albedo_texture = ExtResource("e1")
 uv1_triplanar = true
 uv1_scale = Vector3(0.15, 0.15, 0.15)
 
-[sub_resource type="BoxMesh" id="s9"]
-material = SubResource("s8")
-size = Vector3(32, 27, 11)
-
 [sub_resource type="StandardMaterial3D" id="s10"]
 albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e2")
 shading_mode = 0
-
-[sub_resource type="QuadMesh" id="s11"]
-material = SubResource("s10")
-size = Vector2(11,27)
 
 [sub_resource type="StandardMaterial3D" id="s12"]
 albedo_color = Color(0.4824,0.4235,0.4431,1)
@@ -58,10 +56,6 @@ albedo_texture = ExtResource("e1")
 uv1_triplanar = true
 uv1_scale = Vector3(0.15, 0.15, 0.15)
 
-[sub_resource type="BoxMesh" id="s13"]
-material = SubResource("s12")
-size = Vector3(2.8, 23.49, 0.29)
-
 [sub_resource type="StandardMaterial3D" id="s14"]
 albedo_color = Color(0.5216,0.4824,0.4745,1)
 roughness = 0.77
@@ -69,146 +63,17 @@ albedo_texture = ExtResource("e1")
 uv1_triplanar = true
 uv1_scale = Vector3(0.15, 0.15, 0.15)
 
-[sub_resource type="BoxMesh" id="s15"]
-material = SubResource("s14")
-size = Vector3(2.86, 0.89, 0.49)
-
-[sub_resource type="QuadMesh" id="s16"]
-material = SubResource("s10")
-size = Vector2(32,27)
-
-[sub_resource type="StandardMaterial3D" id="s17"]
-albedo_color = Color(0.1255,0.149,0.2,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s18"]
-material = SubResource("s17")
-size = Vector3(32.35, 0.38, 11.3)
-
-[sub_resource type="StandardMaterial3D" id="s19"]
-albedo_color = Color(0.3373,0.2824,0.349,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s20"]
-material = SubResource("s19")
-size = Vector3(6, 2, 6)
-
-[sub_resource type="CylinderMesh" id="s21"]
-material = SubResource("s17")
-top_radius = 0.06
-bottom_radius = 0.06
-height = 4
-radial_segments = 12
-rings = 1
-
-[sub_resource type="BoxMesh" id="s22"]
-material = SubResource("s17")
-size = Vector3(1.66, 0.08, 0.08)
-
-[sub_resource type="BoxMesh" id="s23"]
-material = SubResource("s8")
-size = Vector3(32, 18, 11)
-
 [sub_resource type="StandardMaterial3D" id="s24"]
 albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e3")
 shading_mode = 0
 
-[sub_resource type="QuadMesh" id="s25"]
-material = SubResource("s24")
-size = Vector2(11,18)
-
-[sub_resource type="BoxMesh" id="s26"]
-material = SubResource("s12")
-size = Vector3(2.8, 15.66, 0.29)
-
-[sub_resource type="QuadMesh" id="s27"]
-material = SubResource("s24")
-size = Vector2(32,18)
-
 [sub_resource type="StandardMaterial3D" id="s28"]
 albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e4")
 shading_mode = 0
-
-[sub_resource type="QuadMesh" id="s29"]
-material = SubResource("s28")
-size = Vector2(11,18)
-
-[sub_resource type="QuadMesh" id="s30"]
-material = SubResource("s28")
-size = Vector2(32,18)
-
-[sub_resource type="StandardMaterial3D" id="s31"]
-albedo_color = Color(0.6314,0.2667,0.2157,1)
-roughness = 0.77
-
-[sub_resource type="CylinderMesh" id="s32"]
-material = SubResource("s31")
-top_radius = 2.21
-bottom_radius = 2.4
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s33"]
-albedo_color = Color(0.8745,0.7647,0.6667,1)
-roughness = 0.77
-
-[sub_resource type="CylinderMesh" id="s34"]
-material = SubResource("s33")
-top_radius = 2.02
-bottom_radius = 2.21
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="s35"]
-material = SubResource("s31")
-top_radius = 1.83
-bottom_radius = 2.02
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="s36"]
-material = SubResource("s33")
-top_radius = 1.64
-bottom_radius = 1.8299999999999998
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="s37"]
-material = SubResource("s31")
-top_radius = 1.45
-bottom_radius = 1.64
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="s38"]
-material = SubResource("s33")
-top_radius = 1.26
-bottom_radius = 1.45
-height = 6
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s39"]
-albedo_color = Color(1.0,0.2157,0.1176,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="CylinderMesh" id="s40"]
-material = SubResource("s39")
-top_radius = 0.25
-bottom_radius = 0.25
-height = 0.3
-radial_segments = 12
-rings = 1
 
 [sub_resource type="StandardMaterial3D" id="s41"]
 albedo_color = Color(0.5961,0.302,0.2235,1)
@@ -217,719 +82,29 @@ albedo_texture = ExtResource("e6")
 uv1_triplanar = true
 uv1_scale = Vector3(0.7, 0.7, 0.7)
 
-[sub_resource type="BoxMesh" id="s42"]
-material = SubResource("s41")
-size = Vector3(42, 10, 16)
-
-[sub_resource type="BoxMesh" id="s47"]
-material = SubResource("s8")
-size = Vector3(32, 24, 11)
-
 [sub_resource type="StandardMaterial3D" id="s48"]
 albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e10")
 shading_mode = 0
 
-[sub_resource type="QuadMesh" id="s49"]
-material = SubResource("s48")
-size = Vector2(11,24)
+[sub_resource type="StandardMaterial3D" id="Paint"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.77
 
-[sub_resource type="BoxMesh" id="s50"]
-material = SubResource("s12")
-size = Vector3(2.8, 20.88, 0.29)
-
-[sub_resource type="QuadMesh" id="s51"]
-material = SubResource("s48")
-size = Vector2(32,24)
-
-[sub_resource type="BoxMesh" id="s52"]
-material = SubResource("s8")
-size = Vector3(32, 12, 11)
-
-[sub_resource type="QuadMesh" id="s53"]
-material = SubResource("s24")
-size = Vector2(11,12)
-
-[sub_resource type="BoxMesh" id="s54"]
-material = SubResource("s12")
-size = Vector3(2.8, 10.44, 0.29)
-
-[sub_resource type="QuadMesh" id="s55"]
-material = SubResource("s24")
-size = Vector2(32,12)
-
-[sub_resource type="QuadMesh" id="s56"]
-material = SubResource("s10")
-size = Vector2(11,18)
-
-[sub_resource type="QuadMesh" id="s57"]
-material = SubResource("s10")
-size = Vector2(32,18)
+[sub_resource type="StandardMaterial3D" id="Lit"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.77
+shading_mode = 0
 
 [node name="Section" instance=ExtResource("viaduct")]
-
-[node name="Part55" type="MeshInstance3D" parent="."]
-position = Vector3(0, -7, 0)
-mesh = SubResource("s7")
-
-[node name="Part56" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 6.5, -70)
-mesh = SubResource("s9")
-
-[node name="Part57" type="MeshInstance3D" parent="."]
-position = Vector3(-50.021, 6.5, -70)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s11")
-
-[node name="Part58" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 5.636, -75.64)
-mesh = SubResource("s13")
-
-[node name="Part59" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part60" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part61" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part62" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part63" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part64" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 10.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part65" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 13.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part66" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 16.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part67" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 5.636, -75.64)
-mesh = SubResource("s13")
-
-[node name="Part68" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part69" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part70" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part71" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part72" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part73" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 10.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part74" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 13.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part75" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 16.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part76" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 5.636, -75.64)
-mesh = SubResource("s13")
-
-[node name="Part77" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part78" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part79" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part80" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part81" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part82" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 10.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part83" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 13.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part84" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 16.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part85" type="MeshInstance3D" parent="."]
-position = Vector3(-17.979, 6.5, -70)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s11")
-
-[node name="Part86" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 5.636, -64.36)
-mesh = SubResource("s13")
-
-[node name="Part87" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part88" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part89" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part90" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part91" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part92" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 10.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part93" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 13.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part94" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 16.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part95" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 5.636, -64.36)
-mesh = SubResource("s13")
-
-[node name="Part96" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part97" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part98" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part99" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part100" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part101" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 10.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part102" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 13.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part103" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 16.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part104" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 5.636, -64.36)
-mesh = SubResource("s13")
-
-[node name="Part105" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part106" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part107" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part108" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part109" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part110" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 10.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part111" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 13.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part112" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 16.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part113" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 6.5, -75.52)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s16")
-
-[node name="Part114" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 6.5, -64.48)
-mesh = SubResource("s16")
-
-[node name="Part115" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 20, -70)
-mesh = SubResource("s18")
-
-[node name="Part116" type="MeshInstance3D" parent="."]
-position = Vector3(-40, 20.97, -70)
-mesh = SubResource("s20")
-
-[node name="Part117" type="MeshInstance3D" parent="."]
-position = Vector3(-29, 22, -70)
-mesh = SubResource("s21")
-
-[node name="Part118" type="MeshInstance3D" parent="."]
-position = Vector3(-29, 23.45, -70)
-mesh = SubResource("s22")
-
-[node name="Part119" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2, -70)
-mesh = SubResource("s23")
-
-[node name="Part120" type="MeshInstance3D" parent="."]
-position = Vector3(-16.021, 2, -70)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s25")
-
-[node name="Part121" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.424, -75.64)
-mesh = SubResource("s26")
-
-[node name="Part122" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part123" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part124" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part125" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part126" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part127" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.424, -75.64)
-mesh = SubResource("s26")
-
-[node name="Part128" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part129" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part130" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part131" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part132" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part133" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.424, -75.64)
-mesh = SubResource("s26")
-
-[node name="Part134" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -4.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part135" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.28, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part136" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part137" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 4.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part138" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 7.72, -75.88)
-mesh = SubResource("s15")
-
-[node name="Part139" type="MeshInstance3D" parent="."]
-position = Vector3(16.021, 2, -70)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s25")
-
-[node name="Part140" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.424, -64.36)
-mesh = SubResource("s26")
-
-[node name="Part141" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part142" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part143" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part144" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part145" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part146" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.424, -64.36)
-mesh = SubResource("s26")
-
-[node name="Part147" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part148" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part149" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part150" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part151" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part152" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.424, -64.36)
-mesh = SubResource("s26")
-
-[node name="Part153" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -4.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part154" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.28, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part155" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part156" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 4.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part157" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 7.72, -64.12)
-mesh = SubResource("s15")
-
-[node name="Part158" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2, -75.52)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s27")
-
-[node name="Part159" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2, -64.48)
-mesh = SubResource("s27")
-
-[node name="Part160" type="MeshInstance3D" parent="."]
-position = Vector3(0, 11, -70)
-mesh = SubResource("s18")
-
-[node name="Part161" type="MeshInstance3D" parent="."]
-position = Vector3(-6, 11.97, -70)
-mesh = SubResource("s20")
-
-[node name="Part162" type="MeshInstance3D" parent="."]
-position = Vector3(5, 13, -70)
-mesh = SubResource("s21")
-
-[node name="Part163" type="MeshInstance3D" parent="."]
-position = Vector3(5, 14.45, -70)
-mesh = SubResource("s22")
-
-[node name="Part164" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, -60)
-mesh = SubResource("s23")
-
-[node name="Part165" type="MeshInstance3D" parent="."]
-position = Vector3(17.979, 2, -60)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s29")
-
-[node name="Part166" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.424, -65.64)
-mesh = SubResource("s26")
-
-[node name="Part167" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -4.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part168" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -1.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part169" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part170" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 4.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part171" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 7.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part172" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.424, -65.64)
-mesh = SubResource("s26")
-
-[node name="Part173" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -4.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part174" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -1.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part175" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part176" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 4.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part177" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 7.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part178" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.424, -65.64)
-mesh = SubResource("s26")
-
-[node name="Part179" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -4.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part180" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -1.28, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part181" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part182" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 4.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part183" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 7.72, -65.88)
-mesh = SubResource("s15")
-
-[node name="Part184" type="MeshInstance3D" parent="."]
-position = Vector3(50.021, 2, -60)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s29")
-
-[node name="Part185" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.424, -54.36)
-mesh = SubResource("s26")
-
-[node name="Part186" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -4.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part187" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -1.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part188" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part189" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 4.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part190" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 7.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part191" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.424, -54.36)
-mesh = SubResource("s26")
-
-[node name="Part192" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -4.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part193" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -1.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part194" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part195" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 4.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part196" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 7.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part197" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.424, -54.36)
-mesh = SubResource("s26")
-
-[node name="Part198" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -4.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part199" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -1.28, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part200" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part201" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 4.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part202" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 7.72, -54.12)
-mesh = SubResource("s15")
-
-[node name="Part203" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, -65.52)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s30")
-
-[node name="Part204" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, -54.48)
-mesh = SubResource("s30")
-
-[node name="Part205" type="MeshInstance3D" parent="."]
-position = Vector3(34, 11, -60)
-mesh = SubResource("s18")
-
-[node name="Part206" type="MeshInstance3D" parent="."]
-position = Vector3(28, 11.97, -60)
-mesh = SubResource("s20")
-
-[node name="Part207" type="MeshInstance3D" parent="."]
-position = Vector3(39, 13, -60)
-mesh = SubResource("s21")
-
-[node name="Part208" type="MeshInstance3D" parent="."]
-position = Vector3(39, 14.45, -60)
-mesh = SubResource("s22")
 
 [node name="Part209" instance=ExtResource("e5") parent="."]
 position = Vector3(0, -7, -89)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 1.37, 1)
-
-[node name="Part210" type="MeshInstance3D" parent="."]
-position = Vector3(-16, -4, -32)
-mesh = SubResource("s32")
-
-[node name="Part211" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 2, -32)
-mesh = SubResource("s34")
-
-[node name="Part212" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 8, -32)
-mesh = SubResource("s35")
-
-[node name="Part213" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 14, -32)
-mesh = SubResource("s36")
-
-[node name="Part214" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 20, -32)
-mesh = SubResource("s37")
-
-[node name="Part215" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 26, -32)
-mesh = SubResource("s38")
-
-[node name="Part216" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 29, -32)
-mesh = SubResource("s40")
-
-[node name="Part217" type="MeshInstance3D" parent="."]
-position = Vector3(15, -2, -28)
-mesh = SubResource("s42")
 
 [node name="Part218" instance=ExtResource("e7") parent="."]
 position = Vector3(-46, -7, -16)
@@ -976,590 +151,9 @@ position = Vector3(42, -7, -13)
 rotation = Vector3(0, 1.34231, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="Part239" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 5, 66)
-mesh = SubResource("s47")
-
-[node name="Part240" type="MeshInstance3D" parent="."]
-position = Vector3(-50.021, 5, 66)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s49")
-
-[node name="Part241" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.232, 60.36)
-mesh = SubResource("s50")
-
-[node name="Part242" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -4.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part243" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -1.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part244" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 1.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part245" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part246" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 7.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part247" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 10.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part248" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 13.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part249" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.232, 60.36)
-mesh = SubResource("s50")
-
-[node name="Part250" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -4.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part251" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -1.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part252" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 1.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part253" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part254" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 7.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part255" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 10.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part256" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 13.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part257" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.232, 60.36)
-mesh = SubResource("s50")
-
-[node name="Part258" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -4.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part259" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -1.28, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part260" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 1.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part261" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part262" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 7.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part263" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 10.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part264" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 13.72, 60.12)
-mesh = SubResource("s15")
-
-[node name="Part265" type="MeshInstance3D" parent="."]
-position = Vector3(-17.979, 5, 66)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s49")
-
-[node name="Part266" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.232, 71.64)
-mesh = SubResource("s50")
-
-[node name="Part267" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -4.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part268" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, -1.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part269" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 1.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part270" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 4.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part271" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 7.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part272" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 10.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part273" type="MeshInstance3D" parent="."]
-position = Vector3(-44.88, 13.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part274" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.232, 71.64)
-mesh = SubResource("s50")
-
-[node name="Part275" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -4.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part276" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, -1.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part277" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 1.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part278" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 4.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part279" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 7.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part280" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 10.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part281" type="MeshInstance3D" parent="."]
-position = Vector3(-33.84, 13.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part282" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.232, 71.64)
-mesh = SubResource("s50")
-
-[node name="Part283" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -4.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part284" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, -1.28, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part285" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 1.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part286" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 4.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part287" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 7.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part288" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 10.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part289" type="MeshInstance3D" parent="."]
-position = Vector3(-23.12, 13.72, 71.88)
-mesh = SubResource("s15")
-
-[node name="Part290" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 5, 60.48)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s51")
-
-[node name="Part291" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 5, 71.52)
-mesh = SubResource("s51")
-
-[node name="Part292" type="MeshInstance3D" parent="."]
-position = Vector3(-34, 17, 66)
-mesh = SubResource("s18")
-
-[node name="Part293" type="MeshInstance3D" parent="."]
-position = Vector3(-40, 17.97, 66)
-mesh = SubResource("s20")
-
-[node name="Part294" type="MeshInstance3D" parent="."]
-position = Vector3(-29, 19, 66)
-mesh = SubResource("s21")
-
-[node name="Part295" type="MeshInstance3D" parent="."]
-position = Vector3(-29, 20.45, 66)
-mesh = SubResource("s22")
-
-[node name="Part296" type="MeshInstance3D" parent="."]
-position = Vector3(0, -1, 58)
-mesh = SubResource("s52")
-
-[node name="Part297" type="MeshInstance3D" parent="."]
-position = Vector3(-16.021, -1, 58)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s53")
-
-[node name="Part298" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.384, 52.36)
-mesh = SubResource("s54")
-
-[node name="Part299" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -4.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part300" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part301" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.72, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part302" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.384, 52.36)
-mesh = SubResource("s54")
-
-[node name="Part303" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -4.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part304" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part305" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.72, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part306" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.384, 52.36)
-mesh = SubResource("s54")
-
-[node name="Part307" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -4.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part308" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.28, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part309" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.72, 52.12)
-mesh = SubResource("s15")
-
-[node name="Part310" type="MeshInstance3D" parent="."]
-position = Vector3(16.021, -1, 58)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s53")
-
-[node name="Part311" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.384, 63.64)
-mesh = SubResource("s54")
-
-[node name="Part312" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -4.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part313" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, -1.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part314" type="MeshInstance3D" parent="."]
-position = Vector3(-10.88, 1.72, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part315" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.384, 63.64)
-mesh = SubResource("s54")
-
-[node name="Part316" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -4.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part317" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, -1.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part318" type="MeshInstance3D" parent="."]
-position = Vector3(0.16, 1.72, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part319" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.384, 63.64)
-mesh = SubResource("s54")
-
-[node name="Part320" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -4.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part321" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, -1.28, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part322" type="MeshInstance3D" parent="."]
-position = Vector3(10.88, 1.72, 63.88)
-mesh = SubResource("s15")
-
-[node name="Part323" type="MeshInstance3D" parent="."]
-position = Vector3(0, -1, 52.48)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s55")
-
-[node name="Part324" type="MeshInstance3D" parent="."]
-position = Vector3(0, -1, 63.52)
-mesh = SubResource("s55")
-
-[node name="Part325" type="MeshInstance3D" parent="."]
-position = Vector3(0, 5, 58)
-mesh = SubResource("s18")
-
-[node name="Part326" type="MeshInstance3D" parent="."]
-position = Vector3(-6, 5.97, 58)
-mesh = SubResource("s20")
-
-[node name="Part327" type="MeshInstance3D" parent="."]
-position = Vector3(5, 7, 58)
-mesh = SubResource("s21")
-
-[node name="Part328" type="MeshInstance3D" parent="."]
-position = Vector3(5, 8.45, 58)
-mesh = SubResource("s22")
-
-[node name="Part329" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, 69)
-mesh = SubResource("s23")
-
-[node name="Part330" type="MeshInstance3D" parent="."]
-position = Vector3(17.979, 2, 69)
-rotation = Vector3(0, -1.5708, 0)
-mesh = SubResource("s56")
-
-[node name="Part331" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.424, 63.36)
-mesh = SubResource("s26")
-
-[node name="Part332" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -4.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part333" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -1.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part334" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part335" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 4.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part336" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 7.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part337" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.424, 63.36)
-mesh = SubResource("s26")
-
-[node name="Part338" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -4.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part339" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -1.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part340" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part341" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 4.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part342" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 7.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part343" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.424, 63.36)
-mesh = SubResource("s26")
-
-[node name="Part344" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -4.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part345" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -1.28, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part346" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part347" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 4.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part348" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 7.72, 63.12)
-mesh = SubResource("s15")
-
-[node name="Part349" type="MeshInstance3D" parent="."]
-position = Vector3(50.021, 2, 69)
-rotation = Vector3(0, 1.5708, 0)
-mesh = SubResource("s56")
-
-[node name="Part350" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.424, 74.64)
-mesh = SubResource("s26")
-
-[node name="Part351" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -4.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part352" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, -1.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part353" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 1.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part354" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 4.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part355" type="MeshInstance3D" parent="."]
-position = Vector3(23.12, 7.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part356" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.424, 74.64)
-mesh = SubResource("s26")
-
-[node name="Part357" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -4.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part358" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, -1.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part359" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 1.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part360" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 4.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part361" type="MeshInstance3D" parent="."]
-position = Vector3(34.16, 7.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part362" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.424, 74.64)
-mesh = SubResource("s26")
-
-[node name="Part363" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -4.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part364" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, -1.28, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part365" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 1.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part366" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 4.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part367" type="MeshInstance3D" parent="."]
-position = Vector3(44.88, 7.72, 74.88)
-mesh = SubResource("s15")
-
-[node name="Part368" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, 63.48)
-rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s57")
-
-[node name="Part369" type="MeshInstance3D" parent="."]
-position = Vector3(34, 2, 74.52)
-mesh = SubResource("s57")
-
-[node name="Part370" type="MeshInstance3D" parent="."]
-position = Vector3(34, 11, 69)
-mesh = SubResource("s18")
-
-[node name="Part371" type="MeshInstance3D" parent="."]
-position = Vector3(28, 11.97, 69)
-mesh = SubResource("s20")
-
-[node name="Part372" type="MeshInstance3D" parent="."]
-position = Vector3(39, 13, 69)
-mesh = SubResource("s21")
-
-[node name="Part373" type="MeshInstance3D" parent="."]
-position = Vector3(39, 14.45, 69)
-mesh = SubResource("s22")
-
 [node name="Part374" instance=ExtResource("e5") parent="."]
 position = Vector3(0, -7, 89)
 scale = Vector3(1, 1.37, 1)
-
-[node name="Part375" type="MeshInstance3D" parent="."]
-position = Vector3(-16, -4, 32)
-mesh = SubResource("s32")
-
-[node name="Part376" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 2, 32)
-mesh = SubResource("s34")
-
-[node name="Part377" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 8, 32)
-mesh = SubResource("s35")
-
-[node name="Part378" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 14, 32)
-mesh = SubResource("s36")
-
-[node name="Part379" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 20, 32)
-mesh = SubResource("s37")
-
-[node name="Part380" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 26, 32)
-mesh = SubResource("s38")
-
-[node name="Part381" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 29, 32)
-mesh = SubResource("s40")
-
-[node name="Part382" type="MeshInstance3D" parent="."]
-position = Vector3(15, -2, 28)
-mesh = SubResource("s42")
 
 [node name="Part383" instance=ExtResource("e7") parent="."]
 position = Vector3(-46, -7, 14)
@@ -1605,3 +199,233 @@ scale = Vector3(1.4, 1.4, 1.4)
 position = Vector3(42, -7, 16)
 rotation = Vector3(0, -2.6659, 0)
 scale = Vector3(1.5, 1.5, 1.5)
+
+[node name="Street0" type="MeshInstance3D" parent="."]
+position = Vector3(0, -7, 0)
+mesh = ExtResource("mesh0")
+surface_material_override/0 = SubResource("Paint")
+
+[node name="Street1" type="MeshInstance3D" parent="."]
+position = Vector3(-33.637, 10.321, -66.12)
+mesh = ExtResource("mesh1")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s10")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street2" type="MeshInstance3D" parent="."]
+position = Vector3(-45.394, 6.19, -64.732)
+mesh = ExtResource("mesh2")
+surface_material_override/0 = SubResource("s10")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+
+[node name="Street3" type="MeshInstance3D" parent="."]
+position = Vector3(-44.88, 6.155, -75.853)
+mesh = ExtResource("mesh3")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street4" type="MeshInstance3D" parent="."]
+position = Vector3(-33.856, 6.19, -75.82)
+mesh = ExtResource("mesh4")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s10")
+
+[node name="Street5" type="MeshInstance3D" parent="."]
+position = Vector3(-18.224, 4.361, -75.848)
+mesh = ExtResource("mesh5")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street6" type="MeshInstance3D" parent="."]
+position = Vector3(-18.08, 4.348, -64.84)
+mesh = ExtResource("mesh6")
+surface_material_override/0 = SubResource("s10")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s24")
+
+[node name="Street7" type="MeshInstance3D" parent="."]
+position = Vector3(0.413, 5.37, -66.62)
+mesh = ExtResource("mesh7")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s24")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street8" type="MeshInstance3D" parent="."]
+position = Vector3(0.137, 1.718, -75.794)
+mesh = ExtResource("mesh8")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s24")
+
+[node name="Street9" type="MeshInstance3D" parent="."]
+position = Vector3(10.88, 1.671, -75.84)
+mesh = ExtResource("mesh9")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street10" type="MeshInstance3D" parent="."]
+position = Vector3(17, 1.718, -65)
+mesh = ExtResource("mesh10")
+surface_material_override/0 = SubResource("s24")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s28")
+
+[node name="Street11" type="MeshInstance3D" parent="."]
+position = Vector3(34.413, 5.37, -63.38)
+mesh = ExtResource("mesh11")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s28")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street12" type="MeshInstance3D" parent="."]
+position = Vector3(45.614, 1.718, -65.006)
+mesh = ExtResource("mesh12")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s28")
+
+[node name="Street13" type="MeshInstance3D" parent="."]
+position = Vector3(23.12, 1.671, -54.16)
+mesh = ExtResource("mesh13")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street14" type="MeshInstance3D" parent="."]
+position = Vector3(34.137, 1.718, -54.206)
+mesh = ExtResource("mesh14")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s28")
+
+[node name="Street15" type="MeshInstance3D" parent="."]
+position = Vector3(44.88, 1.671, -54.16)
+mesh = ExtResource("mesh13")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street16" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 13.571, -32)
+mesh = ExtResource("mesh15")
+surface_material_override/0 = SubResource("Paint")
+surface_material_override/1 = SubResource("Lit")
+
+[node name="Street17" type="MeshInstance3D" parent="."]
+position = Vector3(15, -2, -28)
+mesh = ExtResource("mesh16")
+surface_material_override/0 = SubResource("s41")
+
+[node name="Street18" type="MeshInstance3D" parent="."]
+position = Vector3(-33.715, 7.129, 66)
+mesh = ExtResource("mesh17")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s48")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street19" type="MeshInstance3D" parent="."]
+position = Vector3(-45.182, 4.679, 66)
+mesh = ExtResource("mesh18")
+surface_material_override/0 = SubResource("s48")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+
+[node name="Street20" type="MeshInstance3D" parent="."]
+position = Vector3(-20.338, 3.333, 65.24)
+mesh = ExtResource("mesh19")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s48")
+surface_material_override/3 = SubResource("s24")
+
+[node name="Street21" type="MeshInstance3D" parent="."]
+position = Vector3(0.464, 1.92, 60.88)
+mesh = ExtResource("mesh20")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s24")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street22" type="MeshInstance3D" parent="."]
+position = Vector3(-10.88, -1.306, 52.18)
+mesh = ExtResource("mesh21")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street23" type="MeshInstance3D" parent="."]
+position = Vector3(0.128, -1.245, 52.24)
+mesh = ExtResource("mesh22")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s24")
+
+[node name="Street24" type="MeshInstance3D" parent="."]
+position = Vector3(10.88, -1.306, 52.18)
+mesh = ExtResource("mesh21")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street25" type="MeshInstance3D" parent="."]
+position = Vector3(18.02, 0.483, 63.437)
+mesh = ExtResource("mesh23")
+surface_material_override/0 = SubResource("s24")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s10")
+
+[node name="Street26" type="MeshInstance3D" parent="."]
+position = Vector3(34.413, 5.37, 65.62)
+mesh = ExtResource("mesh11")
+surface_material_override/0 = SubResource("s8")
+surface_material_override/1 = SubResource("s12")
+surface_material_override/2 = SubResource("s14")
+surface_material_override/3 = SubResource("s10")
+surface_material_override/4 = SubResource("Paint")
+
+[node name="Street27" type="MeshInstance3D" parent="."]
+position = Vector3(45.614, 1.718, 63.994)
+mesh = ExtResource("mesh12")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s10")
+
+[node name="Street28" type="MeshInstance3D" parent="."]
+position = Vector3(23.12, 1.671, 74.84)
+mesh = ExtResource("mesh13")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street29" type="MeshInstance3D" parent="."]
+position = Vector3(34.137, 1.718, 74.794)
+mesh = ExtResource("mesh14")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+surface_material_override/2 = SubResource("s10")
+
+[node name="Street30" type="MeshInstance3D" parent="."]
+position = Vector3(44.88, 1.671, 74.84)
+mesh = ExtResource("mesh13")
+surface_material_override/0 = SubResource("s12")
+surface_material_override/1 = SubResource("s14")
+
+[node name="Street31" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 13.571, 32)
+mesh = ExtResource("mesh15")
+surface_material_override/0 = SubResource("Paint")
+surface_material_override/1 = SubResource("Lit")
+
+[node name="Street32" type="MeshInstance3D" parent="."]
+position = Vector3(15, -2, 28)
+mesh = ExtResource("mesh16")
+surface_material_override/0 = SubResource("s41")

@@ -5,14 +5,11 @@
 [ext_resource type="Script" path="res://player/gamepad.gd" id="gamepad"]
 [ext_resource type="AudioStreamWAV" path="res://sound/step.wav" id="step"]
 [ext_resource type="Shader" path="res://shaders/occlusion.gdshader" id="occlusion"]
+[ext_resource type="ArrayMesh" path="res://player/meshes/WalkerScreen.res" id="mesh0"]
 
 [sub_resource type="ShaderMaterial" id="Occlusion"]
 render_priority = 124
 shader = ExtResource("occlusion")
-
-[sub_resource type="QuadMesh" id="Screen"]
-material = SubResource("Occlusion")
-size = Vector2(2, 2)
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.265
@@ -50,7 +47,8 @@ far = 183.0
 [node name="ContactShadows" type="MeshInstance3D" parent="Eyes"]
 position = Vector3(0, 0, -0.5)
 cast_shadow = 0
-mesh = SubResource("Screen")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Occlusion")
 
 [node name="Torch" type="SpotLight3D" parent="Eyes"]
 visible = false
@@ -72,10 +70,17 @@ stream = ExtResource("step")
 volume_db = -10.0
 
 [connection signal="look" from="Touch" to="." method="look"]
+
 [connection signal="sit" from="Touch" to="." method="sit"]
+
 [connection signal="torch" from="Touch" to="." method="toggle_torch"]
+
 [connection signal="interact" from="Touch" to="." method="use"]
+
 [connection signal="sit" from="Gamepad" to="." method="sit"]
+
 [connection signal="torch" from="Gamepad" to="." method="toggle_torch"]
+
 [connection signal="interact" from="Gamepad" to="." method="use"]
+
 [connection signal="timeout" from="Gamepad/ExitHold" to="Gamepad" method="_exit_if_paused"]

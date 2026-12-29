@@ -1,21 +1,16 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://models/BoulevardBench.glb" id="e0"]
-
 [ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e1"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/BenchShade1.res" id="mesh0"]
 
 [sub_resource type="ShaderMaterial" id="s0"]
 shader = ExtResource("e1")
-
-[sub_resource type="PlaneMesh" id="s1"]
-material = SubResource("s0")
-size = Vector2(5.25,1.56)
 
 [sub_resource type="BoxShape3D" id="s2"]
 size = Vector3(3, 0.95, 0.58)
 
 [node name="Bench" type="Node3D"]
-
 
 [node name="Part2" instance=ExtResource("e0") parent="."]
 position = Vector3(0, 0, 0)
@@ -23,11 +18,11 @@ scale = Vector3(1, 1, 1)
 
 [node name="Part3" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.023, 0)
-mesh = SubResource("s1")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s0")
 
 [node name="Part4" type="StaticBody3D" parent="."]
 position = Vector3(0, 0.47, 0)
-
 
 [node name="Solid" type="CollisionShape3D" parent="Part4"]
 shape = SubResource("s2")
