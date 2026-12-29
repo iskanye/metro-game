@@ -17,6 +17,7 @@ func _run() -> void:
 	for frame in 30:
 		await process_frame
 	var running: bool = current_scene == game and game.clock > 0.0
+	var controls := _check_controls(game)
 	unload_current_scene()
 	# Let the dummy audio driver finish mixing before the engine stops.
 	await create_timer(0.3).timeout
@@ -24,5 +25,25 @@ func _run() -> void:
 		push_error("The packed main scene did not advance")
 		quit(1)
 		return
+	if not controls:
+		push_error("The packed game did not show the gamepad guide, pause and resume")
+		quit(1)
+		return
 	print("PCK smoke test passed")
 	quit()
+
+
+func _check_controls(game: Node) -> bool:
+	var start := InputEventJoypadButton.new()
+	start.device = 5
+	start.button_index = JOY_BUTTON_START
+	start.pressed = true
+	root.push_input(start, true)
+	var guide := game.get_node("Tour/Information/ControlsGuide/Gamepad") as Node3D
+	var ready := paused and guide.is_visible_in_tree()
+	for pressed in [true, false]:
+		var tap := InputEventScreenTouch.new()
+		tap.position = root.get_visible_rect().size * 0.1
+		tap.pressed = pressed
+		root.push_input(tap, true)
+	return ready and not paused

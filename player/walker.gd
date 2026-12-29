@@ -1,13 +1,17 @@
 extends CharacterBody3D
 
 signal interact
+signal pause_requested
+signal gamepad_changed(active: bool)
 
 const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
 const Touch := preload("res://player/touch.gd")
+const Gamepad := preload("res://player/gamepad.gd")
 const PLATFORM_MASK := 1
 const TRACK_MASK := 2
 const STAIR_MASK := 4
+const PACE := 2.12
 const FAST_PACE := 4.8
 
 var station := Route.ORIGIN
@@ -21,7 +25,15 @@ var stand_position := Vector3.ZERO
 
 @onready var eyes: Camera3D = $Eyes
 @onready var touch: Touch = $Touch
+@onready var gamepad: Gamepad = $Gamepad
 @onready var seats := get_tree().get_nodes_in_group("bench_seats")
+
+
+func _ready() -> void:
+	# Connections from nested scene children to the world are lost on export.
+	touch.pause_requested.connect(pause_requested.emit)
+	gamepad.pause_requested.connect(pause_requested.emit)
+	gamepad.active_changed.connect(gamepad_changed.emit)
 
 
 func _input(event: InputEvent) -> void:
@@ -222,26 +234,33 @@ func on_moving_train() -> bool:
 
 
 func advance(dt: float, clock: float, trains: Array[Train]) -> void:
-	var zoom := touch.zoom or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var zoom := touch.zoom or gamepad.zoom() or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	eyes.fov = move_toward(eyes.fov, 32.0 if zoom else 73.0, 179.0 * dt)
+	var turn := gamepad.turn()
+	if turn != Vector2.ZERO:
+		look(turn * dt)
 	eyes.position.y = lerpf(eyes.position.y, 1.15 if seated else 1.61, minf(dt * 8, 1))
 	if not seated:
 		walk(trains)
 	eyes.rotation.z = 0.0028 * sin(clock * 3.0) * riding.speed if on_moving_train() else 0.0
 
 
-func walk(trains: Array[Train]) -> void:
-	var axes := Vector3(
+func walk_input() -> Vector2:
+	var keys := Vector2(
 		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-		0,
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
 	)
-	var pace := FAST_PACE if Input.is_physical_key_pressed(KEY_SHIFT) else 2.12
-	if axes == Vector3.ZERO:
-		axes = Vector3(touch.movement.x, 0, touch.movement.y)
-		pace = FAST_PACE
+	if keys != Vector2.ZERO:
+		return keys.normalized() * (FAST_PACE if Input.is_physical_key_pressed(KEY_SHIFT) else PACE)
+	if touch.movement != Vector2.ZERO:
+		return touch.movement * FAST_PACE
+	return gamepad.movement() * (FAST_PACE if gamepad.fast() else PACE)
+
+
+func walk(trains: Array[Train]) -> void:
+	var movement := walk_input()
 	var previous := position
-	velocity = basis * axes.limit_length() * pace
+	velocity = basis * Vector3(movement.x, 0, movement.y)
 	move_and_slide()
 	if riding:
 		var car := riding.carriage_at(position)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://player/walker.gd" id="walker"]
 [ext_resource type="Script" path="res://player/touch.gd" id="touch"]
+[ext_resource type="Script" path="res://player/gamepad.gd" id="gamepad"]
 [ext_resource type="AudioStreamWAV" path="res://sound/step.wav" id="step"]
 [ext_resource type="Shader" path="res://shaders/occlusion.gdshader" id="occlusion"]
 
@@ -27,6 +28,14 @@ script = ExtResource("walker")
 [node name="Touch" type="Node" parent="."]
 process_mode = 3
 script = ExtResource("touch")
+
+[node name="Gamepad" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("gamepad")
+
+[node name="ExitHold" type="Timer" parent="Gamepad"]
+wait_time = 2.0
+one_shot = true
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.91, 0)
@@ -66,3 +75,7 @@ volume_db = -10.0
 [connection signal="sit" from="Touch" to="." method="sit"]
 [connection signal="torch" from="Touch" to="." method="toggle_torch"]
 [connection signal="interact" from="Touch" to="." method="use"]
+[connection signal="sit" from="Gamepad" to="." method="sit"]
+[connection signal="torch" from="Gamepad" to="." method="toggle_torch"]
+[connection signal="interact" from="Gamepad" to="." method="use"]
+[connection signal="timeout" from="Gamepad/ExitHold" to="Gamepad" method="_exit_if_paused"]
