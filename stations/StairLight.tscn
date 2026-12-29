@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="StairLight" type="OmniLight3D"]
+light_energy = 0.64
+omni_range = 3.8
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 14.0
+distance_fade_length = 8.0

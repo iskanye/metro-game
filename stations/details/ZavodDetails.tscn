@@ -1279,7 +1279,7 @@ pixel_size = 0.0048
 font_size = 44
 outline_size = 2
 modulate = Color(0.9686,0.9176,0.7922,1)
-text = "ПУТЬ  1"
+text = "ЗАВОДСКАЯ"
 
 [node name="Part175" type="Label3D" parent="EndЗАПАД"]
 position = Vector3(0, 1.759, 0.077)
@@ -1287,7 +1287,7 @@ pixel_size = 0.0032
 font_size = 44
 outline_size = 2
 modulate = Color(0.851,0.7294,0.5176,1)
-text = "ПЛАТФОРМА   •   01"
+text = "СТАНЦИЯ   •   01"
 
 [node name="EndВОСТОК" type="Node3D" parent="."]
 position = Vector3(59.7, 0, 8)
@@ -1320,7 +1320,7 @@ pixel_size = 0.0048
 font_size = 44
 outline_size = 2
 modulate = Color(0.9686,0.9176,0.7922,1)
-text = "ПУТЬ  1"
+text = "ЗАВОДСКАЯ"
 
 [node name="Part182" type="Label3D" parent="EndВОСТОК"]
 position = Vector3(0, 1.759, 0.077)
@@ -1328,4 +1328,4 @@ pixel_size = 0.0032
 font_size = 44
 outline_size = 2
 modulate = Color(0.851,0.7294,0.5176,1)
-text = "ПЛАТФОРМА   •   01"
+text = "СТАНЦИЯ   •   01"

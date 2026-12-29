@@ -21,7 +21,7 @@ var stand_position := Vector3.ZERO
 
 @onready var eyes: Camera3D = $Eyes
 @onready var touch: Touch = $Touch
-@onready var seats := $"../Line".find_children("Seat", "Marker3D", true, false)
+@onready var seats := get_tree().get_nodes_in_group("bench_seats")
 
 
 func _input(event: InputEvent) -> void:
@@ -77,7 +77,7 @@ func sit() -> void:
 		yaw = car.global_rotation.y + (0.0 if side > 0 else PI)
 	else:
 		var best := 1.8
-		for seat in seats:
+		for seat: Marker3D in seats:
 			var dist: float = seat.global_position.distance_to(position)
 			if dist < best:
 				best = dist
@@ -273,9 +273,8 @@ func follow_train(car: Train, coach: Node3D, before: Transform3D, was_open: bool
 		var passenger := before.affine_inverse() * position
 		if was_open and not car.boarding:
 			if car.terminal:
-				place_on_platform(
-					car.line, coach.global_position.x + roundf(passenger.x / 6.0) * 6.0, car.side
-				)
+				var door_x := clampf(snappedf(passenger.x, 6.0), -6.0, 6.0)
+				place_on_platform(car.line, coach.global_position.x + door_x, car.side)
 				return
 			passenger.z = clampf(passenger.z, -1.045, 1.045)
 		position = coach.to_global(passenger)

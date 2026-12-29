@@ -2824,7 +2824,6 @@ text = "24"
 
 [node name="Rest" instance=ExtResource("e7") parent="."]
 position = Vector3(72, 0, 31.978)
-rotation = Vector3(0, 3.14159, 0)
 
 
 [node name="Desk472" instance=ExtResource("e8") parent="."]

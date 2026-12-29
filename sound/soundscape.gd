@@ -2,6 +2,8 @@ extends Node
 
 const AIR_PITCH := [0.83, 0.94, 1.12, 1.04, 0.88]
 const Walker := preload("res://player/walker.gd")
+const Train := preload("res://rail/schedule.gd")
+const RECORDED_STOP := 23.0
 
 @onready var platforms: Array[AudioStreamPlayer] = [
 	$Platform0, $Platform1, $Platform2, $Platform3, $Platform4
@@ -21,7 +23,7 @@ func _ready() -> void:
 
 func arrival() -> void:
 	if not $Arrival.playing:
-		$Arrival.play(4.0)
+		$Arrival.play(RECORDED_STOP - Train.ARRIVAL_LEAD)
 
 
 func service_warning() -> void:

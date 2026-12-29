@@ -8,6 +8,8 @@
 
 Между «Малахитовой» и «Заречьем» поезда выходят из тоннеля и спускаются к мосту через Бережку. На линии пять станций. «Заводская», «Малахитовая» и «Площадь Мира» построены вокруг центрального зала. На «Заречье» и «Бассейне» две боковые платформы соединены подземными переходами. Поезда идут в обе стороны по расписанию. Поездка по всей линии занимает около 12 минут.
 
+На линии чередуются три поколения поездов. У старых бордовых вагонов деревянные скамьи, у синих — мягкие рыжие сиденья, у новейшей «Волны» — синие кресла и жёлтые поручни. В каждом составе три вагона одной модели.
+
 ## Запуск
 
 1. Установите [Godot 4.7.2 Standard](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable).
@@ -53,7 +55,11 @@
 | Рельсы, тоннели, эстакады и мост | [rail/Track20.tscn](rail/Track20.tscn), [rail/Tunnel20.tscn](rail/Tunnel20.tscn), [rail/Viaduct.tscn](rail/Viaduct.tscn) и [rail/Bridge.tscn](rail/Bridge.tscn) |
 | Светильники, въезды в тоннель и проходы к служебным комнатам | [rail/TunnelLamp.tscn](rail/TunnelLamp.tscn), [rail/Portal.tscn](rail/Portal.tscn) и [rail/rooms/Chamber.tscn](rail/rooms/Chamber.tscn) |
 | Оба направления, расписание, двери и табло | [rail/Run.tscn](rail/Run.tscn) и [rail/schedule.gd](rail/schedule.gd) |
-| Составы и ответвления в тоннелях | [rail/Train.tscn](rail/Train.tscn), [rail/stock](rail/stock), [rail/rooms](rail/rooms) |
+| Табло на платформе, подвесы и указатели у входа | [DepartureBoard.tscn](stations/DepartureBoard.tscn), [SignHangers.tscn](stations/SignHangers.tscn) и [ToTrains.tscn](stations/ToTrains.tscn) |
+| Свет на лестницах и отсечение скрытых объектов | [StairLight.tscn](stations/StairLight.tscn), [ConcourseOccluders.tscn](stations/ConcourseOccluders.tscn) и [EndWalls.tscn](stations/EndWalls.tscn) |
+| Пассажирские составы | [ArchiveTrain.tscn](rail/stock/ArchiveTrain.tscn), [ClassicTrain.tscn](rail/stock/ClassicTrain.tscn) и [LagoonTrain.tscn](rail/stock/LagoonTrain.tscn) |
+| Переходы между вагонами, кабины, двери и номера | [rail/Train.tscn](rail/Train.tscn), [Cab.tscn](rail/stock/Cab.tscn) и [rail/train.gd](rail/train.gd) |
+| Служебный состав и ответвления в тоннелях | [Service.tscn](rail/stock/Service.tscn) и [rail/rooms](rail/rooms) |
 | Вестибюли, платформы, экспонаты и служебные комнаты | [stations](stations), [stations/details](stations/details), [stations/service](stations/service) |
 | Значки, стенд, золотой проездной и сохранение | [collection/Tour.tscn](collection/Tour.tscn) и [collection/album.gd](collection/album.gd) |
 | Виды города, движение машин, звуки и объявления | [ambience](ambience), [sound/Audio.tscn](sound/Audio.tscn) и [sound/soundscape.gd](sound/soundscape.gd) |
@@ -66,6 +72,8 @@
 При переносе станции сверьте её координаты в `STOPS` и `Line/Stations`, положение значков в [Tour.tscn](collection/Tour.tscn) и примыкание моста. Порядок значков важен для сохранений. На пассажирской [схеме](art/Berezhsk.svg) станции расположены в один ряд. Чтобы обновить все полосы на платформах и в поездах, выполните `godot --script res://art/print_strips.gd` в графическом режиме из корня проекта. В игре используются готовые PNG.
 
 На открытых участках солнце освещает объекты со слоем `Sunlight`. Для целой ветки сцены добавьте её корень в группу `sunlit`. При запуске игры дочерние модели получат этот слой. Тени вагонов от солнца задают упрощённые формы `SunShadow`. Фонарь использует геометрию первого слоя, чтобы свет проходил через открытые двери.
+
+При переносе стен или лестниц проверьте, что объёмы `OccluderInstance3D` остаются внутри непрозрачных стен и перекрытий. Сцену `EndWalls.tscn` используют только четыре крытые станции. У табло в сценах платформ `metadata/stop` задаёт индекс станции, а `metadata/line` — путь (0 или 1). Высота подвесов задаётся масштабом узла `Hangers` по оси Y.
 
 Для локальных проверок нужны Bash, Make, Python и Godot. Установите инструменты GDScript в виртуальное окружение из корня проекта.
 

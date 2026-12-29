@@ -353,18 +353,6 @@ size = Vector3(0.809, 0.116, 0.018)
 albedo_color = Color(0.8784,0.7176,0.5647,1)
 roughness = 0.77
 
-[sub_resource type="BoxMesh" id="s77"]
-material = SubResource("s76")
-size = Vector3(0.809, 0.155, 0.078)
-
-[sub_resource type="StandardMaterial3D" id="s78"]
-albedo_color = Color(0.8667,0.702,0.5176,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s79"]
-material = SubResource("s78")
-size = Vector3(0.086, 0.78, 0.08)
-
 [sub_resource type="StandardMaterial3D" id="s80"]
 albedo_color = Color(0.4706,0.1686,0.1373,1)
 roughness = 0.77
@@ -418,6 +406,49 @@ size = Vector3(0.12, 2.44, 0.89)
 material = SubResource("s52")
 size = Vector3(0.14, 0.56, 1.25)
 
+[sub_resource type="BoxMesh" id="CarShadow"]
+size = Vector3(19.86, 2.96, 2.94)
+
+[sub_resource type="MultiMesh" id="Vent"]
+transform_format = 1
+instance_count = 5
+mesh = SubResource("s7")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.122, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.061, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.061, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.122, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="Ribs"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("s32")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, -0.156, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.052, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.052, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.156, 0, 0, 1, 0)
+
+[sub_resource type="MultiMesh" id="LongRibs"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("s59")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, -0.156, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.052, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.052, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.156, 0, 0, 1, 0)
+
+[sub_resource type="BoxMesh" id="DoorFrameUnit"]
+material = SubResource("s76")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="DoorFrame"]
+transform_format = 1
+instance_count = 3
+mesh = SubResource("DoorFrameUnit")
+buffer = PackedFloat32Array(0.809, 0, 0, 0, 0, 0.155, 0, 1.929, 0, 0, 0.078, 0, 0.086, 0, 0, -0.36, 0, 0.78, 0, 1.47, 0, 0, 0.08, 0, 0.086, 0, 0, 0.36, 0, 0.78, 0, 1.47, 0, 0, 0.08, 0)
+
+[sub_resource type="MultiMesh" id="DoorRibs"]
+transform_format = 1
+instance_count = 3
+mesh = SubResource("s81")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.174, 0, 0, 1, -0.046, 1, 0, 0, 0, 0, 1, 0, 0.324, 0, 0, 1, -0.046, 1, 0, 0, 0, 0, 1, 0, 0.474, 0, 0, 1, -0.046)
+
+[sub_resource type="MultiMesh" id="DoorRibs1"]
+transform_format = 1
+instance_count = 3
+mesh = SubResource("s81")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0.174, 0, 0, 1, 0.046, 1, 0, 0, 0, 0, 1, 0, 0.324, 0, 0, 1, 0.046, 1, 0, 0, 0, 0, 1, 0, 0.474, 0, 0, 1, 0.046)
+
 [node name="Carriage" type="Node3D"]
 
 
@@ -441,221 +472,61 @@ scale = Vector3(1, 1, 1)
 position = Vector3(-3.5, -0.53, 0)
 mesh = SubResource("s5")
 
-[node name="Part7" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.411, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part8" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.472, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part9" type="MeshInstance3D" parent="."]
+[node name="Vent0" type="MultiMeshInstance3D" parent="."]
 position = Vector3(-3.5, -0.533, -0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
-[node name="Part10" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.594, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part11" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.655, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part12" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.411, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part13" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.472, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part14" type="MeshInstance3D" parent="."]
+[node name="Vent1" type="MultiMeshInstance3D" parent="."]
 position = Vector3(-3.5, -0.533, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part15" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.594, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part16" type="MeshInstance3D" parent="."]
-position = Vector3(-3.5, -0.655, 0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
 [node name="Part17" type="MeshInstance3D" parent="."]
 position = Vector3(-1.75, -0.53, 0)
 mesh = SubResource("s5")
 
-[node name="Part18" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.411, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part19" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.472, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part20" type="MeshInstance3D" parent="."]
+[node name="Vent2" type="MultiMeshInstance3D" parent="."]
 position = Vector3(-1.75, -0.533, -0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
-[node name="Part21" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.594, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part22" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.655, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part23" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.411, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part24" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.472, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part25" type="MeshInstance3D" parent="."]
+[node name="Vent3" type="MultiMeshInstance3D" parent="."]
 position = Vector3(-1.75, -0.533, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part26" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.594, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part27" type="MeshInstance3D" parent="."]
-position = Vector3(-1.75, -0.655, 0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
 [node name="Part28" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.53, 0)
 mesh = SubResource("s5")
 
-[node name="Part29" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.411, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part30" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.472, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part31" type="MeshInstance3D" parent="."]
+[node name="Vent4" type="MultiMeshInstance3D" parent="."]
 position = Vector3(0, -0.533, -0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
-[node name="Part32" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.594, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part33" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.655, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part34" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.411, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part35" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.472, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part36" type="MeshInstance3D" parent="."]
+[node name="Vent5" type="MultiMeshInstance3D" parent="."]
 position = Vector3(0, -0.533, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part37" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.594, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part38" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.655, 0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
 [node name="Part39" type="MeshInstance3D" parent="."]
 position = Vector3(1.75, -0.53, 0)
 mesh = SubResource("s5")
 
-[node name="Part40" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.411, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part41" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.472, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part42" type="MeshInstance3D" parent="."]
+[node name="Vent6" type="MultiMeshInstance3D" parent="."]
 position = Vector3(1.75, -0.533, -0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
-[node name="Part43" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.594, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part44" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.655, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part45" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.411, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part46" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.472, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part47" type="MeshInstance3D" parent="."]
+[node name="Vent7" type="MultiMeshInstance3D" parent="."]
 position = Vector3(1.75, -0.533, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part48" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.594, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part49" type="MeshInstance3D" parent="."]
-position = Vector3(1.75, -0.655, 0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
 [node name="Part50" type="MeshInstance3D" parent="."]
 position = Vector3(3.5, -0.53, 0)
 mesh = SubResource("s5")
 
-[node name="Part51" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.411, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part52" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.472, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part53" type="MeshInstance3D" parent="."]
+[node name="Vent8" type="MultiMeshInstance3D" parent="."]
 position = Vector3(3.5, -0.533, -0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
-[node name="Part54" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.594, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part55" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.655, -0.972)
-mesh = SubResource("s7")
-
-[node name="Part56" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.411, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part57" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.472, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part58" type="MeshInstance3D" parent="."]
+[node name="Vent9" type="MultiMeshInstance3D" parent="."]
 position = Vector3(3.5, -0.533, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part59" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.594, 0.972)
-mesh = SubResource("s7")
-
-[node name="Part60" type="MeshInstance3D" parent="."]
-position = Vector3(3.5, -0.655, 0.972)
-mesh = SubResource("s7")
+multimesh = SubResource("Vent")
 
 [node name="Part61" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.01, 0)
@@ -831,21 +702,9 @@ mesh = SubResource("s28")
 position = Vector3(-8.35, 0.84, -1.513)
 mesh = SubResource("s30")
 
-[node name="Part97" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.114, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part98" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.218, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part99" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.322, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part100" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.426, -1.512)
-mesh = SubResource("s32")
+[node name="Ribs0" type="MultiMeshInstance3D" parent="."]
+position = Vector3(-8.35, 0.27, -1.512)
+multimesh = SubResource("Ribs")
 
 [node name="Part101" type="MeshInstance3D" parent="."]
 position = Vector3(-8.35, 0.719, -1.514)
@@ -964,9 +823,9 @@ position = Vector3(-7.6415, 0, 0)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1.417, 1, 1)
 
-[node name="Part130" type="Label3D" parent="."]
+[node name="Number130" type="Label3D" parent="."]
 position = Vector3(-8.35, 2.277, -1.31)
-text = "БЕРЕЖСК   •   0477"
+text = "БЕРЕЖСК   •   %s"
 font_size = 56
 pixel_size = 0.0036
 modulate = Color(0.9725,0.8196,0.5804,1)
@@ -991,21 +850,9 @@ mesh = SubResource("s57")
 position = Vector3(-3, 0.84, -1.513)
 mesh = SubResource("s58")
 
-[node name="Part136" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.114, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part137" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.218, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part138" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.322, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part139" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.426, -1.512)
-mesh = SubResource("s59")
+[node name="LongRibs0" type="MultiMeshInstance3D" parent="."]
+position = Vector3(-3, 0.27, -1.512)
+multimesh = SubResource("LongRibs")
 
 [node name="Part140" type="MeshInstance3D" parent="."]
 position = Vector3(-3, 0.719, -1.514)
@@ -1177,21 +1024,9 @@ mesh = SubResource("s57")
 position = Vector3(3, 0.84, -1.513)
 mesh = SubResource("s58")
 
-[node name="Part182" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.114, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part183" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.218, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part184" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.322, -1.512)
-mesh = SubResource("s59")
-
-[node name="Part185" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.426, -1.512)
-mesh = SubResource("s59")
+[node name="LongRibs1" type="MultiMeshInstance3D" parent="."]
+position = Vector3(3, 0.27, -1.512)
+multimesh = SubResource("LongRibs")
 
 [node name="Part186" type="MeshInstance3D" parent="."]
 position = Vector3(3, 0.719, -1.514)
@@ -1363,21 +1198,9 @@ mesh = SubResource("s28")
 position = Vector3(8.35, 0.84, -1.513)
 mesh = SubResource("s30")
 
-[node name="Part228" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.114, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part229" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.218, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part230" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.322, -1.512)
-mesh = SubResource("s32")
-
-[node name="Part231" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.426, -1.512)
-mesh = SubResource("s32")
+[node name="Ribs1" type="MultiMeshInstance3D" parent="."]
+position = Vector3(8.35, 0.27, -1.512)
+multimesh = SubResource("Ribs")
 
 [node name="Part232" type="MeshInstance3D" parent="."]
 position = Vector3(8.35, 0.719, -1.514)
@@ -1496,18 +1319,18 @@ position = Vector3(9.0585, 0, 0)
 rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1.417, 1, 1)
 
-[node name="Part261" type="Label3D" parent="."]
+[node name="Number261" type="Label3D" parent="."]
 position = Vector3(8.35, 2.277, -1.31)
-text = "БЕРЕЖСК   •   0477"
+text = "БЕРЕЖСК   •   %s"
 font_size = 56
 pixel_size = 0.0036
 modulate = Color(0.9725,0.8196,0.5804,1)
 outline_size = 0
 
-[node name="Part262" type="Label3D" parent="."]
+[node name="Number262" type="Label3D" parent="."]
 position = Vector3(-3, 0.577, -1.537)
 rotation = Vector3(0, 3.14159, 0)
-text = "0477"
+text = "%s"
 font_size = 56
 pixel_size = 0.0043
 modulate = Color(0.9647,0.8118,0.549,1)
@@ -1542,29 +1365,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part270" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed00"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part271" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part272" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part273" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part274" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part275" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed00"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part276" type="MeshInstance3D" parent="Fixed00"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -1603,29 +1408,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part285" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed02"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part286" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part287" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part288" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part289" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part290" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed02"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part291" type="MeshInstance3D" parent="Fixed02"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -1700,29 +1487,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part307" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed10"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part308" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part309" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part310" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part311" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part312" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed10"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part313" type="MeshInstance3D" parent="Fixed10"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -1761,29 +1530,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part322" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed12"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part323" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part324" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part325" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part326" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part327" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed12"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part328" type="MeshInstance3D" parent="Fixed12"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -1858,29 +1609,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part344" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed20"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part345" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part346" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part347" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part348" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part349" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed20"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part350" type="MeshInstance3D" parent="Fixed20"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -1919,29 +1652,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, -0.046)
 mesh = SubResource("s75")
 
-[node name="Part359" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="Fixed22"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part360" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part361" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part362" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 0.174, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part363" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 0.324, -0.046)
-mesh = SubResource("s81")
-
-[node name="Part364" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 0.474, -0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="Fixed22"]
+multimesh = SubResource("DoorRibs")
 
 [node name="Part365" type="MeshInstance3D" parent="Fixed22"]
 position = Vector3(-0.334, 0.54, 0.062)
@@ -2027,21 +1742,9 @@ mesh = SubResource("s28")
 position = Vector3(-8.35, 0.84, 1.513)
 mesh = SubResource("s30")
 
-[node name="Part384" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.114, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part385" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.218, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part386" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.322, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part387" type="MeshInstance3D" parent="."]
-position = Vector3(-8.35, 0.426, 1.512)
-mesh = SubResource("s32")
+[node name="Ribs2" type="MultiMeshInstance3D" parent="."]
+position = Vector3(-8.35, 0.27, 1.512)
+multimesh = SubResource("Ribs")
 
 [node name="Part388" type="MeshInstance3D" parent="."]
 position = Vector3(-8.35, 0.719, 1.514)
@@ -2158,10 +1861,10 @@ scale = Vector3(1.417, 1, 1)
 position = Vector3(-7.6415, 0, 0)
 scale = Vector3(1.417, 1, 1)
 
-[node name="Part417" type="Label3D" parent="."]
+[node name="Number417" type="Label3D" parent="."]
 position = Vector3(-8.35, 2.277, 1.31)
 rotation = Vector3(0, 3.14159, 0)
-text = "БЕРЕЖСК   •   0477"
+text = "БЕРЕЖСК   •   %s"
 font_size = 56
 pixel_size = 0.0036
 modulate = Color(0.9725,0.8196,0.5804,1)
@@ -2186,21 +1889,9 @@ mesh = SubResource("s57")
 position = Vector3(-3, 0.84, 1.513)
 mesh = SubResource("s58")
 
-[node name="Part423" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.114, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part424" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.218, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part425" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.322, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part426" type="MeshInstance3D" parent="."]
-position = Vector3(-3, 0.426, 1.512)
-mesh = SubResource("s59")
+[node name="LongRibs2" type="MultiMeshInstance3D" parent="."]
+position = Vector3(-3, 0.27, 1.512)
+multimesh = SubResource("LongRibs")
 
 [node name="Part427" type="MeshInstance3D" parent="."]
 position = Vector3(-3, 0.719, 1.514)
@@ -2370,21 +2061,9 @@ mesh = SubResource("s57")
 position = Vector3(3, 0.84, 1.513)
 mesh = SubResource("s58")
 
-[node name="Part469" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.114, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part470" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.218, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part471" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.322, 1.512)
-mesh = SubResource("s59")
-
-[node name="Part472" type="MeshInstance3D" parent="."]
-position = Vector3(3, 0.426, 1.512)
-mesh = SubResource("s59")
+[node name="LongRibs3" type="MultiMeshInstance3D" parent="."]
+position = Vector3(3, 0.27, 1.512)
+multimesh = SubResource("LongRibs")
 
 [node name="Part473" type="MeshInstance3D" parent="."]
 position = Vector3(3, 0.719, 1.514)
@@ -2554,21 +2233,9 @@ mesh = SubResource("s28")
 position = Vector3(8.35, 0.84, 1.513)
 mesh = SubResource("s30")
 
-[node name="Part515" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.114, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part516" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.218, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part517" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.322, 1.512)
-mesh = SubResource("s32")
-
-[node name="Part518" type="MeshInstance3D" parent="."]
-position = Vector3(8.35, 0.426, 1.512)
-mesh = SubResource("s32")
+[node name="Ribs3" type="MultiMeshInstance3D" parent="."]
+position = Vector3(8.35, 0.27, 1.512)
+multimesh = SubResource("Ribs")
 
 [node name="Part519" type="MeshInstance3D" parent="."]
 position = Vector3(8.35, 0.719, 1.514)
@@ -2685,18 +2352,18 @@ scale = Vector3(1.417, 1, 1)
 position = Vector3(9.0585, 0, 0)
 scale = Vector3(1.417, 1, 1)
 
-[node name="Part548" type="Label3D" parent="."]
+[node name="Number548" type="Label3D" parent="."]
 position = Vector3(8.35, 2.277, 1.31)
 rotation = Vector3(0, 3.14159, 0)
-text = "БЕРЕЖСК   •   0477"
+text = "БЕРЕЖСК   •   %s"
 font_size = 56
 pixel_size = 0.0036
 modulate = Color(0.9725,0.8196,0.5804,1)
 outline_size = 0
 
-[node name="Part549" type="Label3D" parent="."]
+[node name="Number549" type="Label3D" parent="."]
 position = Vector3(-3, 0.577, 1.537)
-text = "0477"
+text = "%s"
 font_size = 56
 pixel_size = 0.0043
 modulate = Color(0.9647,0.8118,0.549,1)
@@ -2731,29 +2398,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part557" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafL0"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part558" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part559" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part560" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part561" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part562" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafL0"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part563" type="MeshInstance3D" parent="LeafL0"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -2792,29 +2441,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part572" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafR0"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part573" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part574" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part575" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part576" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part577" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafR0"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part578" type="MeshInstance3D" parent="LeafR0"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -2889,29 +2520,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part594" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafL1"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part595" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part596" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part597" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part598" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part599" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafL1"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part600" type="MeshInstance3D" parent="LeafL1"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -2950,29 +2563,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part609" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafR1"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part610" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part611" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part612" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part613" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part614" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafR1"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part615" type="MeshInstance3D" parent="LeafR1"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -3047,29 +2642,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part631" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafL2"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part632" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part633" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part634" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part635" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part636" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafL2"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part637" type="MeshInstance3D" parent="LeafL2"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -3108,29 +2685,11 @@ mesh = SubResource("s73")
 position = Vector3(0, 0.84, 0.046)
 mesh = SubResource("s75")
 
-[node name="Part646" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s77")
+[node name="DoorFrame" type="MultiMeshInstance3D" parent="LeafR2"]
+multimesh = SubResource("DoorFrame")
 
-[node name="Part647" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(-0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part648" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0.36, 1.47, 0)
-mesh = SubResource("s79")
-
-[node name="Part649" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 0.174, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part650" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 0.324, 0.046)
-mesh = SubResource("s81")
-
-[node name="Part651" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 0.474, 0.046)
-mesh = SubResource("s81")
+[node name="DoorRibs" type="MultiMeshInstance3D" parent="LeafR2"]
+multimesh = SubResource("DoorRibs1")
 
 [node name="Part652" type="MeshInstance3D" parent="LeafR2"]
 position = Vector3(-0.334, 0.54, -0.062)
@@ -3227,3 +2786,9 @@ shape = SubResource("s91")
 [node name="Part674" type="MeshInstance3D" parent="."]
 position = Vector3(9.91, 2.22, 0)
 mesh = SubResource("s92")
+
+[node name="SunShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")

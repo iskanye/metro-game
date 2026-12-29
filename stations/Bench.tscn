@@ -32,5 +32,5 @@ position = Vector3(0, 0.47, 0)
 [node name="Solid" type="CollisionShape3D" parent="Part4"]
 shape = SubResource("s2")
 
-[node name="Seat" type="Marker3D" parent="."]
-position = Vector3(0, 0, -0.52)
+[node name="Seat" type="Marker3D" parent="." groups=["bench_seats"]]
+position = Vector3(0, 0, -0.06)

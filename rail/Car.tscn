@@ -16,8 +16,6 @@
 
 [ext_resource type="Texture2D" path="res://art/shop9.png" id="e7"]
 
-[ext_resource type="Texture2D" path="res://art/number.png" id="e8"]
-
 [ext_resource type="PackedScene" path="res://rail/stock/Bogie.glb" id="bogie"]
 
 [sub_resource type="StandardMaterial3D" id="s0"]
@@ -245,31 +243,13 @@ shading_mode = 0
 material = SubResource("s48")
 size = Vector2(1.54,0.385)
 
-[sub_resource type="StandardMaterial3D" id="s50"]
-albedo_color = Color(1.0,1.0,1.0,1)
-roughness = 0.77
-albedo_texture = ExtResource("e8")
-shading_mode = 0
-
-[sub_resource type="QuadMesh" id="s51"]
-material = SubResource("s50")
-size = Vector2(0.69,0.19)
-
 [sub_resource type="BoxMesh" id="s52"]
 material = SubResource("s31")
 size = Vector3(0.68, 0.77, 0.012)
 
-[sub_resource type="BoxMesh" id="s53"]
-material = SubResource("s12")
-size = Vector3(0.809, 1.1, 0.079)
-
 [sub_resource type="BoxMesh" id="s54"]
 material = SubResource("s14")
 size = Vector3(0.81, 0.16, 0.015)
-
-[sub_resource type="BoxMesh" id="s55"]
-material = SubResource("s12")
-size = Vector3(0.809, 0.155, 0.078)
 
 [sub_resource type="BoxMesh" id="s56"]
 material = SubResource("s2")
@@ -300,6 +280,19 @@ size = Vector3(0.12, 2.44, 0.89)
 [sub_resource type="BoxMesh" id="s63"]
 material = SubResource("s6")
 size = Vector3(0.14, 0.56, 1.25)
+
+[sub_resource type="BoxMesh" id="CarShadow"]
+size = Vector3(19.86, 2.96, 2.94)
+
+[sub_resource type="BoxMesh" id="DoorPanelUnit"]
+material = SubResource("s12")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="DoorPanel"]
+transform_format = 1
+instance_count = 2
+mesh = SubResource("DoorPanelUnit")
+buffer = PackedFloat32Array(0.809, 0, 0, 0, 0, 1.1, 0, 0.55, 0, 0, 0.079, 0, 0.809, 0, 0, 0, 0, 0.155, 0, 1.929, 0, 0, 0.078, 0)
 
 [node name="Carriage" type="Node3D"]
 
@@ -1059,10 +1052,14 @@ scale = Vector3(0.486667, 1, 1)
 position = Vector3(8.35, 2.247, -1.31)
 mesh = SubResource("s49")
 
-[node name="Part182" type="MeshInstance3D" parent="."]
+[node name="Number182" type="Label3D" parent="."]
 position = Vector3(3, 0.53, -1.55)
 rotation = Vector3(0, 3.14159, 0)
-mesh = SubResource("s51")
+text = "%s"
+font_size = 56
+pixel_size = 0.0043
+modulate = Color(1, 0.9176, 0.7373, 1)
+outline_size = 0
 
 [node name="Fixed00" type="Node3D" parent="."]
 position = Vector3(-6.41, 0, -1.42272)
@@ -1081,17 +1078,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part187" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed00"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part188" type="MeshInstance3D" parent="Fixed00"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part189" type="MeshInstance3D" parent="Fixed00"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part190" type="MeshInstance3D" parent="Fixed00"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1122,17 +1114,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part197" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed02"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part198" type="MeshInstance3D" parent="Fixed02"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part199" type="MeshInstance3D" parent="Fixed02"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part200" type="MeshInstance3D" parent="Fixed02"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1170,17 +1157,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part209" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed10"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part210" type="MeshInstance3D" parent="Fixed10"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part211" type="MeshInstance3D" parent="Fixed10"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part212" type="MeshInstance3D" parent="Fixed10"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1211,17 +1193,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part219" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed12"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part220" type="MeshInstance3D" parent="Fixed12"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part221" type="MeshInstance3D" parent="Fixed12"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part222" type="MeshInstance3D" parent="Fixed12"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1259,17 +1236,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part231" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed20"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part232" type="MeshInstance3D" parent="Fixed20"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part233" type="MeshInstance3D" parent="Fixed20"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part234" type="MeshInstance3D" parent="Fixed20"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1300,17 +1272,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part241" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="Fixed22"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part242" type="MeshInstance3D" parent="Fixed22"]
 position = Vector3(0, 0.85, -0.046)
 mesh = SubResource("s54")
-
-[node name="Part243" type="MeshInstance3D" parent="Fixed22"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part244" type="MeshInstance3D" parent="Fixed22"]
 position = Vector3(-0.36, 1.47, 0)
@@ -1960,9 +1927,13 @@ position = Vector3(8.35, 2.247, 1.31)
 rotation = Vector3(0, 3.14159, 0)
 mesh = SubResource("s49")
 
-[node name="Part405" type="MeshInstance3D" parent="."]
+[node name="Number405" type="Label3D" parent="."]
 position = Vector3(3, 0.53, 1.55)
-mesh = SubResource("s51")
+text = "%s"
+font_size = 56
+pixel_size = 0.0043
+modulate = Color(1, 0.9176, 0.7373, 1)
+outline_size = 0
 
 [node name="LeafL0" type="Node3D" parent="."]
 position = Vector3(-6.41, 0, 1.42272)
@@ -1981,17 +1952,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part410" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafL0"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part411" type="MeshInstance3D" parent="LeafL0"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part412" type="MeshInstance3D" parent="LeafL0"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part413" type="MeshInstance3D" parent="LeafL0"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2022,17 +1988,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part420" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafR0"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part421" type="MeshInstance3D" parent="LeafR0"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part422" type="MeshInstance3D" parent="LeafR0"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part423" type="MeshInstance3D" parent="LeafR0"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2070,17 +2031,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part432" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafL1"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part433" type="MeshInstance3D" parent="LeafL1"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part434" type="MeshInstance3D" parent="LeafL1"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part435" type="MeshInstance3D" parent="LeafL1"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2111,17 +2067,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part442" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafR1"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part443" type="MeshInstance3D" parent="LeafR1"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part444" type="MeshInstance3D" parent="LeafR1"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part445" type="MeshInstance3D" parent="LeafR1"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2159,17 +2110,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part454" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafL2"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part455" type="MeshInstance3D" parent="LeafL2"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part456" type="MeshInstance3D" parent="LeafL2"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part457" type="MeshInstance3D" parent="LeafL2"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2200,17 +2146,12 @@ scale = Vector3(0.704, 0.91, 0.85)
 position = Vector3(0, 1.47, 0.045)
 scale = Vector3(0.704, 0.91, 0.85)
 
-[node name="Part464" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 0.55, 0)
-mesh = SubResource("s53")
+[node name="DoorPanel" type="MultiMeshInstance3D" parent="LeafR2"]
+multimesh = SubResource("DoorPanel")
 
 [node name="Part465" type="MeshInstance3D" parent="LeafR2"]
 position = Vector3(0, 0.85, 0.046)
 mesh = SubResource("s54")
-
-[node name="Part466" type="MeshInstance3D" parent="LeafR2"]
-position = Vector3(0, 1.929, 0)
-mesh = SubResource("s55")
 
 [node name="Part467" type="MeshInstance3D" parent="LeafR2"]
 position = Vector3(-0.36, 1.47, 0)
@@ -2288,3 +2229,9 @@ position = Vector3(-7.3, 0, 0)
 
 [node name="Bogie1" parent="." instance=ExtResource("bogie")]
 position = Vector3(7.3, 0, 0)
+
+[node name="SunShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.12, 0)
+layers = 2
+cast_shadow = 3
+mesh = SubResource("CarShadow")

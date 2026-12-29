@@ -26,7 +26,11 @@ func _run() -> void:
 	_test_alignment()
 	_test_lining()
 	_test_lighting()
+	_test_signs()
+	_test_fleet()
 	_test_timetable()
+	await _test_approach()
+	await _test_termini()
 	await _test_touch_walk()
 	await _test_touch_actions()
 	await _test_trip()
@@ -137,6 +141,13 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 
 func _test_alignment() -> void:
 	var stations := game.get_node("Line/Stations") as Node3D
+	var sleepers: MultiMesh = stations.get_child(0).get_node("EastBed/Segment0/Sleepers").multimesh
+	var rows := sleepers.buffer
+	var pitch := 20.0 / sleepers.instance_count
+	_check(pitch >= 0.5 and pitch <= 0.6, "sleeper spacing")
+	for i in sleepers.instance_count:
+		var center := (i + 0.5) * pitch - 10.0
+		_check(absf(rows[i * 12 + 3] - center) < 0.001, "symmetric sleeper joints")
 	for i in STATIONS:
 		var station := stations.get_child(i) as Node3D
 		var x := (i - 2) * SPACING
@@ -208,7 +219,7 @@ func _test_lighting() -> void:
 			_check(lit == (station.name == "River"), "sunlight only on outdoor station tracks")
 	for train: Node in game.trains:
 		var shadows := train.find_children("SunShadow", "MeshInstance3D", true, false)
-		_check(shadows.size() == 5, "three passenger and two service car shadows")
+		_check(shadows.size() == 11, "nine passenger and two service car shadows")
 		for shadow: MeshInstance3D in shadows:
 			_check(
 				(
@@ -220,14 +231,66 @@ func _test_lighting() -> void:
 			)
 
 
+func _test_signs() -> void:
+	for station in game.get_node("Line/Stations").get_children():
+		var platform := station.get_node("Building/Platforms")
+		var arrows := 0
+		for label: Label3D in platform.find_children("*", "Label3D", true, false):
+			if not label.text.contains("Переход"):
+				continue
+			var sign_node := label.get_parent() as Node3D
+			var right := sign_node.basis.x.x
+			var arrow := right if label.text.ends_with("→") else -right
+			_check(arrow * sign_node.position.x < 0, "arrow points back to stairs")
+			arrows += 1
+		_check(arrows == 4, "crossing signs at both ends")
+	for train in game.trains:
+		for cab: Node3D in train.find_children("Cab", "Node3D", true, false):
+			var head: bool = cab.global_basis.z.x * train.direction > 0
+			_check(cab.get_node("Headlight").visible == head, "headlight direction")
+			var mesh := cab.get_node("Body").get_child(0) as MeshInstance3D
+			var glass := mesh.get_surface_override_material(1) as ShaderMaterial
+			_check(glass.get_shader_parameter("tail") != head, "tail markers")
+			if cab.has_node("Destination"):
+				var end: String = Route.NAMES[-1 if train.line == 0 else 0]
+				_check(cab.get_node("Destination").text == end.to_upper(), "cab destination")
+
+
+func _test_fleet() -> void:
+	var numbers := {}
+	for train in game.trains:
+		var designs := {}
+		for model in train.fleet:
+			var design: String = model.cars[1].scene_file_path
+			designs[design] = true
+			_check(model.gates.size() == 18 and model.leaves.size() == 36, "six doors per car")
+			for car: Node3D in model.cars:
+				_check(car.scene_file_path == design, "same interior and body throughout train")
+				var labels := car.find_children("Number*", "Label3D", true, false)
+				_check(labels.size() >= 2, "carriage numbers on both sides")
+				if labels.is_empty():
+					continue
+				var number: String = labels[0].text.right(4)
+				_check(number.is_valid_int() and not numbers.has(number), "unique car number")
+				numbers[number] = true
+				for label: Label3D in labels:
+					_check(label.text.ends_with(number), "matching number on cab and body")
+			var rear: Node = model.cars[0].get_node("Cab/Body")
+			var front: Node = model.cars[2].get_node("Cab/Body")
+			_check(rear.scene_file_path == front.scene_file_path, "same cab at both ends")
+		_check(designs.size() == 3, "three passenger designs")
+
+
 func _test_timetable() -> void:
 	# Advance the simulation synchronously, with no passenger and no input.
+	var runs := {}
 	for station in STATIONS:
 		game.clock = 0.0
 		player.position = Route.STOPS[station] + Vector3(0, 0, -9)
 		game.run_line(0.0)
 		var stops := [0, 0]
 		var empty := [0, 0]
+		var rotation := [[], []]
 		var last_arrival := [-1, -1]
 		for second in 3600:
 			game.run_line(1.0)
@@ -244,6 +307,17 @@ func _test_timetable() -> void:
 					stops[lane] += 1
 					if train.service:
 						empty[lane] += 1
+					else:
+						var key := Vector2i(lane, train.serial)
+						_check(
+							runs.get(key, train.stock) == train.stock, "same train at every stop"
+						)
+						runs[key] = train.stock
+						var recent: Array = rotation[lane]
+						_check(train.stock not in recent, "rotate passenger trains")
+						recent.append(train.stock)
+						if recent.size() == 3:
+							recent.pop_front()
 				if train.phase == 5:
 					_check_doors(train, station, lane)
 				if train.phase == 35 and not train.terminal and not train.service:
@@ -258,7 +332,27 @@ func _test_timetable() -> void:
 func _check_doors(train: Node, station: int, lane: int) -> void:
 	var side := (1 if lane == 0 else -1) * (-1 if station in ISLANDS else 1)
 	_check(train.boarding != train.service, "door state")
-	for gate in train.gates:
+	_check(train.get_node("Service").visible == train.service, "service visibility")
+	for model in train.fleet:
+		var in_use: bool = not train.service and model == train.stock
+		_check(model.visible == in_use and model.top_level != in_use, "one active model")
+		if not in_use:
+			_check(model.global_position.y < -50, "inactive cars clear of both tracks")
+	var route: String = Route.NAMES[-1 if lane == 0 else 0]
+	var event := "Отправление через 25 с"
+	if train.service:
+		route = "Служебный поезд"
+		event = "Посадки нет"
+	elif train.terminal:
+		route = "Конечная"
+		event = "Только высадка"
+	for board in train.boards:
+		if board.get_meta("stop") == station:
+			for face in ["Front", "Back"]:
+				_check(board.get_node(face + "Number").text == str(lane + 1), "track number")
+				_check(board.get_node(face).text == route, "board destination")
+				_check(board.get_node(face + "Time").text == event, "board at stop")
+	for gate in train.stock.gates:
 		var should_open: bool = not train.service and gate.position.z * side > 0
 		_check((gate.collision_layer == 0) == should_open, "door side")
 	if not train.service:
@@ -267,6 +361,48 @@ func _check_doors(train: Node, station: int, lane: int) -> void:
 		if destination in range(STATIONS):
 			expected = "stop%d%d" % [station, destination]
 		_check(train.printed == expected and train.paper.albedo_texture != null, "station map")
+
+
+func _test_approach() -> void:
+	var arrival := game.get_node("Audio/Arrival") as AudioStreamPlayer
+	# East arrives at 68 s. At the far end the previous run stays closer for longer.
+	for x in [-54, 0, 54]:
+		await _place(x, 3.8, 51.7)
+		arrival.stop()
+		await _frames(24)
+		_check(arrival.playing, "approach audible along the platform")
+		arrival.stop()
+	# Check the next departure without consuming the West warning tested at 15 s.
+	await _place(0, 3.8, 92.0)
+	var east = game.trains[0]
+	for board in east.boards:
+		if board.get_meta("stop") == 2:
+			_check(board.get_node("FrontTime").text == "Двери закрываются", "bell warning")
+	await _place(0, 3.8, 97.0)
+	for board in east.boards:
+		if board.get_meta("stop") == 2:
+			_check(board.get_node("BackTime").text == "Отправление через 1 с", "doors closed")
+
+
+func _test_termini() -> void:
+	for lane in 2:
+		var train = game.trains[lane]
+		var station := 4 if lane == 0 else 0
+		var arrival := 2 * STATION_CYCLE + (-4 if lane == 0 else 95)
+		var end := 1 if lane == 0 else -1
+		var center := Route.station_x(station)
+		await _place(center, -9.0, arrival + 26)
+		player.riding = train
+		player.position = train.stock.cars[2 if lane == 0 else 0].to_global(
+			Vector3(9.2 * end, 0, 0)
+		)
+		_tap(KEY_F)
+		_check(player.seated and train.boarding, "last seat before terminal exit")
+		await _frames(36)
+		var door := Route.point(lane, center + 26 * end)
+		_check(player.riding == null and not player.seated, "terminal alighting")
+		_check(absf(player.position.x - door.x) < 0.01, "exit at outermost door")
+		_check((player.position.z - door.z) * train.side > 2.0, "exit onto island")
 
 
 func _test_touch_walk() -> void:
@@ -346,7 +482,10 @@ func _test_trip() -> void:
 	await _place(0, 4)
 	var east = game.trains[0]
 	var west = game.trains[1]
-	_check(east.maps.size() >= 12 and east.gates.size() == 18 and west.boards.size() == 15, "stock")
+	_check(
+		east.maps.size() >= 12 and east.stock.gates.size() == 18 and west.boards.size() == 15,
+		"stock"
+	)
 	for code in [KEY_R, KEY_T, KEY_E, KEY_G, KEY_TAB]:
 		_tap(code)
 	_check(east.direction == 1 and west.direction == -1 and game.clock < 1, "no train controls")
@@ -388,7 +527,7 @@ func _test_bridge() -> void:
 	await _place(-2500, -3.46, -177)
 	await _walk(KEY_S, 98)
 	var train = game.trains[0]
-	var coach: Node3D = train.cars[2]
+	var coach: Node3D = train.stock.cars[2]
 	_check(player.riding == train, "board leading car")
 	game.clock = -120
 	await _walk(KEY_D, 93)
@@ -416,7 +555,7 @@ func _test_clearance() -> void:
 	var z := Route.point(1, x).z - Route.STOPS[0].z
 	await _place(x, z - 1.965, 440.34, 1)
 	var west = game.trains[1]
-	var cab: Node3D = west.cars[2].get_node("Cab")
+	var cab: Node3D = west.stock.cars[2].get_node("Cab")
 	_check(not west.service and absf(cab.global_position.x - x) < 1, "cab next to refuge")
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = player.get_node("Shape").shape
@@ -444,6 +583,23 @@ func _test_service() -> void:
 func _test_station(station: int) -> void:
 	var x := (station - 2) * SPACING
 	var island := station in ISLANDS
+	await _place(x + 4, -10.2 if island else -14.8)
+	var before := player.position
+	_tap(KEY_F)
+	var forward := -player.global_basis.z
+	_check(player.seated and forward.z * (-1 if island else 1) > 0.99, "seat faces track two")
+	var eye := player.eyes.global_position
+	var view := PhysicsRayQueryParameters3D.create(
+		eye, eye + forward * 5, Walker.PLATFORM_MASK, [player.get_rid()]
+	)
+	var space := player.get_world_3d().direct_space_state
+	_check(space.intersect_ray(view).is_empty(), "clear view between columns")
+	_tap(KEY_F)
+	_check(player.position.is_equal_approx(before), "stand in front of bench")
+	await _place(x + 72, 30.9)
+	_tap(KEY_F)
+	_check(player.seated and player.global_basis.z.z > 0.99, "seat faces service room")
+	_tap(KEY_F)
 	for side in [-1, 1]:
 		await _place(x + 36 * side, 13.07)
 		_key(KEY_SHIFT, true)
@@ -534,6 +690,7 @@ func _test_tunnels() -> void:
 
 func _test_album() -> void:
 	for i in 15:
+		_check(album.badges[i].name == "Badge%02d" % i, "stable badge bit %d" % i)
 		var pin: Vector3 = album.badges[i].global_position
 		var side := 1 if i == 13 else -1
 		await _place(pin.x, pin.z - Route.STOPS[i / 3].z + side * 1.52)
@@ -550,6 +707,11 @@ func _test_album() -> void:
 		else:
 			_tap(KEY_E)
 		_check(album.has_pin(i), "badge %d" % i)
+		if i == 0:
+			await _unload_world()
+			await _load_world()
+			_check(album.mask == 1 and not album.badges[0].visible, "restore first pin")
+			_check(not album.get_node("Information/Pass").visible, "pass still locked")
 		if i % 3 == 2:
 			_tap(KEY_E)
 			var active := false

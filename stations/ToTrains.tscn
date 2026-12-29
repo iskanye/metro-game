@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.09, 0.149, 0.212, 1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="Panel"]
+material = SubResource("Enamel")
+size = Vector3(3.55, 0.69, 0.085)
+
+[node name="ToTrains" type="MeshInstance3D"]
+mesh = SubResource("Panel")
+
+[node name="Direction" type="Label3D" parent="."]
+position = Vector3(0, 0, 0.048)
+text = "↑   К поездам"
+font_size = 64
+pixel_size = 0.006
+outline_size = 0
+modulate = Color(1, 0.9451, 0.8078, 1)
