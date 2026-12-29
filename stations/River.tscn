@@ -66,7 +66,7 @@
 
 [ext_resource type="Texture2D" path="res://art/fresco2.png" id="e34"]
 
-[ext_resource type="Texture2D" path="res://art/shop5.png" id="e38"]
+[ext_resource type="PackedScene" path="res://stations/ToTrains.tscn" id="to_trains"]
 
 [ext_resource type="Texture2D" path="res://art/house6.png" id="e39"]
 
@@ -85,6 +85,8 @@
 [ext_resource type="Texture2D" path="res://art/iron.png" id="e47"]
 
 [ext_resource type="PackedScene" path="res://stations/details/RiverDetails.tscn" id="exhibits"]
+
+[ext_resource type="PackedScene" path="res://stations/ConcourseOccluders.tscn" id="occluders"]
 
 [sub_resource type="StandardMaterial3D" id="s0"]
 albedo_color = Color(0.9451,0.8471,0.8118,1)
@@ -638,16 +640,6 @@ size = Vector2(6.34,0.99)
 [sub_resource type="BoxMesh" id="s131"]
 material = SubResource("s5")
 size = Vector3(9, 2.97, 0.46)
-
-[sub_resource type="StandardMaterial3D" id="s132"]
-albedo_color = Color(1.0,1.0,1.0,1)
-roughness = 0.77
-albedo_texture = ExtResource("e38")
-shading_mode = 0
-
-[sub_resource type="QuadMesh" id="s133"]
-material = SubResource("s132")
-size = Vector2(4.62,0.77)
 
 [sub_resource type="StandardMaterial3D" id="s134"]
 albedo_color = Color(0.749,0.6824,0.6196,1)
@@ -4876,33 +4868,29 @@ mesh = SubResource("s116")
 position = Vector3(-37.5, 4.84, 15)
 mesh = SubResource("s131")
 
-[node name="Part960" type="MeshInstance3D" parent="."]
-position = Vector3(-37.5, 3.84, 15.26)
-mesh = SubResource("s133")
+[node name="ToTrains0" parent="." instance=ExtResource("to_trains")]
+position = Vector3(-39.5, 3.84, 15.26)
 
 [node name="Part961" type="MeshInstance3D" parent="."]
 position = Vector3(-12.5, 4.84, 15)
 mesh = SubResource("s131")
 
-[node name="Part962" type="MeshInstance3D" parent="."]
-position = Vector3(-12.5, 3.84, 15.26)
-mesh = SubResource("s133")
+[node name="ToTrains1" parent="." instance=ExtResource("to_trains")]
+position = Vector3(-14.5, 3.84, 15.26)
 
 [node name="Part963" type="MeshInstance3D" parent="."]
 position = Vector3(12.5, 4.84, 15)
 mesh = SubResource("s131")
 
-[node name="Part964" type="MeshInstance3D" parent="."]
-position = Vector3(12.5, 3.84, 15.26)
-mesh = SubResource("s133")
+[node name="ToTrains2" parent="." instance=ExtResource("to_trains")]
+position = Vector3(14.5, 3.84, 15.26)
 
 [node name="Part965" type="MeshInstance3D" parent="."]
 position = Vector3(37.5, 4.84, 15)
 mesh = SubResource("s131")
 
-[node name="Part966" type="MeshInstance3D" parent="."]
-position = Vector3(37.5, 3.84, 15.26)
-mesh = SubResource("s133")
+[node name="ToTrains3" parent="." instance=ExtResource("to_trains")]
+position = Vector3(39.5, 3.84, 15.26)
 
 [node name="Part967" type="MeshInstance3D" parent="."]
 position = Vector3(0, 6.58, 24.5)
@@ -9732,3 +9720,5 @@ mesh = SubResource("s222")
 [node name="ServiceWing" parent="." instance=ExtResource("ward")]
 
 [node name="Platforms" parent="." instance=ExtResource("paired")]
+
+[node name="ConcourseOccluders" parent="." instance=ExtResource("occluders")]

@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://rail/schedule.gd" id="schedule"]
-[ext_resource type="PackedScene" path="res://rail/Train.tscn" id="train"]
+[ext_resource type="PackedScene" path="res://rail/stock/ArchiveTrain.tscn" id="archive"]
+[ext_resource type="PackedScene" path="res://rail/stock/ClassicTrain.tscn" id="classic"]
+[ext_resource type="PackedScene" path="res://rail/stock/LagoonTrain.tscn" id="lagoon"]
 [ext_resource type="PackedScene" path="res://rail/stock/Service.tscn" id="service"]
 [ext_resource type="AudioStreamWAV" path="res://sound/rail.wav" id="roll"]
 [ext_resource type="AudioStreamWAV" path="res://sound/door.wav" id="door"]
@@ -12,10 +14,16 @@
 process_mode = 1
 script = ExtResource("schedule")
 
-[node name="Train" instance=ExtResource("train") parent="."]
-position = Vector3(0, 0, 0)
+[node name="Archive" parent="." instance=ExtResource("archive")]
+visible = false
+
+[node name="Classic" parent="." instance=ExtResource("classic")]
+visible = false
+
+[node name="Lagoon" parent="." instance=ExtResource("lagoon")]
 
 [node name="Service" instance=ExtResource("service") parent="."]
+visible = false
 position = Vector3(0, 0, 0)
 
 [node name="Roll" type="AudioStreamPlayer3D" parent="."]

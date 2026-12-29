@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Housing"]
+albedo_color = Color(0.0784, 0.1333, 0.1804, 1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="Board"]
+material = SubResource("Housing")
+size = Vector3(4.38, 0.778, 0.152)
+
+[sub_resource type="StandardMaterial3D" id="Line"]
+albedo_color = Color(0.7255, 0.1922, 0.1882, 1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Track"]
+material = SubResource("Line")
+size = Vector3(0.41, 0.724, 0.015)
+
+[node name="DepartureBoard" type="Node3D" groups=["departures"]]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("Board")
+
+[node name="FrontPlate" type="MeshInstance3D" parent="."]
+position = Vector3(-1.938, 0, 0.089)
+mesh = SubResource("Track")
+
+[node name="FrontNumber" type="Label3D" parent="."]
+position = Vector3(-1.938, 0.02, 0.102)
+pixel_size = 0.0058
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.9451, 0.8078, 1)
+
+[node name="Front" type="Label3D" parent="."]
+position = Vector3(0.22, 0.14, 0.089)
+pixel_size = 0.0048
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.9176, 0.7373, 1)
+
+[node name="FrontTime" type="Label3D" parent="."]
+position = Vector3(0.22, -0.164, 0.089)
+pixel_size = 0.00345
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.8157, 0.3294, 1)
+
+[node name="BackPlate" type="MeshInstance3D" parent="."]
+position = Vector3(1.938, 0, -0.089)
+mesh = SubResource("Track")
+
+[node name="BackNumber" type="Label3D" parent="."]
+position = Vector3(1.938, 0.02, -0.102)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0058
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.9451, 0.8078, 1)
+
+[node name="Back" type="Label3D" parent="."]
+position = Vector3(-0.22, 0.14, -0.089)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.0048
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.9176, 0.7373, 1)
+
+[node name="BackTime" type="Label3D" parent="."]
+position = Vector3(-0.22, -0.164, -0.089)
+rotation = Vector3(0, 3.141593, 0)
+pixel_size = 0.00345
+font_size = 52
+outline_size = 0
+modulate = Color(1, 0.8157, 0.3294, 1)

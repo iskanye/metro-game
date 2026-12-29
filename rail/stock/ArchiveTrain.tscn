@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Train.tscn" id="train"]
+[ext_resource type="Script" path="res://rail/train.gd" id="stock"]
+[ext_resource type="PackedScene" path="res://rail/stock/Archive.tscn" id="car"]
+[ext_resource type="PackedScene" path="res://rail/stock/Cab.tscn" id="cab"]
+[ext_resource type="PackedScene" path="res://models/Cab0476.glb" id="body"]
+
+[ext_resource type="Shader" path="res://shaders/archive_enamel.gdshader" id="paint"]
+
+[sub_resource type="ShaderMaterial" id="Enamel"]
+shader = ExtResource("paint")
+
+[sub_resource type="StandardMaterial3D" id="Lining"]
+albedo_color = Color(0.5059, 0.2824, 0.1922, 1)
+roughness = 0.77
+
+[sub_resource type="BoxMesh" id="Partition"]
+size = Vector3(2.95, 2.4, 0.15)
+material = SubResource("Lining")
+
+[node name="Archive" instance=ExtResource("train")]
+script = ExtResource("stock")
+first_number = 241
+cab_paint = SubResource("Enamel")
+
+[node name="Car0" parent="." instance=ExtResource("car")]
+position = Vector3(-20, 0, 0)
+
+[node name="Car1" parent="." instance=ExtResource("car")]
+
+[node name="Car2" parent="." instance=ExtResource("car")]
+position = Vector3(20, 0, 0)
+
+[node name="Cab" parent="Car0" instance=ExtResource("cab")]
+position = Vector3(-10, 0, 0)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Body" parent="Car0/Cab" instance=ExtResource("body")]
+
+[node name="Partition" type="MeshInstance3D" parent="Car0/Cab"]
+position = Vector3(0, 1.2, 0)
+mesh = SubResource("Partition")
+
+[node name="Cab" parent="Car2" instance=ExtResource("cab")]
+position = Vector3(10, 0, 0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Body" parent="Car2/Cab" instance=ExtResource("body")]
+
+[node name="Partition" type="MeshInstance3D" parent="Car2/Cab"]
+position = Vector3(0, 1.2, 0)
+mesh = SubResource("Partition")

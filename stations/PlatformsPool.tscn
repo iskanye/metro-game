@@ -18,6 +18,12 @@
 
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e8"]
 
+[ext_resource type="PackedScene" path="res://stations/DepartureBoard.tscn" id="board"]
+
+[ext_resource type="PackedScene" path="res://stations/SignHangers.tscn" id="hangers"]
+
+[ext_resource type="PackedScene" path="res://stations/StairLight.tscn" id="stair_light"]
+
 [sub_resource type="StandardMaterial3D" id="s0"]
 albedo_color = Color(0.7961,0.8706,0.9922,1)
 roughness = 0.77
@@ -238,7 +244,11 @@ roughness = 0.77
 
 [sub_resource type="BoxMesh" id="s48"]
 material = SubResource("s47")
-size = Vector3(120, 0.021, 0.235)
+size = Vector3(69.3, 0.021, 0.235)
+
+[sub_resource type="BoxMesh" id="EndStripe"]
+material = SubResource("s47")
+size = Vector3(22.65, 0.021, 0.235)
 
 [sub_resource type="BoxMesh" id="s49"]
 material = SubResource("s19")
@@ -309,31 +319,6 @@ uv1_scale = Vector3(0.15, 0.15, 0.15)
 [sub_resource type="BoxMesh" id="s64"]
 material = SubResource("s63")
 size = Vector3(120, 0.42, 21.11)
-
-[sub_resource type="StandardMaterial3D" id="s65"]
-albedo_color = Color(0.0784,0.1333,0.1804,1)
-roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s66"]
-material = SubResource("s65")
-size = Vector3(4.38, 0.778, 0.152)
-
-[sub_resource type="CylinderMesh" id="s67"]
-material = SubResource("s44")
-top_radius = 0.026
-bottom_radius = 0.026
-height = 1.98
-radial_segments = 12
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="s68"]
-albedo_color = Color(0.7255,0.1922,0.1882,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="BoxMesh" id="s69"]
-material = SubResource("s68")
-size = Vector3(0.41, 0.724, 0.015)
 
 [sub_resource type="BoxMesh" id="s70"]
 material = SubResource("s11")
@@ -546,45 +531,21 @@ mesh = SubResource("s5")
 position = Vector3(-37.373, 1.22, 8.75)
 mesh = SubResource("s7")
 
-[node name="Part53" type="OmniLight3D" parent="."]
+[node name="Part53" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -0.07, 10.34)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part54" type="OmniLight3D" parent="."]
+[node name="Part54" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -1.07, 8.94)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part55" type="OmniLight3D" parent="."]
+[node name="Part55" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -2.07, 7.54)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part56" type="OmniLight3D" parent="."]
+[node name="Part56" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -3.07, 6.14)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part57" type="StaticBody3D" parent="."]
 position = Vector3(-37.373, 0.75, 8.75)
@@ -601,45 +562,21 @@ mesh = SubResource("s5")
 position = Vector3(-34.627, 1.22, 8.75)
 mesh = SubResource("s7")
 
-[node name="Part61" type="OmniLight3D" parent="."]
+[node name="Part61" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -0.07, 10.34)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part62" type="OmniLight3D" parent="."]
+[node name="Part62" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -1.07, 8.94)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part63" type="OmniLight3D" parent="."]
+[node name="Part63" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -2.07, 7.54)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part64" type="OmniLight3D" parent="."]
+[node name="Part64" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -3.07, 6.14)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part65" type="StaticBody3D" parent="."]
 position = Vector3(-34.627, 0.75, 8.75)
@@ -887,45 +824,21 @@ mesh = SubResource("s5")
 position = Vector3(-37.373, 1.22, -11.46)
 mesh = SubResource("s7")
 
-[node name="Part126" type="OmniLight3D" parent="."]
+[node name="Part126" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -0.07, -13.05)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part127" type="OmniLight3D" parent="."]
+[node name="Part127" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -1.07, -11.65)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part128" type="OmniLight3D" parent="."]
+[node name="Part128" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -2.07, -10.25)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part129" type="OmniLight3D" parent="."]
+[node name="Part129" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-37.281, -3.07, -8.85)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part130" type="StaticBody3D" parent="."]
 position = Vector3(-37.373, 0.75, -11.46)
@@ -942,45 +855,21 @@ mesh = SubResource("s5")
 position = Vector3(-34.627, 1.22, -11.46)
 mesh = SubResource("s7")
 
-[node name="Part134" type="OmniLight3D" parent="."]
+[node name="Part134" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -0.07, -13.05)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part135" type="OmniLight3D" parent="."]
+[node name="Part135" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -1.07, -11.65)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part136" type="OmniLight3D" parent="."]
+[node name="Part136" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -2.07, -10.25)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part137" type="OmniLight3D" parent="."]
+[node name="Part137" parent="." instance=ExtResource("stair_light")]
 position = Vector3(-34.719, -3.07, -8.85)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part138" type="StaticBody3D" parent="."]
 position = Vector3(-34.627, 0.75, -11.46)
@@ -1255,7 +1144,7 @@ pixel_size = 0.003
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓  Спуск к путям"
+text = "Служебный спуск"
 
 [node name="Part199" type="MeshInstance3D" parent="."]
 position = Vector3(-43.11, 1.275, 2.39)
@@ -1356,7 +1245,7 @@ pixel_size = 0.003
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓  Спуск к путям"
+text = "Служебный спуск"
 
 [node name="Part223" type="MeshInstance3D" parent="."]
 position = Vector3(-43.11, 1.275, -8.59)
@@ -1566,45 +1455,21 @@ mesh = SubResource("s5")
 position = Vector3(34.627, 1.22, 8.75)
 mesh = SubResource("s7")
 
-[node name="Part275" type="OmniLight3D" parent="."]
+[node name="Part275" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -0.07, 10.34)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part276" type="OmniLight3D" parent="."]
+[node name="Part276" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -1.07, 8.94)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part277" type="OmniLight3D" parent="."]
+[node name="Part277" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -2.07, 7.54)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part278" type="OmniLight3D" parent="."]
+[node name="Part278" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -3.07, 6.14)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part279" type="StaticBody3D" parent="."]
 position = Vector3(34.627, 0.75, 8.75)
@@ -1621,45 +1486,21 @@ mesh = SubResource("s5")
 position = Vector3(37.373, 1.22, 8.75)
 mesh = SubResource("s7")
 
-[node name="Part283" type="OmniLight3D" parent="."]
+[node name="Part283" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -0.07, 10.34)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part284" type="OmniLight3D" parent="."]
+[node name="Part284" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -1.07, 8.94)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part285" type="OmniLight3D" parent="."]
+[node name="Part285" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -2.07, 7.54)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part286" type="OmniLight3D" parent="."]
+[node name="Part286" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -3.07, 6.14)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part287" type="StaticBody3D" parent="."]
 position = Vector3(37.373, 0.75, 8.75)
@@ -1907,45 +1748,21 @@ mesh = SubResource("s5")
 position = Vector3(34.627, 1.22, -11.46)
 mesh = SubResource("s7")
 
-[node name="Part348" type="OmniLight3D" parent="."]
+[node name="Part348" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -0.07, -13.05)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part349" type="OmniLight3D" parent="."]
+[node name="Part349" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -1.07, -11.65)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part350" type="OmniLight3D" parent="."]
+[node name="Part350" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -2.07, -10.25)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part351" type="OmniLight3D" parent="."]
+[node name="Part351" parent="." instance=ExtResource("stair_light")]
 position = Vector3(34.719, -3.07, -8.85)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part352" type="StaticBody3D" parent="."]
 position = Vector3(34.627, 0.75, -11.46)
@@ -1962,45 +1779,21 @@ mesh = SubResource("s5")
 position = Vector3(37.373, 1.22, -11.46)
 mesh = SubResource("s7")
 
-[node name="Part356" type="OmniLight3D" parent="."]
+[node name="Part356" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -0.07, -13.05)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part357" type="OmniLight3D" parent="."]
+[node name="Part357" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -1.07, -11.65)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part358" type="OmniLight3D" parent="."]
+[node name="Part358" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -2.07, -10.25)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
-[node name="Part359" type="OmniLight3D" parent="."]
+[node name="Part359" parent="." instance=ExtResource("stair_light")]
 position = Vector3(37.281, -3.07, -8.85)
 light_color = Color(0.6235,0.898,1.0,1)
-light_energy = 0.64
-omni_range = 3.8
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
 
 [node name="Part360" type="StaticBody3D" parent="."]
 position = Vector3(37.373, 0.75, -11.46)
@@ -2275,7 +2068,7 @@ pixel_size = 0.003
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓  Спуск к путям"
+text = "Служебный спуск"
 
 [node name="Part421" type="MeshInstance3D" parent="."]
 position = Vector3(40.89, 1.275, 2.39)
@@ -2376,7 +2169,7 @@ pixel_size = 0.003
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓  Спуск к путям"
+text = "Служебный спуск"
 
 [node name="Part445" type="MeshInstance3D" parent="."]
 position = Vector3(40.89, 1.275, -8.59)
@@ -2425,6 +2218,14 @@ mesh = SubResource("s46")
 [node name="Part448" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.012, -8.5)
 mesh = SubResource("s48")
+
+[node name="WestStripe" type="MeshInstance3D" parent="."]
+position = Vector3(-48.675, 0.012, -8.5)
+mesh = SubResource("EndStripe")
+
+[node name="EastStripe" type="MeshInstance3D" parent="."]
+position = Vector3(48.675, 0.012, -8.5)
+mesh = SubResource("EndStripe")
 
 [node name="Part449" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 2.19, -12.102)
@@ -2982,23 +2783,28 @@ position = Vector3(56, 4.168, -10.03)
 mesh = SubResource("s55")
 
 [node name="Part569" instance=ExtResource("e5") parent="."]
-position = Vector3(-48, 0, -15.86)
+position = Vector3(-52, 0, -15.86)
+rotation = Vector3(0, 3.141593, 0)
 
 
 [node name="Part570" instance=ExtResource("e5") parent="."]
-position = Vector3(-21, 0, -15.86)
+position = Vector3(-20, 0, -15.86)
+rotation = Vector3(0, 3.141593, 0)
 
 
 [node name="Part571" instance=ExtResource("e5") parent="."]
-position = Vector3(0, 0, -15.86)
+position = Vector3(4, 0, -15.86)
+rotation = Vector3(0, 3.141593, 0)
 
 
 [node name="Part572" instance=ExtResource("e5") parent="."]
-position = Vector3(21, 0, -15.86)
+position = Vector3(20, 0, -15.86)
+rotation = Vector3(0, 3.141593, 0)
 
 
 [node name="Part573" instance=ExtResource("e5") parent="."]
-position = Vector3(48, 0, -15.86)
+position = Vector3(52, 0, -15.86)
+rotation = Vector3(0, 3.141593, 0)
 
 
 [node name="Part574" type="MeshInstance3D" parent="."]
@@ -3076,465 +2882,59 @@ mesh = SubResource("s62")
 position = Vector3(0, 7.21, -10.98)
 mesh = SubResource("s64")
 
-[node name="Display592" type="Node3D" parent="." groups=["departures"]]
+[node name="Display592" parent="." instance=ExtResource("board")]
 position = Vector3(-23, 2.966, 4.35)
 metadata/stop = 3
 metadata/line = 0
 
-[node name="Part594" type="MeshInstance3D" parent="Display592"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
+[node name="Hangers" parent="Display592" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.914, 1)
 
-[node name="Part595" type="MeshInstance3D" parent="Display592"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part596" type="MeshInstance3D" parent="Display592"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part597" type="Label3D" parent="Display592"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Back" type="Label3D" parent="Display592"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display592"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part600" type="MeshInstance3D" parent="Display592"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part601" type="MeshInstance3D" parent="Display592"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part602" type="Label3D" parent="Display592"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Front" type="Label3D" parent="Display592"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display592"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Display604" type="Node3D" parent="." groups=["departures"]]
+[node name="Display604" parent="." instance=ExtResource("board")]
 position = Vector3(0, 2.966, 4.35)
 metadata/stop = 3
 metadata/line = 0
 
-[node name="Part606" type="MeshInstance3D" parent="Display604"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
+[node name="Hangers" parent="Display604" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.914, 1)
 
-[node name="Part607" type="MeshInstance3D" parent="Display604"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part608" type="MeshInstance3D" parent="Display604"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part609" type="Label3D" parent="Display604"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Back" type="Label3D" parent="Display604"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display604"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part612" type="MeshInstance3D" parent="Display604"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part613" type="MeshInstance3D" parent="Display604"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part614" type="Label3D" parent="Display604"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Front" type="Label3D" parent="Display604"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display604"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Display616" type="Node3D" parent="." groups=["departures"]]
+[node name="Display616" parent="." instance=ExtResource("board")]
 position = Vector3(23, 2.966, 4.35)
 metadata/stop = 3
 metadata/line = 0
 
-[node name="Part618" type="MeshInstance3D" parent="Display616"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
+[node name="Hangers" parent="Display616" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.914, 1)
 
-[node name="Part619" type="MeshInstance3D" parent="Display616"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part620" type="MeshInstance3D" parent="Display616"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part621" type="Label3D" parent="Display616"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Back" type="Label3D" parent="Display616"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display616"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part624" type="MeshInstance3D" parent="Display616"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part625" type="MeshInstance3D" parent="Display616"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part626" type="Label3D" parent="Display616"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "1"
-
-[node name="Front" type="Label3D" parent="Display616"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display616"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Display628" type="Node3D" parent="." groups=["departures"]]
-position = Vector3(-23, 2.966, -10.25)
+[node name="Display628" parent="." instance=ExtResource("board")]
+position = Vector3(-20, 2.966, -10.25)
 metadata/stop = 3
 metadata/line = 1
 
-[node name="Part630" type="MeshInstance3D" parent="Display628"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
+[node name="Hangers" parent="Display628" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.134, 1)
 
-[node name="Part631" type="MeshInstance3D" parent="Display628"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part632" type="MeshInstance3D" parent="Display628"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part633" type="Label3D" parent="Display628"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Back" type="Label3D" parent="Display628"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display628"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part636" type="MeshInstance3D" parent="Display628"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part637" type="MeshInstance3D" parent="Display628"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part638" type="Label3D" parent="Display628"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Front" type="Label3D" parent="Display628"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display628"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Display640" type="Node3D" parent="." groups=["departures"]]
-position = Vector3(0, 2.966, -10.25)
+[node name="Display640" parent="." instance=ExtResource("board")]
+position = Vector3(4, 2.966, -10.25)
 metadata/stop = 3
 metadata/line = 1
 
-[node name="Part642" type="MeshInstance3D" parent="Display640"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
+[node name="Hangers" parent="Display640" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.134, 1)
 
-[node name="Part643" type="MeshInstance3D" parent="Display640"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part644" type="MeshInstance3D" parent="Display640"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part645" type="Label3D" parent="Display640"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Back" type="Label3D" parent="Display640"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display640"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part648" type="MeshInstance3D" parent="Display640"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part649" type="MeshInstance3D" parent="Display640"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part650" type="Label3D" parent="Display640"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Front" type="Label3D" parent="Display640"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display640"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Display652" type="Node3D" parent="." groups=["departures"]]
-position = Vector3(23, 2.966, -10.25)
+[node name="Display652" parent="." instance=ExtResource("board")]
+position = Vector3(20, 2.966, -10.25)
 metadata/stop = 3
 metadata/line = 1
 
-[node name="Part654" type="MeshInstance3D" parent="Display652"]
-position = Vector3(0, 0, 0)
-mesh = SubResource("s66")
-
-[node name="Part655" type="MeshInstance3D" parent="Display652"]
-position = Vector3(-1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part656" type="MeshInstance3D" parent="Display652"]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("s69")
-
-[node name="Part657" type="Label3D" parent="Display652"]
-position = Vector3(1.938, 0.02, -0.10146)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Back" type="Label3D" parent="Display652"]
-position = Vector3(0.19, 0.132, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="BackTime" type="Label3D" parent="Display652"]
-position = Vector3(0.19, -0.162, -0.089)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
-
-[node name="Part660" type="MeshInstance3D" parent="Display652"]
-position = Vector3(1.72, 1.23, 0)
-mesh = SubResource("s67")
-
-[node name="Part661" type="MeshInstance3D" parent="Display652"]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("s69")
-
-[node name="Part662" type="Label3D" parent="Display652"]
-position = Vector3(-1.938, 0.02, 0.10146)
-pixel_size = 0.00501923076923077
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9451,0.8078,1)
-text = "2"
-
-[node name="Front" type="Label3D" parent="Display652"]
-position = Vector3(0.19, 0.132, 0.089)
-pixel_size = 0.003653846153846154
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.9176,0.7373,1)
-text = ""
-
-[node name="FrontTime" type="Label3D" parent="Display652"]
-position = Vector3(0.19, -0.162, 0.089)
-pixel_size = 0.002769230769230769
-font_size = 52
-outline_size = 0
-modulate = Color(1.0,0.8157,0.3294,1)
-text = ""
+[node name="Hangers" parent="Display652" instance=ExtResource("hangers")]
+scale = Vector3(1.72, 4.134, 1)
 
 [node name="Sign664" type="Node3D" parent="."]
 position = Vector3(-49, 2.704, 4.22)
 
+[node name="Hangers" parent="Sign664" instance=ExtResource("hangers")]
+scale = Vector3(1.02, 5.176, 1)
 
 [node name="Part666" type="MeshInstance3D" parent="Sign664"]
 position = Vector3(0, 0, 0)
@@ -3556,6 +2956,8 @@ text = "Переход   →"
 position = Vector3(-49, 2.704, -10.38)
 rotation = Vector3(0, 3.14159, 0)
 
+[node name="Hangers" parent="Sign668" instance=ExtResource("hangers")]
+scale = Vector3(1.02, 4.396, 1)
 
 [node name="Part670" type="MeshInstance3D" parent="Sign668"]
 position = Vector3(0, 0, 0)
@@ -3571,11 +2973,13 @@ pixel_size = 0.0037884615384615387
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "Переход   →"
+text = "←   Переход"
 
 [node name="Sign672" type="Node3D" parent="."]
 position = Vector3(49, 2.704, 4.22)
 
+[node name="Hangers" parent="Sign672" instance=ExtResource("hangers")]
+scale = Vector3(1.02, 5.176, 1)
 
 [node name="Part674" type="MeshInstance3D" parent="Sign672"]
 position = Vector3(0, 0, 0)
@@ -3591,12 +2995,14 @@ pixel_size = 0.0037884615384615387
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "Переход   ←"
+text = "←   Переход"
 
 [node name="Sign676" type="Node3D" parent="."]
 position = Vector3(49, 2.704, -10.38)
 rotation = Vector3(0, 3.14159, 0)
 
+[node name="Hangers" parent="Sign676" instance=ExtResource("hangers")]
+scale = Vector3(1.02, 4.396, 1)
 
 [node name="Part678" type="MeshInstance3D" parent="Sign676"]
 position = Vector3(0, 0, 0)
@@ -3612,4 +3018,4 @@ pixel_size = 0.0037884615384615387
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "Переход   ←"
+text = "Переход   →"
