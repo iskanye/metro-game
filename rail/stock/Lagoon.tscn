@@ -390,10 +390,6 @@ roughness = 0.77
 material = SubResource("s88")
 size = Vector3(1.686, 0.017, 0.24)
 
-[sub_resource type="BoxMesh" id="s90"]
-material = SubResource("s55")
-size = Vector3(1.621, 0.199, 0.037)
-
 [sub_resource type="BoxMesh" id="s91"]
 material = SubResource("s55")
 size = Vector3(1.655, 0.205, 0.048)
@@ -1423,19 +1419,6 @@ shape = SubResource("s87")
 position = Vector3(-6, 0.009, -1.317)
 mesh = SubResource("s89")
 
-[node name="Part350" type="MeshInstance3D" parent="."]
-position = Vector3(-6, 2.209, -1.509)
-mesh = SubResource("s90")
-
-[node name="Part351" type="Label3D" parent="."]
-position = Vector3(-6, 2.204, -1.541)
-rotation = Vector3(0, 3.14159, 0)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
-
 [node name="Part352" type="MeshInstance3D" parent="."]
 position = Vector3(-6, 2.206, -1.29)
 mesh = SubResource("s91")
@@ -1547,19 +1530,6 @@ shape = SubResource("s87")
 position = Vector3(0, 0.009, -1.317)
 mesh = SubResource("s89")
 
-[node name="Part383" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.209, -1.509)
-mesh = SubResource("s90")
-
-[node name="Part384" type="Label3D" parent="."]
-position = Vector3(0, 2.204, -1.541)
-rotation = Vector3(0, 3.14159, 0)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
-
 [node name="Part385" type="MeshInstance3D" parent="."]
 position = Vector3(0, 2.206, -1.29)
 mesh = SubResource("s91")
@@ -1670,19 +1640,6 @@ shape = SubResource("s87")
 [node name="Part415" type="MeshInstance3D" parent="."]
 position = Vector3(6, 0.009, -1.317)
 mesh = SubResource("s89")
-
-[node name="Part416" type="MeshInstance3D" parent="."]
-position = Vector3(6, 2.209, -1.509)
-mesh = SubResource("s90")
-
-[node name="Part417" type="Label3D" parent="."]
-position = Vector3(6, 2.204, -1.541)
-rotation = Vector3(0, 3.14159, 0)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
 
 [node name="Part418" type="MeshInstance3D" parent="."]
 position = Vector3(6, 2.206, -1.29)
@@ -2413,18 +2370,6 @@ shape = SubResource("s87")
 position = Vector3(-6, 0.009, 1.317)
 mesh = SubResource("s89")
 
-[node name="Part614" type="MeshInstance3D" parent="."]
-position = Vector3(-6, 2.209, 1.509)
-mesh = SubResource("s90")
-
-[node name="Part615" type="Label3D" parent="."]
-position = Vector3(-6, 2.204, 1.541)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
-
 [node name="Part616" type="MeshInstance3D" parent="."]
 position = Vector3(-6, 2.206, 1.29)
 mesh = SubResource("s91")
@@ -2537,18 +2482,6 @@ shape = SubResource("s87")
 position = Vector3(0, 0.009, 1.317)
 mesh = SubResource("s89")
 
-[node name="Part647" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2.209, 1.509)
-mesh = SubResource("s90")
-
-[node name="Part648" type="Label3D" parent="."]
-position = Vector3(0, 2.204, 1.541)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
-
 [node name="Part649" type="MeshInstance3D" parent="."]
 position = Vector3(0, 2.206, 1.29)
 mesh = SubResource("s91")
@@ -2660,18 +2593,6 @@ shape = SubResource("s87")
 [node name="Part679" type="MeshInstance3D" parent="."]
 position = Vector3(6, 0.009, 1.317)
 mesh = SubResource("s89")
-
-[node name="Part680" type="MeshInstance3D" parent="."]
-position = Vector3(6, 2.209, 1.509)
-mesh = SubResource("s90")
-
-[node name="Part681" type="Label3D" parent="."]
-position = Vector3(6, 2.204, 1.541)
-text = "ВЕЧЕРНЯЯ ЛИНИЯ"
-font_size = 56
-pixel_size = 0.00299
-modulate = Color(0.5373,0.8863,0.9882,1)
-outline_size = 0
 
 [node name="Part682" type="MeshInstance3D" parent="."]
 position = Vector3(6, 2.206, 1.29)
