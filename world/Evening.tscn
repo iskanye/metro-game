@@ -36,6 +36,8 @@ process_mode = 1
 
 [connection signal="interact" from="Walker" to="Tour" method="interact"]
 [connection signal="pause_requested" from="Walker/Touch" to="." method="toggle_pause"]
+[connection signal="pause_requested" from="Walker/Gamepad" to="." method="toggle_pause"]
+[connection signal="active_changed" from="Walker/Gamepad" to="Tour" method="show_controls"]
 [connection signal="arrival" from="East" to="Audio" method="arrival"]
 [connection signal="service_warning" from="East" to="Audio" method="service_warning"]
 [connection signal="next_station" from="East" to="Audio" method="announce"]

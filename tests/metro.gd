@@ -8,6 +8,7 @@ const ISLANDS := [0, 1, 4]
 const SPACING := 2520.0
 const STATION_CYCLE := 178.0
 const TEST_HZ := 60
+const PAD := 5
 
 var game: Node
 var player: Walker
@@ -33,6 +34,8 @@ func _run() -> void:
 	await _test_termini()
 	await _test_touch_walk()
 	await _test_touch_actions()
+	await _test_gamepad_walk()
+	await _test_gamepad_actions()
 	await _test_trip()
 	await _test_bridge()
 	await _test_clearance()
@@ -96,6 +99,29 @@ func _key(code: Key, pressed: bool) -> void:
 func _tap(code: Key) -> void:
 	_key(code, true)
 	_key(code, false)
+
+
+func _axis(axis: JoyAxis, value: float) -> void:
+	var event := InputEventJoypadMotion.new()
+	event.device = PAD
+	event.axis = axis
+	event.axis_value = value
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _button(button: JoyButton, pressed: bool) -> void:
+	var event := InputEventJoypadButton.new()
+	event.device = PAD
+	event.button_index = button
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _press(button: JoyButton) -> void:
+	_button(button, true)
+	_button(button, false)
 
 
 func _touch(index: int, point: Vector2, pressed: bool, canceled := false) -> void:
@@ -486,6 +512,110 @@ func _test_touch_actions() -> void:
 	_check(player.velocity.is_zero_approx(), "keyboard pause clears touch walk")
 
 
+func _test_gamepad_walk() -> void:
+	await _place(0, 4)
+	Input.joy_connection_changed.emit(PAD, true)
+	var start := player.position
+	_axis(JOY_AXIS_LEFT_Y, -0.12)
+	_axis(JOY_AXIS_RIGHT_X, 0.12)
+	await _frames(5)
+	_check(player.position.is_equal_approx(start) and player.rotation.y == 0, "stick drift")
+	_axis(JOY_AXIS_LEFT_Y, -0.6)
+	await _frames(5)
+	_check(is_equal_approx(player.velocity.z, -1.06), "half speed after dead zone")
+	_key(KEY_D, true)
+	await _frames(3)
+	_check(player.velocity.is_equal_approx(Vector3.RIGHT * 2.12), "keyboard overrides stick")
+	_key(KEY_D, false)
+	_axis(JOY_AXIS_LEFT_X, 1)
+	_axis(JOY_AXIS_LEFT_Y, -1)
+	_axis(JOY_AXIS_TRIGGER_RIGHT, 1)
+	_axis(JOY_AXIS_RIGHT_X, 1)
+	_axis(JOY_AXIS_RIGHT_Y, -1)
+	await _frames(6)
+	_check(is_equal_approx(player.velocity.length(), 4.8), "gamepad diagonal speed limit")
+	_check(player.rotation.y < -0.1 and player.eyes.rotation.x > 0.1, "turn while walking")
+	_axis(JOY_AXIS_RIGHT_X, 0)
+	_axis(JOY_AXIS_RIGHT_Y, 0)
+	_axis(JOY_AXIS_LEFT_X, 0)
+	player.eyes.rotation.x = 0
+	await _place(0, 4)
+	await _frames(38)
+	_check(player.riding == game.trains[0], "gamepad boarding")
+	_axis(JOY_AXIS_LEFT_Y, 0)
+	_axis(JOY_AXIS_LEFT_X, 1)
+	await _frames(36)
+	_axis(JOY_AXIS_LEFT_X, 0)
+	_axis(JOY_AXIS_TRIGGER_RIGHT, 0)
+	_press(JOY_BUTTON_X)
+	_check(player.seated, "gamepad seat")
+	_axis(JOY_AXIS_TRIGGER_LEFT, 1)
+	_axis(JOY_AXIS_RIGHT_X, -1)
+	await _frames(18)
+	_check(player.eyes.fov == 32 and player.rotation.y > 0.2, "seated gamepad zoom and turn")
+	_axis(JOY_AXIS_RIGHT_X, 0)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 0)
+	_press(JOY_BUTTON_X)
+	await _frames(18)
+	_check(not player.seated and player.eyes.fov == 73, "gamepad stand and zoom release")
+
+
+func _test_gamepad_actions() -> void:
+	await _place(0, 4)
+	var torch := player.get_node("Eyes/Torch")
+	var guide := album.get_node("Information/ControlsGuide/Gamepad/Buttons")
+	_press(JOY_BUTTON_Y)
+	_check(torch.visible and guide.is_visible_in_tree(), "gamepad torch and passenger guide")
+	_press(JOY_BUTTON_START)
+	var frozen: float = game.clock
+	_press(JOY_BUTTON_Y)
+	_axis(JOY_AXIS_RIGHT_X, 1)
+	_axis(JOY_AXIS_LEFT_X, 1)
+	await _frames(5)
+	_check(paused and game.clock == frozen and torch.visible, "gamepad pause blocks actions")
+	_check(player.rotation.y == 0 and player.position.x == 0, "sticks blocked on pause")
+	_axis(JOY_AXIS_RIGHT_X, 0)
+	_axis(JOY_AXIS_LEFT_X, 0)
+	var hold := player.get_node("Gamepad/ExitHold") as Timer
+	_button(JOY_BUTTON_B, true)
+	_check(not hold.is_stopped(), "hold to exit on pause")
+	_button(JOY_BUTTON_B, false)
+	_check(hold.is_stopped(), "early release cancels exit")
+	_button(JOY_BUTTON_B, true)
+	player.gamepad.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_check(hold.is_stopped(), "focus loss cancels exit")
+	_button(JOY_BUTTON_B, false)
+	player.gamepad.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	_button(JOY_BUTTON_B, true)
+	_press(JOY_BUTTON_START)
+	_check(not paused and hold.is_stopped(), "resume cancels exit")
+	_button(JOY_BUTTON_B, false)
+	_press(JOY_BUTTON_Y)
+	_axis(JOY_AXIS_LEFT_X, 1)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 1)
+	await _frames(16)
+	_check(player.velocity.x > 2 and player.eyes.fov == 32, "gamepad move after resume")
+	Input.joy_connection_changed.emit(PAD, false)
+	await _frames(16)
+	_check(player.velocity.is_zero_approx() and player.eyes.fov == 73, "unplug clears input")
+	var other_pad := not Input.get_connected_joypads().is_empty()
+	_check(guide.is_visible_in_tree() == other_pad, "restore passenger guide after unplug")
+	_axis(JOY_AXIS_LEFT_X, 0)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 0)
+	Input.joy_connection_changed.emit(PAD, true)
+	_check(guide.is_visible_in_tree(), "show gamepad guide on reconnect")
+	player.gamepad.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_press(JOY_BUTTON_Y)
+	_axis(JOY_AXIS_LEFT_X, 1)
+	await _frames(3)
+	_check(
+		not torch.visible and player.velocity.is_zero_approx(), "ignore background gamepad input"
+	)
+	_axis(JOY_AXIS_LEFT_X, 0)
+	player.gamepad.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	Input.joy_connection_changed.emit(PAD, false)
+
+
 func _test_trip() -> void:
 	await _place(0, 4)
 	var east = game.trains[0]
@@ -712,6 +842,8 @@ func _test_album() -> void:
 			_touch(0, point, false)
 			_check(not album.has_pin(i), "zoom release does not collect")
 			_touch_tap(point)
+		elif i == 8:
+			_press(JOY_BUTTON_A)
 		else:
 			_tap(KEY_E)
 		_check(album.has_pin(i), "badge %d" % i)
@@ -721,7 +853,10 @@ func _test_album() -> void:
 			_check(album.mask == 1 and not album.badges[0].visible, "restore first pin")
 			_check(not album.get_node("Information/Pass").visible, "pass still locked")
 		if i % 3 == 2:
-			_tap(KEY_E)
+			if i == 8:
+				_press(JOY_BUTTON_A)
+			else:
+				_tap(KEY_E)
 			var active := false
 			for exhibit in get_nodes_in_group("exhibits"):
 				if exhibit.global_position.distance_to(pin) < 2.0 and exhibit.remaining > 0.0:

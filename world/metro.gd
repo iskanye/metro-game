@@ -42,6 +42,7 @@ func update_view() -> void:
 func toggle_pause() -> void:
 	var value := not get_tree().paused
 	walker.touch.reset()
+	walker.gamepad.cancel_exit()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = value
 

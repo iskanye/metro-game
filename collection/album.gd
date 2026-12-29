@@ -18,15 +18,21 @@ var retry_delay := 0.0
 
 
 func _ready() -> void:
-	var touchscreen := DisplayServer.is_touchscreen_available()
-	$Information/KeyboardGuide.visible = not touchscreen
-	$Information/TouchGuide.visible = touchscreen
+	show_controls(walker.gamepad.device >= 0)
 	var cfg := ConfigFile.new()
 	if cfg.load(save_path) == OK:
 		var value = cfg.get_value("album", "pins", 0)
 		if typeof(value) == TYPE_INT and value >= 0 and value <= COMPLETE:
 			mask = value
 	refresh()
+
+
+func show_controls(gamepad: bool) -> void:
+	var guide := $Information/ControlsGuide
+	guide.visible = gamepad or DisplayServer.is_touchscreen_available()
+	$Information/KeyboardGuide.visible = not guide.visible
+	$Information/ControlsGuide/Gamepad.visible = gamepad
+	$Information/ControlsGuide/Touch.visible = not gamepad
 
 
 func refresh() -> void:
