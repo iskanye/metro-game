@@ -249,27 +249,28 @@ func _test_platform_edges() -> void:
 	for station: Node3D in game.get_node("Line/Stations").get_children():
 		var index := station.get_index()
 		var west := Route.point(1, station.position.x).z - station.position.z
+		var building: Node3D = station.get_node("Building")
+		var platforms := building.get_node("Platforms")
+		_check(Geometry.passages_fit(platforms, index), "stair openings at %s" % station.name)
+		_check(Geometry.hangers_fit(building), "sign hangers at %s" % station.name)
 		for section: Vector2 in Geometry.CEILINGS[index]:
 			_check(
-				Geometry.ceiling_fits(station.get_node("Building"), section),
+				Geometry.ceiling_fits(building, section),
 				"continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
 			)
 		var edges := [1.54, west - 1.54]
 		if Route.is_island(index):
 			edges = [1.54, -1.54, west + 1.54]
-			var arches := station.get_node("Building/Platforms").find_children(
-				"Vault*", "MeshInstance3D", true, false
-			)
+			var arches := platforms.find_children("Vault*", "MeshInstance3D", true, false)
 			_check(arches.size() == 15, "one continuous arch per column pair")
 			for arch: MeshInstance3D in arches:
 				var bounds := arch.transform * arch.get_aabb()
 				_check(absf(bounds.position.y - 4.79) < 0.001, "arch starts on capitals")
 				_check(absf(bounds.end.y - 7.0) < 0.001, "arch meets ceiling")
 		else:
-			var drain := station.get_node("Building/Platforms/Drain") as MeshInstance3D
+			var drain := platforms.get_node("Drain") as MeshInstance3D
 			_check(Geometry.drain_fits(drain, 60.0), "continuous station drain")
 		if index != Route.ORIGIN:
-			var building: Node3D = station.get_node("Building")
 			for z in [0.0, west]:
 				for side in [-1, 1]:
 					_check(

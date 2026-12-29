@@ -3107,7 +3107,7 @@ mesh = ExtResource("mesh27")
 material_override = SubResource("s11")
 
 [node name="Part1399" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 20)
+position = Vector3(-58.38, 4.76, 20)
 light_color = Color(1.0,0.8118,0.5216,1)
 light_energy = 2.55
 omni_range = 8
@@ -3117,7 +3117,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1400" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 29)
+position = Vector3(-58.38, 4.76, 29)
 light_color = Color(1.0,0.8118,0.5216,1)
 light_energy = 2.55
 omni_range = 8
@@ -3127,21 +3127,23 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1401" type="MeshInstance3D" parent="."]
-position = Vector3(-60, 6.15, 20)
+position = Vector3(-58.38, 6.15, 20)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh28")
 material_override = SubResource("s129")
 
 [node name="Part1406" instance=ExtResource("e8") parent="."]
-position = Vector3(-60, 4.322, 20)
+position = Vector3(-58.38, 4.322, 20)
 scale = Vector3(0.884, 0.884, 0.884)
 
 [node name="Part1407" type="MeshInstance3D" parent="."]
-position = Vector3(-60, 6.15, 29)
+position = Vector3(-58.38, 6.15, 29)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh28")
 material_override = SubResource("s129")
 
 [node name="Part1412" instance=ExtResource("e8") parent="."]
-position = Vector3(-60, 4.322, 29)
+position = Vector3(-58.38, 4.322, 29)
 scale = Vector3(0.884, 0.884, 0.884)
 
 [node name="Part1415" instance=ExtResource("e6") parent="."]
@@ -4867,7 +4869,7 @@ mesh = ExtResource("mesh27")
 material_override = SubResource("s11")
 
 [node name="Part2059" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 20)
+position = Vector3(58.38, 4.76, 20)
 light_color = Color(1.0,0.8118,0.5216,1)
 light_energy = 2.55
 omni_range = 8
@@ -4877,7 +4879,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part2060" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 29)
+position = Vector3(58.38, 4.76, 29)
 light_color = Color(1.0,0.8118,0.5216,1)
 light_energy = 2.55
 omni_range = 8
@@ -4887,21 +4889,23 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part2061" type="MeshInstance3D" parent="."]
-position = Vector3(60, 6.15, 20)
+position = Vector3(58.38, 6.15, 20)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh28")
 material_override = SubResource("s129")
 
 [node name="Part2066" instance=ExtResource("e8") parent="."]
-position = Vector3(60, 4.322, 20)
+position = Vector3(58.38, 4.322, 20)
 scale = Vector3(0.884, 0.884, 0.884)
 
 [node name="Part2067" type="MeshInstance3D" parent="."]
-position = Vector3(60, 6.15, 29)
+position = Vector3(58.38, 6.15, 29)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh28")
 material_override = SubResource("s129")
 
 [node name="Part2072" instance=ExtResource("e8") parent="."]
-position = Vector3(60, 4.322, 29)
+position = Vector3(58.38, 4.322, 29)
 scale = Vector3(0.884, 0.884, 0.884)
 
 [node name="Part2075" instance=ExtResource("e6") parent="."]

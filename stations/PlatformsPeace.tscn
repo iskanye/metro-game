@@ -2123,10 +2123,10 @@ metadata/line = 1
 scale = Vector3(1.72, 1.834, 1)
 
 [node name="Sign1186" type="Node3D" parent="."]
-position = Vector3(-49, 2.704, 4.22)
+position = Vector3(-52, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign1186" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 5.176, 1)
+scale = Vector3(1.02, 4.84, 1)
 
 [node name="Part1190" type="Label3D" parent="Sign1186"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2137,11 +2137,11 @@ modulate = Color(1.0,0.9451,0.8078,1)
 text = "Переход   →"
 
 [node name="Sign1190" type="Node3D" parent="."]
-position = Vector3(-49, 2.704, -9.18)
+position = Vector3(-49.5, 2.704, -9.18)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign1190" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 4.396, 1)
+scale = Vector3(1.02, 4.306, 1)
 
 [node name="Part1194" type="Label3D" parent="Sign1190"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2152,10 +2152,10 @@ modulate = Color(1.0,0.9451,0.8078,1)
 text = "←   Переход"
 
 [node name="Sign1194" type="Node3D" parent="."]
-position = Vector3(49, 2.704, 4.22)
+position = Vector3(52, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign1194" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 5.176, 1)
+scale = Vector3(1.02, 4.84, 1)
 
 [node name="Part1198" type="Label3D" parent="Sign1194"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2166,11 +2166,11 @@ modulate = Color(1.0,0.9451,0.8078,1)
 text = "←   Переход"
 
 [node name="Sign1198" type="Node3D" parent="."]
-position = Vector3(49, 2.704, -9.18)
+position = Vector3(49.5, 2.704, -9.18)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign1198" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 4.396, 1)
+scale = Vector3(1.02, 4.306, 1)
 
 [node name="Part1202" type="Label3D" parent="Sign1198"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2184,7 +2184,7 @@ text = "Переход   →"
 position = Vector3(-17, 2.73, 2.8)
 
 [node name="Hangers" parent="Sign1202" instance=ExtResource("hangers")]
-scale = Vector3(1.94, 5.15, 1)
+scale = Vector3(1.94, 4.995, 1)
 
 [node name="Part1206" type="Label3D" parent="Sign1202"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2198,7 +2198,7 @@ text = "К поездам   •   Через переход"
 position = Vector3(17, 2.73, 2.8)
 
 [node name="Hangers" parent="Sign1206" instance=ExtResource("hangers")]
-scale = Vector3(1.94, 5.15, 1)
+scale = Vector3(1.94, 4.995, 1)
 
 [node name="Part1210" type="Label3D" parent="Sign1206"]
 position = Vector3(0.04, 0.007, 0.046)

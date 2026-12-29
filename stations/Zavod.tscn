@@ -2784,7 +2784,7 @@ mesh = ExtResource("mesh31")
 material_override = SubResource("s5")
 
 [node name="Part1431" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 20)
+position = Vector3(-58.38, 4.76, 20)
 light_color = Color(1.0,0.6784,0.4,1)
 light_energy = 2.55
 omni_range = 8
@@ -2794,7 +2794,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1432" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 29)
+position = Vector3(-58.38, 4.76, 29)
 light_color = Color(1.0,0.6784,0.4,1)
 light_energy = 2.55
 omni_range = 8
@@ -2818,11 +2818,6 @@ shape = SubResource("s144")
 position = Vector3(-60, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault1" type="MeshInstance3D" parent="."]
-position = Vector3(-60, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1464" type="StaticBody3D" parent="."]
 position = Vector3(-60, 2, 24.52)
@@ -2876,11 +2871,6 @@ position = Vector3(-54, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault3" type="MeshInstance3D" parent="."]
-position = Vector3(-54, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1503" type="StaticBody3D" parent="."]
 position = Vector3(-54, 2, 24.52)
 
@@ -2932,11 +2922,6 @@ shape = SubResource("s144")
 position = Vector3(-48, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault5" type="MeshInstance3D" parent="."]
-position = Vector3(-48, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1542" type="StaticBody3D" parent="."]
 position = Vector3(-48, 2, 24.52)
@@ -2990,11 +2975,6 @@ position = Vector3(-42, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault7" type="MeshInstance3D" parent="."]
-position = Vector3(-42, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1581" type="StaticBody3D" parent="."]
 position = Vector3(-42, 2, 24.52)
 
@@ -3046,11 +3026,6 @@ shape = SubResource("s144")
 position = Vector3(-36, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault9" type="MeshInstance3D" parent="."]
-position = Vector3(-36, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1620" type="StaticBody3D" parent="."]
 position = Vector3(-36, 2, 24.52)
@@ -3104,11 +3079,6 @@ position = Vector3(-30, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault11" type="MeshInstance3D" parent="."]
-position = Vector3(-30, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1659" type="StaticBody3D" parent="."]
 position = Vector3(-30, 2, 24.52)
 
@@ -3160,11 +3130,6 @@ shape = SubResource("s144")
 position = Vector3(-24, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault13" type="MeshInstance3D" parent="."]
-position = Vector3(-24, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1698" type="StaticBody3D" parent="."]
 position = Vector3(-24, 2, 24.52)
@@ -3218,11 +3183,6 @@ position = Vector3(-18, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault15" type="MeshInstance3D" parent="."]
-position = Vector3(-18, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1737" type="StaticBody3D" parent="."]
 position = Vector3(-18, 2, 24.52)
 
@@ -3274,11 +3234,6 @@ shape = SubResource("s144")
 position = Vector3(-12, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault17" type="MeshInstance3D" parent="."]
-position = Vector3(-12, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1776" type="StaticBody3D" parent="."]
 position = Vector3(-12, 2, 24.52)
@@ -3332,11 +3287,6 @@ position = Vector3(-6, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault19" type="MeshInstance3D" parent="."]
-position = Vector3(-6, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1815" type="StaticBody3D" parent="."]
 position = Vector3(-6, 2, 24.52)
 
@@ -3388,11 +3338,6 @@ shape = SubResource("s144")
 position = Vector3(0, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault21" type="MeshInstance3D" parent="."]
-position = Vector3(0, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1854" type="StaticBody3D" parent="."]
 position = Vector3(0, 2, 24.52)
@@ -3446,11 +3391,6 @@ position = Vector3(6, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault23" type="MeshInstance3D" parent="."]
-position = Vector3(6, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1893" type="StaticBody3D" parent="."]
 position = Vector3(6, 2, 24.52)
 
@@ -3502,11 +3442,6 @@ shape = SubResource("s144")
 position = Vector3(12, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault25" type="MeshInstance3D" parent="."]
-position = Vector3(12, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part1932" type="StaticBody3D" parent="."]
 position = Vector3(12, 2, 24.52)
@@ -3560,11 +3495,6 @@ position = Vector3(18, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault27" type="MeshInstance3D" parent="."]
-position = Vector3(18, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part1971" type="StaticBody3D" parent="."]
 position = Vector3(18, 2, 24.52)
 
@@ -3616,11 +3546,6 @@ shape = SubResource("s144")
 position = Vector3(24, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault29" type="MeshInstance3D" parent="."]
-position = Vector3(24, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part2010" type="StaticBody3D" parent="."]
 position = Vector3(24, 2, 24.52)
@@ -3674,11 +3599,6 @@ position = Vector3(30, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault31" type="MeshInstance3D" parent="."]
-position = Vector3(30, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part2049" type="StaticBody3D" parent="."]
 position = Vector3(30, 2, 24.52)
 
@@ -3730,11 +3650,6 @@ shape = SubResource("s144")
 position = Vector3(36, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault33" type="MeshInstance3D" parent="."]
-position = Vector3(36, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part2088" type="StaticBody3D" parent="."]
 position = Vector3(36, 2, 24.52)
@@ -3788,11 +3703,6 @@ position = Vector3(42, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault35" type="MeshInstance3D" parent="."]
-position = Vector3(42, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part2127" type="StaticBody3D" parent="."]
 position = Vector3(42, 2, 24.52)
 
@@ -3844,11 +3754,6 @@ shape = SubResource("s144")
 position = Vector3(48, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault37" type="MeshInstance3D" parent="."]
-position = Vector3(48, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part2166" type="StaticBody3D" parent="."]
 position = Vector3(48, 2, 24.52)
@@ -3902,11 +3807,6 @@ position = Vector3(54, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
 
-[node name="HallVault39" type="MeshInstance3D" parent="."]
-position = Vector3(54, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
-
 [node name="Part2205" type="StaticBody3D" parent="."]
 position = Vector3(54, 2, 24.52)
 
@@ -3924,7 +3824,7 @@ mesh = ExtResource("mesh31")
 material_override = SubResource("s5")
 
 [node name="Part2211" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 20)
+position = Vector3(58.38, 4.76, 20)
 light_color = Color(1.0,0.6784,0.4,1)
 light_energy = 2.55
 omni_range = 8
@@ -3934,7 +3834,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part2212" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 29)
+position = Vector3(58.38, 4.76, 29)
 light_color = Color(1.0,0.6784,0.4,1)
 light_energy = 2.55
 omni_range = 8
@@ -3958,11 +3858,6 @@ shape = SubResource("s144")
 position = Vector3(60, 0.023, 15.52)
 mesh = ExtResource("mesh32")
 material_override = SubResource("s22")
-
-[node name="HallVault41" type="MeshInstance3D" parent="."]
-position = Vector3(60, 4.491995, 29)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s5")
 
 [node name="Part2244" type="StaticBody3D" parent="."]
 position = Vector3(60, 2, 24.52)
@@ -4691,6 +4586,7 @@ surface_material_override/1 = SubResource("Lit")
 
 [node name="Architecture61" type="MeshInstance3D" parent="."]
 position = Vector3(60, 4.397, 27.507)
+scale = Vector3(-1, 1, 1)
 mesh = ExtResource("mesh89")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")

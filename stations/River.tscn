@@ -67,7 +67,7 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade44.res" id="mesh19"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade59.res" id="mesh20"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade75.res" id="mesh21"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteBeam78.res" id="mesh22"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/RiverHallRoof.res" id="mesh22"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade80.res" id="mesh23"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePanel81.res" id="mesh24"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade100.res" id="mesh25"]
@@ -3268,7 +3268,7 @@ mesh = ExtResource("mesh30")
 material_override = SubResource("s5")
 
 [node name="Part1437" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 20)
+position = Vector3(-58.38, 4.76, 20)
 light_color = Color(1.0,0.6706,0.349,1)
 light_energy = 2.55
 omni_range = 8
@@ -3278,7 +3278,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1438" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 29)
+position = Vector3(-58.38, 4.76, 29)
 light_color = Color(1.0,0.6706,0.349,1)
 light_energy = 2.55
 omni_range = 8
@@ -4728,7 +4728,7 @@ mesh = ExtResource("mesh30")
 material_override = SubResource("s5")
 
 [node name="Part1857" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 20)
+position = Vector3(58.38, 4.76, 20)
 light_color = Color(1.0,0.6706,0.349,1)
 light_energy = 2.55
 omni_range = 8
@@ -4738,7 +4738,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1858" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 29)
+position = Vector3(58.38, 4.76, 29)
 light_color = Color(1.0,0.6706,0.349,1)
 light_energy = 2.55
 omni_range = 8
@@ -5755,6 +5755,7 @@ surface_material_override/1 = SubResource("Lit")
 
 [node name="Architecture109" type="MeshInstance3D" parent="."]
 position = Vector3(60, 3.321, 27.38)
+scale = Vector3(-1, 1, 1)
 mesh = ExtResource("mesh117")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")

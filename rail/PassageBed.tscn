@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="bed"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/PassageDeck.res" id="deck"]
+
+[node name="PassageBed" instance=ExtResource("bed")]
+
+[node name="Deck" parent="Segment1" index="0"]
+mesh = ExtResource("deck")
+
+[node name="Deck" parent="Segment4" index="0"]
+mesh = ExtResource("deck")
+
+[editable path="Segment1"]
+[editable path="Segment4"]

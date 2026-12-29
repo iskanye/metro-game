@@ -2,7 +2,7 @@
 
 [ext_resource type="ArrayMesh" path="res://stations/meshes/TrackDrain120.res" id="Drain"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PoolPortals.res" id="Portals"]
-[ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="e0"]
+[ext_resource type="PackedScene" path="res://rail/PassageBed.tscn" id="e0"]
 [ext_resource type="Texture2D" path="res://surfaces/grey_tiles.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://art/tile.png" id="e2"]
 [ext_resource type="Texture2D" path="res://art/fresco3.png" id="e3"]
@@ -1168,7 +1168,7 @@ scale = Vector3(1.72, 1.274, 1)
 position = Vector3(-49, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign664" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 3.306, 1)
+scale = Vector3(1.02, 3.325, 1)
 
 [node name="Part668" type="Label3D" parent="Sign664"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -1197,7 +1197,7 @@ text = "←   Переход"
 position = Vector3(49, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign672" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 3.306, 1)
+scale = Vector3(1.02, 3.325, 1)
 
 [node name="Part676" type="Label3D" parent="Sign672"]
 position = Vector3(0.04, 0.007, 0.046)

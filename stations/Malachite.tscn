@@ -2645,7 +2645,7 @@ mesh = ExtResource("mesh29")
 material_override = SubResource("s7")
 
 [node name="Part1570" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 20)
+position = Vector3(-58.38, 4.76, 20)
 light_color = Color(1.0,0.902,0.7294,1)
 light_energy = 2.55
 omni_range = 8
@@ -2655,7 +2655,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1571" type="OmniLight3D" parent="."]
-position = Vector3(-60, 4.76, 29)
+position = Vector3(-58.38, 4.76, 29)
 light_color = Color(1.0,0.902,0.7294,1)
 light_energy = 2.55
 omni_range = 8
@@ -2665,12 +2665,14 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1572" type="MeshInstance3D" parent="."]
-position = Vector3(-60, 5.82, 20)
+position = Vector3(-58.38, 5.82, 20)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh30")
 material_override = SubResource("s10")
 
 [node name="Part1577" type="MeshInstance3D" parent="."]
-position = Vector3(-60, 5.82, 29)
+position = Vector3(-58.38, 5.82, 29)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh30")
 material_override = SubResource("s10")
 
@@ -3345,7 +3347,7 @@ mesh = ExtResource("mesh29")
 material_override = SubResource("s7")
 
 [node name="Part1830" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 20)
+position = Vector3(58.38, 4.76, 20)
 light_color = Color(1.0,0.902,0.7294,1)
 light_energy = 2.55
 omni_range = 8
@@ -3355,7 +3357,7 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1831" type="OmniLight3D" parent="."]
-position = Vector3(60, 4.76, 29)
+position = Vector3(58.38, 4.76, 29)
 light_color = Color(1.0,0.902,0.7294,1)
 light_energy = 2.55
 omni_range = 8
@@ -3365,12 +3367,14 @@ distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
 [node name="Part1832" type="MeshInstance3D" parent="."]
-position = Vector3(60, 5.82, 20)
+position = Vector3(58.38, 5.82, 20)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh30")
 material_override = SubResource("s10")
 
 [node name="Part1837" type="MeshInstance3D" parent="."]
-position = Vector3(60, 5.82, 29)
+position = Vector3(58.38, 5.82, 29)
+scale = Vector3(0.459, 1, 1)
 mesh = ExtResource("mesh30")
 material_override = SubResource("s10")
 

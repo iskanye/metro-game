@@ -40,6 +40,54 @@ static func ceiling_fits(building: Node3D, section: Vector2) -> bool:
 	return not samples.has(0)
 
 
+static func passages_fit(platforms: Node3D, station: int) -> bool:
+	var parts := platforms.find_children("*", "MeshInstance3D", true, false)
+	var far := -3.70 if Route.is_island(station) else -8.16
+	for x in [-36.0, 36.0]:
+		for z in [far, 5.45]:
+			var along := Vector3.BACK * signf(z)
+			for offset in [-1.12, 0.0, 1.12]:
+				var lip := platforms.to_global(Vector3(x + offset, -1.27, z))
+				# The lintel closes the gap, and the track bed stays behind its face.
+				if not _intersects(parts, lip - along * 0.2, lip + along * 0.1):
+					return false
+				if _intersects(parts, lip + along * 0.11, lip + along * 0.5):
+					return false
+	return true
+
+
+static func hangers_fit(building: Node3D) -> bool:
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	var supports := building.get_node("Platforms").find_children("Hangers", "Node3D", true, false)
+	for support in supports:
+		if support.get_child_count() != 2:
+			return false
+		for rod: MeshInstance3D in support.get_children():
+			var tip := rod.to_global(Vector3.UP * rod.get_aabb().end.y)
+			var start := Vector3(tip.x, building.global_position.y + 3.5, tip.z)
+			# The rod reaches the ceiling without passing through a lamp along the way.
+			var below := tip - Vector3.UP * 0.03
+			if _intersects(parts, start, below, rod):
+				return false
+			if not _intersects(parts, below, tip + Vector3.UP * 0.003, rod):
+				return false
+	return not supports.is_empty()
+
+
+static func _intersects(parts: Array, a: Vector3, b: Vector3, skip: MeshInstance3D = null) -> bool:
+	for part: MeshInstance3D in parts:
+		if part == skip:
+			continue
+		var local := part.global_transform.affine_inverse()
+		var start := local * a
+		var end := local * b
+		if part.get_aabb().intersects_segment(start, end) == null:
+			continue
+		if _blocked(part.mesh.get_faces(), start, end):
+			return true
+	return false
+
+
 static func drain_fits(drain: MeshInstance3D, half_length: float) -> bool:
 	var bounds := drain.get_aabb()
 	if bounds.position.x != -half_length or bounds.end.x != half_length:
@@ -80,15 +128,11 @@ static func portal_fits(building: Node3D, z: float, side: int) -> bool:
 			if not _blocked(faces, edge + margin - depth, edge + margin + depth):
 				return false
 	# A separate end wall can mask a correctly shaped portal just above the railing.
-	var local := building.global_transform.affine_inverse()
-	for part: MeshInstance3D in building.find_children("*", "MeshInstance3D", true, false):
-		var pose := local * part.global_transform
-		for offset in [-1.6, 1.6]:
-			var p := center + Vector3(0, 2.92, offset)
-			if (pose * part.get_aabb()).intersects_segment(p - along, p + along) == null:
-				continue
-			if _blocked(pose * part.mesh.get_faces(), p - along, p + along):
-				return false
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	for offset in [-1.6, 1.6]:
+		var p := center + Vector3(0, 2.92, offset)
+		if _intersects(parts, building.to_global(p - along), building.to_global(p + along)):
+			return false
 	return true
 
 
