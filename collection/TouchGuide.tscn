@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+shading_mode = 0
+albedo_color = Color(0.973, 0.961, 0.922, 1)
+
+[sub_resource type="QuadMesh" id="Page"]
+material = SubResource("Paper")
+size = Vector2(1.773, 1.845)
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+shading_mode = 0
+albedo_color = Color(0.067, 0.153, 0.224, 1)
+
+[sub_resource type="QuadMesh" id="Band"]
+material = SubResource("Ink")
+size = Vector2(1.773, 0.23)
+
+[node name="TouchGuide" type="MeshInstance3D"]
+mesh = SubResource("Page")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.807, 0.002)
+mesh = SubResource("Band")
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(-0.8, 0.807, 0.004)
+pixel_size = 0.0016
+font_size = 68
+outline_size = 0
+horizontal_alignment = 0
+text = "Справочник пассажира"
+
+[node name="Actions" type="Label3D" parent="."]
+position = Vector3(-0.8, 0.09, 0.003)
+pixel_size = 0.0015
+font_size = 48
+line_spacing = 35
+outline_size = 0
+horizontal_alignment = 0
+modulate = Color(0.8, 0.165, 0.11, 1)
+text = "Движение\nБыстрый шаг\nОбзор\nПриближение\nСесть и встать\nЗначок, экспонат\nФонарь\nПауза"
+
+[node name="Gestures" type="Label3D" parent="."]
+position = Vector3(-0.12, 0.09, 0.003)
+pixel_size = 0.0015
+font_size = 48
+line_spacing = 35
+outline_size = 0
+horizontal_alignment = 0
+modulate = Color(0.067, 0.153, 0.224, 1)
+text = "Ведите пальцем слева\nСдвиньте палец дальше\nВедите пальцем справа\nУдерживайте справа\nКоснитесь слева\nКоснитесь справа\nПравый верхний угол\nЛевый верхний угол"
+
+[node name="Travel" type="Label3D" parent="."]
+position = Vector3(-0.8, -0.714, 0.003)
+pixel_size = 0.00135
+font_size = 44
+outline_size = 0
+horizontal_alignment = 0
+modulate = Color(0.2, 0.33, 0.41, 1)
+text = "Поезда отправляются автоматически.\nВремя ожидания смотрите на табло.\nСпуск на пути — у краёв платформы."

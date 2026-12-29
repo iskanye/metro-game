@@ -39,7 +39,9 @@ func update_view() -> void:
 		$Line/Bridge.visible = absf(here - $Line/Bridge.position.x) < 450
 
 
-func pause_game(value: bool) -> void:
+func toggle_pause() -> void:
+	var value := not get_tree().paused
+	walker.touch.reset()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = value
 
@@ -47,7 +49,7 @@ func pause_game(value: bool) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_ESCAPE:
-			pause_game(not get_tree().paused)
+			toggle_pause()
 			return
 		if get_tree().paused and event.physical_keycode == KEY_Q:
 			get_tree().quit()

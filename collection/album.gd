@@ -18,6 +18,9 @@ var retry_delay := 0.0
 
 
 func _ready() -> void:
+	var touchscreen := DisplayServer.is_touchscreen_available()
+	$Information/KeyboardGuide.visible = not touchscreen
+	$Information/TouchGuide.visible = touchscreen
 	var cfg := ConfigFile.new()
 	if cfg.load(save_path) == OK:
 		var value = cfg.get_value("album", "pins", 0)

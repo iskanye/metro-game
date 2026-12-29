@@ -27,6 +27,8 @@ func _run() -> void:
 	_test_lining()
 	_test_lighting()
 	_test_timetable()
+	await _test_touch_walk()
+	await _test_touch_actions()
 	await _test_trip()
 	await _test_bridge()
 	await _test_clearance()
@@ -90,6 +92,27 @@ func _key(code: Key, pressed: bool) -> void:
 func _tap(code: Key) -> void:
 	_key(code, true)
 	_key(code, false)
+
+
+func _touch(index: int, point: Vector2, pressed: bool, canceled := false) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = point * root.get_visible_rect().size
+	event.pressed = pressed
+	event.canceled = canceled
+	root.push_input(event, true)
+
+
+func _drag(index: int, point: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = index
+	event.position = point * root.get_visible_rect().size
+	root.push_input(event, true)
+
+
+func _touch_tap(point: Vector2) -> void:
+	_touch(0, point, true)
+	_touch(0, point, false)
 
 
 func _walk(code: Key, frames: int) -> void:
@@ -244,6 +267,79 @@ func _check_doors(train: Node, station: int, lane: int) -> void:
 		if destination in range(STATIONS):
 			expected = "stop%d%d" % [station, destination]
 		_check(train.printed == expected and train.paper.albedo_texture != null, "station map")
+
+
+func _test_touch_walk() -> void:
+	await _place(0, 4)
+	var start := player.position
+	_touch(3, Vector2(0.25, 0.75), true)
+	_drag(3, Vector2(0.25, 0.74))
+	await _frames(3)
+	_check(player.position.is_equal_approx(start), "touch dead zone")
+	_drag(3, Vector2(0.25, 0.66))
+	await _frames(6)
+	var pace := player.velocity.length()
+	_check(player.position.z < start.z and pace > 0 and pace < 3, "gentle touch walk")
+	_drag(3, Vector2(0.25, 0.4))
+	_touch(1, Vector2(0.55, 0.5), true)
+	_drag(1, Vector2(0.45, 0.42))
+	await _frames(4)
+	_check(player.rotation.y > 0.4 and player.eyes.rotation.x > 0.2, "look across centre")
+	_check(
+		player.velocity.x < 0 and is_equal_approx(player.velocity.length(), 4.8), "turn at speed"
+	)
+	_touch(1, Vector2(0.45, 0.42), false)
+	player.rotation.y = 0
+	player.eyes.rotation.x = 0
+	await _frames(38)
+	_check(player.riding == game.trains[0], "keep walking into train after look ends")
+	_touch(3, Vector2(0.25, 0.4), false, true)
+	await _frames(2)
+	_check(player.velocity.is_zero_approx(), "cancel stops walking")
+	_touch(2, Vector2(0.3, 0.5), true)
+	_drag(2, Vector2(0.6, 0.5))
+	_touch(4, Vector2(0.75, 0.5), true)
+	await _frames(40)
+	_check(player.eyes.fov == 32 and player.velocity.x > 4, "hold to zoom while moving")
+	player.touch.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await _frames(18)
+	_check(player.velocity.is_zero_approx() and player.eyes.fov == 73, "focus loss clears touches")
+	_touch_tap(Vector2(0.25, 0.55))
+	_check(player.seated, "touch seat in carriage")
+	_touch_tap(Vector2(0.25, 0.55))
+	_check(not player.seated, "touch stand")
+
+
+func _test_touch_actions() -> void:
+	await _place(0, 4)
+	var torch := player.get_node("Eyes/Torch")
+	var light := Vector2(0.9, 0.1)
+	var corner := Vector2(0.1, 0.1)
+	_touch(0, light, true)
+	_touch(0, light, false, true)
+	_check(not torch.visible, "cancel is not a tap")
+	_touch_tap(light)
+	_check(torch.visible, "touch flashlight")
+	_touch(2, Vector2(0.75, 0.5), true)
+	_touch_tap(corner)
+	var frozen: float = game.clock
+	_touch_tap(light)
+	_touch(2, Vector2(0.75, 0.5), false)
+	_touch(3, Vector2(0.3, 0.7), true)
+	_drag(3, Vector2(0.3, 0.4))
+	await _frames(4)
+	_check(paused and game.clock == frozen and torch.visible, "touch pause blocks actions")
+	_touch(3, Vector2(0.3, 0.4), false)
+	_touch_tap(corner)
+	await _frames(3)
+	_check(not paused and game.clock > frozen and player.velocity.is_zero_approx(), "touch resume")
+	_touch_tap(light)
+	_touch(1, Vector2(0.3, 0.7), true)
+	_drag(1, Vector2(0.3, 0.4))
+	_tap(KEY_ESCAPE)
+	_tap(KEY_ESCAPE)
+	await _frames(3)
+	_check(player.velocity.is_zero_approx(), "keyboard pause clears touch walk")
 
 
 func _test_trip() -> void:
@@ -444,7 +540,15 @@ func _test_album() -> void:
 		player.rotation.y = PI if side < 0 else 0
 		player.eyes.rotation.x = -0.19
 		await _frames(4)
-		_tap(KEY_E)
+		if i == 0:
+			var point := Vector2(0.75, 0.5)
+			_touch(0, point, true)
+			await _frames(40)
+			_touch(0, point, false)
+			_check(not album.has_pin(i), "zoom release does not collect")
+			_touch_tap(point)
+		else:
+			_tap(KEY_E)
 		_check(album.has_pin(i), "badge %d" % i)
 		if i % 3 == 2:
 			_tap(KEY_E)
