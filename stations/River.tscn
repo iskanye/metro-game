@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" path="res://art/house2.png" id="e18"]
 [ext_resource type="Texture2D" path="res://surfaces/brick_wall_02.jpg" id="e19"]
 [ext_resource type="PackedScene" path="res://models/Pylon.glb" id="e20"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/RiverFascia.res" id="canopy_edge"]
 [ext_resource type="PackedScene" path="res://models/Butterfly.glb" id="e21"]
 [ext_resource type="Texture2D" path="res://art/warning.png" id="e22"]
 [ext_resource type="Texture2D" path="res://art/date2.png" id="e23"]
@@ -1447,6 +1448,15 @@ material_override = SubResource("s66")
 position = Vector3(7, -4.74, -53)
 scale = Vector3(1, 1, 1)
 
+[node name="WestFascia" type="MeshInstance3D" parent="."]
+position = Vector3(-60, 0, 0)
+layers = 3
+mesh = ExtResource("canopy_edge")
+material_override = SubResource("Paint")
+
+[node name="CanopyWest" groups=["sunlit"] instance=ExtResource("e21") parent="."]
+position = Vector3(-56, 0, 8.8)
+
 [node name="Part480" groups=["sunlit"] instance=ExtResource("e21") parent="."]
 position = Vector3(-48, 0, 8.8)
 scale = Vector3(1, 1, 1)
@@ -1498,6 +1508,15 @@ scale = Vector3(1, 1, 1)
 [node name="Part492" groups=["sunlit"] instance=ExtResource("e21") parent="."]
 position = Vector3(48, 0, 8.8)
 scale = Vector3(1, 1, 1)
+
+[node name="CanopyEast" groups=["sunlit"] instance=ExtResource("e21") parent="."]
+position = Vector3(56, 0, 8.8)
+
+[node name="EastFascia" type="MeshInstance3D" parent="."]
+position = Vector3(60, 0, 0)
+layers = 3
+mesh = ExtResource("canopy_edge")
+material_override = SubResource("Paint")
 
 [node name="Part580" type="MeshInstance3D" parent="."]
 position = Vector3(-56, 0.023, 8.8)

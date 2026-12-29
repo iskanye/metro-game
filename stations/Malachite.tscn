@@ -48,7 +48,7 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachitePlatformSlab2.res" id="mesh3"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade11.res" id="mesh4"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade12.res" id="mesh5"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteBeam18.res" id="mesh6"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteCeiling.res" id="mesh6"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteShade23.res" id="mesh7"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade44.res" id="mesh8"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/MalachiteFacade59.res" id="mesh9"]
@@ -526,8 +526,7 @@ position = Vector3(60, 6.42, -0.75)
 mesh = ExtResource("mesh5")
 material_override = SubResource("s10")
 
-[node name="Part111" type="MeshInstance3D" parent="."]
-position = Vector3(0, 7.95, 6)
+[node name="TrackCeiling" type="MeshInstance3D" parent="."]
 mesh = ExtResource("mesh6")
 material_override = SubResource("s17")
 

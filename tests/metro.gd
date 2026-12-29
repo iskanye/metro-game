@@ -249,6 +249,11 @@ func _test_platform_edges() -> void:
 	for station: Node3D in game.get_node("Line/Stations").get_children():
 		var index := station.get_index()
 		var west := Route.point(1, station.position.x).z - station.position.z
+		for section: Vector2 in Geometry.CEILINGS[index]:
+			_check(
+				Geometry.ceiling_fits(station.get_node("Building"), section),
+				"continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
+			)
 		var edges := [1.54, west - 1.54]
 		if Route.is_island(index):
 			edges = [1.54, -1.54, west + 1.54]

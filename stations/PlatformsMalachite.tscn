@@ -26,9 +26,8 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachitePlatformSlab46.res" id="mesh10"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachitePanel49.res" id="mesh11"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteShade66.res" id="mesh12"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteBeam74.res" id="mesh13"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/IslandCeiling.res" id="mesh13"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteFacade76.res" id="mesh14"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteBeam80.res" id="mesh15"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachitePlatform0.res" id="mesh16"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachitePlatform1.res" id="mesh17"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteAssembly2.res" id="mesh18"]
@@ -118,13 +117,6 @@ albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e8")
 shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="s79"]
-albedo_color = Color(0.7882,0.7255,0.5961,1)
-roughness = 0.77
-albedo_texture = ExtResource("e6")
-uv1_triplanar = true
-uv1_scale = Vector3(0.15, 0.15, 0.15)
 
 [sub_resource type="StandardMaterial3D" id="Brass"]
 albedo_color = Color(0.407, 0.293, 0.167, 1)
@@ -1679,13 +1671,7 @@ position = Vector3(56, 5.92222, -9.16998)
 mesh = ExtResource("mesh0")
 material_override = SubResource("s19")
 
-[node name="Part1127" type="MeshInstance3D" parent="."]
-position = Vector3(0, 4.98, -3.38)
-mesh = ExtResource("mesh13")
-material_override = SubResource("s73")
-
-[node name="Part1128" type="MeshInstance3D" parent="."]
-position = Vector3(0, 4.98, -14.95)
+[node name="IslandCeiling" type="MeshInstance3D" parent="."]
 mesh = ExtResource("mesh13")
 material_override = SubResource("s73")
 
@@ -1909,11 +1895,6 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="Part1174" type="MeshInstance3D" parent="."]
-position = Vector3(0, 7.21, -10.98)
-mesh = ExtResource("mesh15")
-material_override = SubResource("s79")
-
 [node name="Display1174" parent="." instance=ExtResource("board")]
 position = Vector3(-20, 2.966, -3.87)
 metadata/stop = 1
@@ -1966,7 +1947,7 @@ scale = Vector3(1.72, 1.834, 1)
 position = Vector3(-49, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign1246" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 5.176, 1)
+scale = Vector3(1.02, 3.595, 1)
 
 [node name="Part1250" type="Label3D" parent="Sign1246"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -1995,7 +1976,7 @@ text = "←   Переход"
 position = Vector3(49, 2.704, 4.22)
 
 [node name="Hangers" parent="Sign1254" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 5.176, 1)
+scale = Vector3(1.02, 3.595, 1)
 
 [node name="Part1258" type="Label3D" parent="Sign1254"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2024,7 +2005,7 @@ text = "Переход   →"
 position = Vector3(-17, 2.73, 2.8)
 
 [node name="Hangers" parent="Sign1262" instance=ExtResource("hangers")]
-scale = Vector3(1.94, 5.15, 1)
+scale = Vector3(1.94, 3.569, 1)
 
 [node name="Part1266" type="Label3D" parent="Sign1262"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2038,7 +2019,7 @@ text = "К поездам   •   Через переход"
 position = Vector3(17, 2.73, 2.8)
 
 [node name="Hangers" parent="Sign1266" instance=ExtResource("hangers")]
-scale = Vector3(1.94, 5.15, 1)
+scale = Vector3(1.94, 3.569, 1)
 
 [node name="Part1270" type="Label3D" parent="Sign1266"]
 position = Vector3(0.04, 0.007, 0.046)
