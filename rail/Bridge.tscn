@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://ambience/meshes/DistantBanks.res" id="Horizon"]
 [ext_resource type="Texture2D" path="res://art/dusk.jpg" id="sky"]
 [ext_resource type="Shader" path="res://rail/river.gdshader" id="water"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="concrete"]
@@ -422,3 +423,8 @@ position = Vector3(0, 3.342, -2.873)
 mesh = ExtResource("mesh13")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="Horizon" type="MeshInstance3D" parent="Banks"]
+cast_shadow = 0
+mesh = ExtResource("Horizon")
+material_override = SubResource("Lit")

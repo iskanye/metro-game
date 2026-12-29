@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://stations/meshes/TrackDrain120.res" id="Drain"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/WireSupports.res" id="WireSupports"]
 [ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="e0"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_tiles_02.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e2"]
@@ -1527,3 +1529,14 @@ position = Vector3(-0.868, 0, 0.021)
 mesh = ExtResource("mesh35")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="Drain" type="MeshInstance3D" parent="."]
+layers = 3
+position = Vector3(0, 0, -3.1)
+mesh = ExtResource("Drain")
+material_override = SubResource("Paint")
+
+[node name="WireSupports" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = ExtResource("WireSupports")
+material_override = SubResource("Paint")

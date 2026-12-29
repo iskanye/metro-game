@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://rail/meshes/PortalGrove.res" id="Grove"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="concrete"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/PortalHeadwall.res" id="mesh0"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/PortalFooting.res" id="mesh1"]
@@ -90,3 +91,8 @@ position = Vector3(4.033, 0.863, 0)
 mesh = ExtResource("mesh7")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="Grove" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("Grove")
+material_override = SubResource("Lit")

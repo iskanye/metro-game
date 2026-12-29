@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://ambience/meshes/WestDistrict.res" id="District"]
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="viaduct"]
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://art/house3.png" id="e2"]
@@ -77,6 +78,12 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 roughness = 0.77
+
+[sub_resource type="StandardMaterial3D" id="Lit"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.77
+shading_mode = 0
 
 [node name="Section" instance=ExtResource("viaduct")]
 
@@ -283,3 +290,9 @@ mesh = ExtResource("mesh11")
 surface_material_override/0 = SubResource("s24")
 surface_material_override/1 = SubResource("s12")
 surface_material_override/2 = SubResource("s14")
+
+[node name="District" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+rotation = Vector3(0, 3.14159265, 0)
+mesh = ExtResource("District")
+material_override = SubResource("Lit")

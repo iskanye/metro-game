@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://ambience/meshes/EastDistrict.res" id="District"]
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="viaduct"]
 [ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://art/house5.png" id="e2"]
@@ -429,3 +430,9 @@ surface_material_override/1 = SubResource("Lit")
 position = Vector3(15, -2, 28)
 mesh = ExtResource("mesh16")
 surface_material_override/0 = SubResource("s41")
+
+[node name="District" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+rotation = Vector3(0, 3.14159265, 0)
+mesh = ExtResource("District")
+material_override = SubResource("Lit")

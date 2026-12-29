@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://rail/meshes/TrackDrain20.res" id="Drain"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/Railing20Railing0.res" id="mesh0"]
 
 [sub_resource type="StandardMaterial3D" id="Paint"]
@@ -20,3 +21,8 @@ position = Vector3(-4.5, 1.252, 2.117)
 mesh = ExtResource("mesh0")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="Drain" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -3.1)
+mesh = ExtResource("Drain")
+material_override = SubResource("Paint")

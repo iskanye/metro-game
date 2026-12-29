@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://stations/meshes/IslandPortals.res" id="Portals"]
 [ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="e0"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_tiles_02.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://surfaces/brick_wall_02.jpg" id="e2"]
@@ -2500,5 +2501,10 @@ surface_material_override/1 = SubResource("Lit")
 [node name="Assembly39" type="MeshInstance3D" parent="Sign1176"]
 position = Vector3(-1.167, 0, 0.021)
 mesh = ExtResource("mesh40")
+surface_material_override/0 = SubResource("Paint")
+surface_material_override/1 = SubResource("Lit")
+
+[node name="Portals" type="MeshInstance3D" parent="."]
+mesh = ExtResource("Portals")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")

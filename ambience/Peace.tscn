@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://ambience/meshes/BoulevardHorizon.res" id="Boulevard"]
 [ext_resource type="Script" path="res://ambience/evening.gd" id="e0"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Boulevard.ogg" id="e1"]
 [ext_resource type="Shader" path="res://ambience/halo.gdshader" id="e2"]
@@ -397,3 +398,8 @@ position = Vector3(0, 11.423, -4.605)
 mesh = ExtResource("mesh12")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="Boulevard" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("Boulevard")
+material_override = SubResource("Lit")

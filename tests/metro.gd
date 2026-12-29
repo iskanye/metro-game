@@ -3,6 +3,7 @@ extends SceneTree
 
 const Route := preload("res://rail/line.gd")
 const Walker := preload("res://player/walker.gd")
+const Geometry := preload("res://tests/track_geometry.gd")
 const STATIONS := 5
 const ISLANDS := [0, 1, 4]
 const SPACING := 2520.0
@@ -224,6 +225,12 @@ func _test_alignment() -> void:
 		for lane in 2:
 			var track := stretch.get_node("East" if lane == 0 else "West") as Node3D
 			for section in track.get_children():
+				if section.is_in_group("viaduct"):
+					for bay in section.get_node("Trim").get_children():
+						var drain: MeshInstance3D = bay.get_node("Drain")
+						_check(drain.visible == (lane == 0), "single drain between tracks")
+						if drain.visible:
+							_check(Geometry.drain_fits(drain, 10.0), "continuous viaduct drain")
 				for segment: Node3D in section.get_node("Track").get_children():
 					count += 1
 					var rails: Vector3 = (
@@ -253,6 +260,14 @@ func _test_platform_edges() -> void:
 				var bounds := arch.transform * arch.get_aabb()
 				_check(absf(bounds.position.y - 4.79) < 0.001, "arch starts on capitals")
 				_check(absf(bounds.end.y - 7.0) < 0.001, "arch meets ceiling")
+		else:
+			var drain := station.get_node("Building/Platforms/Drain") as MeshInstance3D
+			_check(Geometry.drain_fits(drain, 60.0), "continuous station drain")
+		if index != Route.ORIGIN:
+			var portals: MeshInstance3D = station.get_node("Building/Platforms/Portals")
+			for z in [0.0, west]:
+				for side in [-1, 1]:
+					_check(Geometry.portal_fits(portals, z, side), "sealed portal and open bore")
 		for z in edges:
 			_check_platform_joints(station, z)
 
