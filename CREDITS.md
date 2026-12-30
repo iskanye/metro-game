@@ -16,20 +16,51 @@
 
 ## Текстуры
 
-Карты исходного цвета в каталоге `surfaces` получены с [Poly Haven](https://polyhaven.com/license) под CC0. Для стилизации в Godot использованы тонировка, масштабирование и проекция текстур на поверхности.
+В каталоге `surfaces` лежат текстуры по лицензии [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Для стен, полов и оборудования служебных помещений использованы карты цвета, нормалей OpenGL и шероховатости в разрешении 1K. Масштаб, развёртка и тонировка заданы в Blender.
+
+### [Poly Haven](https://polyhaven.com/license)
 
 - [asphalt_02](https://polyhaven.com/a/asphalt_02) — Rob Tuytel
 - [blue_floor_tiles_01](https://polyhaven.com/a/blue_floor_tiles_01) — Rob Tuytel
+- [blue_metal_plate](https://polyhaven.com/a/blue_metal_plate) — Rob Tuytel
+- [box_profile_metal_sheet](https://polyhaven.com/a/box_profile_metal_sheet) — Amal Kumar
 - [brick_wall_02](https://polyhaven.com/a/brick_wall_02) — Dimitrios Savva
+- [concrete_floor_painted](https://polyhaven.com/a/concrete_floor_painted) — Rob Tuytel
 - [concrete_floor_worn_001](https://polyhaven.com/a/concrete_floor_worn_001) — Dimitrios Savva, Rico Cilliers
+- [concrete_panels](https://polyhaven.com/a/concrete_panels) — Amal Kumar
 - [concrete_tiles_02](https://polyhaven.com/a/concrete_tiles_02) — Charlotte Baglioni
+- [dirty_carpet](https://polyhaven.com/a/dirty_carpet) — Rohit Seervi
+- [factory_brick](https://polyhaven.com/a/factory_brick) — Rob Tuytel
+- [green_metal_rust](https://polyhaven.com/a/green_metal_rust) — Rob Tuytel
 - [grey_tiles](https://polyhaven.com/a/grey_tiles) — Amal Kumar
+- [leather_red_02](https://polyhaven.com/a/leather_red_02) — Rob Tuytel
+- [long_white_tiles](https://polyhaven.com/a/long_white_tiles) — Jenelle van Heerden, Sergej Majboroda
 - [marble_01](https://polyhaven.com/a/marble_01) — Rob Tuytel
+- [marble_rock_02](https://polyhaven.com/a/marble_rock_02) — Amal Kumar
 - [marble_tiles](https://polyhaven.com/a/marble_tiles) — Charlotte Baglioni
+- [metal_plate](https://polyhaven.com/a/metal_plate) — Rob Tuytel
+- [metal_plate_02](https://polyhaven.com/a/metal_plate_02) — Rob Tuytel
 - [plastered_wall_02](https://polyhaven.com/a/plastered_wall_02) — Charlotte Baglioni
+- [plywood](https://polyhaven.com/a/plywood) — Rob Tuytel
+- [quarry_wall](https://polyhaven.com/a/quarry_wall) — Dimitrios Savva
+- [rusty_metal_04](https://polyhaven.com/a/rusty_metal_04) — Amal Kumar
 - [rusty_painted_metal](https://polyhaven.com/a/rusty_painted_metal) — Amal Kumar
+- [slate_floor_02](https://polyhaven.com/a/slate_floor_02) — Dimitrios Savva
+- [square_tiled_wall](https://polyhaven.com/a/square_tiled_wall) — Charlotte Baglioni
 - [terrazzo_tiles](https://polyhaven.com/a/terrazzo_tiles) — Amal Kumar
+- [wood_floor_worn](https://polyhaven.com/a/wood_floor_worn) — Dimitrios Savva
 - [wood_table_worn](https://polyhaven.com/a/wood_table_worn) — Dimitrios Savva, Rico Cilliers
+- [wooden_panels](https://polyhaven.com/a/wooden_panels) — Dimitrios Savva
+
+### ambientCG
+
+Материалы Леннарта Демеса используются по [лицензии CC0](https://docs.ambientcg.com/license/).
+
+- [Metal009](https://ambientcg.com/view?id=Metal009) — шлифованная сталь
+- [Metal051B](https://ambientcg.com/view?id=Metal051B) — алюминий
+- [Metal057B](https://ambientcg.com/view?id=Metal057B) — медь
+- [MetalPlates001](https://ambientcg.com/view?id=MetalPlates001) — металлические панели с заклёпками
+- [Rubber001](https://ambientcg.com/view?id=Rubber001) — чёрная резина транспортёра
 
 ## Модели и сцены
 

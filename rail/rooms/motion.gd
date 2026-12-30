@@ -2,6 +2,7 @@ extends Node3D
 ## Interactive machinery. The illuminated button drives the moving part and
 ## the working light. A second press parks the equipment.
 
+@export var instrument: MeshInstance3D
 @export var angular_speed := Vector3.ZERO
 @export var stroke := Vector3.ZERO
 @export var cycle := 6.0
@@ -36,6 +37,8 @@ func set_running(value: bool) -> void:
 	active = value
 	elapsed = 0.0
 	part.transform = home
+	if instrument:
+		instrument.set_instance_shader_parameter(&"drive", Vector2.ZERO)
 	if pinion:
 		pinion.rotation.z = 0
 	$TaskLight.visible = active
@@ -58,6 +61,8 @@ func _process(delta: float) -> void:
 		return
 	var travel := 0.5 - 0.5 * cos(TAU * elapsed / cycle)
 	part.position = home.origin + stroke * travel
+	if instrument:
+		instrument.set_instance_shader_parameter(&"drive", Vector2(elapsed, stroke.x * travel))
 	if not angular_speed.is_zero_approx():
 		part.basis = Basis.from_euler(angular_speed * elapsed) * home.basis
 	if pinion:

@@ -34,6 +34,20 @@ func _run() -> void:
 	var rooms := {}
 	for machine in get_nodes_in_group("machines"):
 		rooms[machine.get_node("Architecture").scene_file_path] = true
+		_check(Geometry.textured(machine), "room surfaces have UVs and relief")
+		var layout := machine.get_node("Architecture").scene_file_path.get_file()
+		if layout in ["BypassRoom.glb", "PostRoom.glb"]:
+			var panel := machine.get_node("Architecture").get_child(0) as MeshInstance3D
+			_check(machine.instrument == panel, "live instruments on the room mesh")
+			var shaders := []
+			for i in panel.mesh.get_surface_count():
+				var material := panel.get_active_material(i) as ShaderMaterial
+				if material:
+					shaders.append(material.shader.resource_path.get_file())
+			if layout == "BypassRoom.glb":
+				_check("dial.gdshader" in shaders and "sight.gdshader" in shaders, "water flow")
+			else:
+				_check("belt.gdshader" in shaders, "conveyor belt")
 	_check(rooms.size() == 17, "unique layouts for workshops and track branches")
 	await _test_tunnels()
 	await _test_album()
@@ -195,6 +209,8 @@ func _test_lining() -> void:
 			var middle := Route.point(0, x).lerp(Route.point(1, x), 0.5)
 			_check(portal.global_position.distance_to(middle) < 0.001, "portal between tracks")
 	_check(mouths == [Route.WEST_PORTAL, Route.EAST_PORTAL], "only two outdoor portals")
+	for chamber in stretches.find_children("Chamber", "Node3D", true, false):
+		_check(Geometry.chamber_fits(chamber), "no daylight at bore joint")
 
 
 func _test_lighting() -> void:
@@ -752,6 +768,7 @@ func _test_station(station: int) -> void:
 	await _walk(KEY_D, 286)
 	_check(player.position.x > x + 61.5, "service wing")
 	await _walk(KEY_D, 66)
+	_check((game.sky.ambient_light_energy < 0.1) == (station != Route.ORIGIN), "indoor workshop")
 	await _operate(-PI / 2)
 	if station == 4:
 		await _walk(KEY_D, 130)
@@ -762,28 +779,6 @@ func _test_station(station: int) -> void:
 		await _walk(KEY_A, 130)
 	await _walk(KEY_A, 344)
 	_check(player.local_x() < 60, "return from station workshop")
-
-
-func _operate(yaw: float) -> void:
-	player.rotation.y = yaw
-	player.eyes.rotation.x = -0.23
-	var machine
-	for candidate in get_nodes_in_group("machines"):
-		if candidate.button.global_position.distance_to(player.position) < 2.8:
-			machine = candidate
-			break
-	_check(machine != null, "reachable switch")
-	if machine != null:
-		_tap(KEY_E)
-		await _frames(18)
-		_check(machine.active and machine.sound.playing, "start machinery")
-		_check(machine.part.transform != machine.home, "moving mechanism")
-		if machine.projection:
-			_check(machine.projection.visible, "film on")
-		_tap(KEY_E)
-		_check(not machine.active and not machine.sound.playing, "park machinery")
-	player.rotation.y = 0.0
-	player.eyes.rotation.x = 0.0
 
 
 func _test_platform(station: int, lane: int) -> void:
@@ -933,7 +928,8 @@ func _tour_lobby(drive: Node3D, side: int) -> void:
 func _test_tunnels() -> void:
 	for x in [-3900, -1800, 1700, 3750]:
 		await _place(x, 0, 45, 0)
-		_check(not game.sun.visible and game.sky.ambient_light_energy < 0.05, "dark bore")
+		_check(not game.sun.visible and game.sky.ambient_light_energy < 0.01, "dark bore")
+		_check(game.sky.fog_light_energy < 0.02, "no bright fog in the tunnel")
 	await _place(2520, 4)
 	_check(game.sky.ambient_light_energy > 0.5, "station lighting restored")
 	await _place(-2830, 0, 45 - STATION_CYCLE, 0)

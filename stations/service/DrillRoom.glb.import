@@ -39,7 +39,40 @@ import_script/path="res://models/enamel.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Metal009": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/Metal009.tres",
+"use_external/path": "res://surfaces/Metal009.tres"
+},
+"Metal051B": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/Metal051B.tres",
+"use_external/path": "res://surfaces/Metal051B.tres"
+},
+"Metal057B": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/Metal057B.tres",
+"use_external/path": "res://surfaces/Metal057B.tres"
+},
+"MetalPlates001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/MetalPlates001.tres",
+"use_external/path": "res://surfaces/MetalPlates001.tres"
+},
+"quarry_wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/quarry_wall.tres",
+"use_external/path": "res://surfaces/quarry_wall.tres"
+},
+"slate_floor_02": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/slate_floor_02.tres",
+"use_external/path": "res://surfaces/slate_floor_02.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=0

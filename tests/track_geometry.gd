@@ -355,6 +355,41 @@ static func supports_fit(platforms: Node3D, index: int) -> bool:
 	return true
 
 
+static func textured(machine: Node3D) -> bool:
+	for part: MeshInstance3D in machine.find_children("*", "MeshInstance3D", true, false):
+		for i in part.mesh.get_surface_count():
+			var mat := part.get_active_material(i)
+			# Water, projections, the conveyor and instruments have custom shaders.
+			if mat is ShaderMaterial:
+				continue
+			if not mat is StandardMaterial3D:
+				return false
+			if mat.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED or mat.transparency:
+				continue
+			var flags: int = part.mesh.surface_get_format(i)
+			if not (flags & Mesh.ARRAY_FORMAT_TEX_UV and flags & Mesh.ARRAY_FORMAT_TANGENT):
+				return false
+			if not (mat.albedo_texture and mat.normal_enabled and mat.normal_texture):
+				return false
+			if not mat.roughness_texture:
+				return false
+	return true
+
+
+static func chamber_fits(chamber: Node3D) -> bool:
+	var parts := chamber.find_children("*", "MeshInstance3D", true, false)
+	for end in [-10, 10]:
+		for side in [-1, 1]:
+			# Outside the circular lining but below the lintel.
+			var corner := chamber.to_global(Vector3(end, 3.12, side * 2.34))
+			if not _intersects(parts, corner + Vector3.LEFT, corner + Vector3.RIGHT):
+				return false
+			var clearance := chamber.to_global(Vector3(end, 2.7, side * 1.6))
+			if _intersects(parts, clearance + Vector3.LEFT, clearance + Vector3.RIGHT):
+				return false
+	return true
+
+
 static func bore_fits(wall: Mesh) -> bool:
 	var faces := wall.get_faces()
 	for i in range(0, faces.size(), 3):

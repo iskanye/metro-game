@@ -132,3 +132,39 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 	player.rotation = Vector3.ZERO
 	player.position = Route.point(0, x) + Vector3(0, -1.08 if track >= 0 else 0.0, z)
 	await _frames(4)
+
+
+func _operate(yaw: float) -> void:
+	player.rotation.y = yaw
+	player.eyes.rotation.x = -0.23
+	var machine
+	for candidate in get_nodes_in_group("machines"):
+		if candidate.button.global_position.distance_to(player.position) < 2.8:
+			machine = candidate
+			break
+	_check(machine != null, "reachable switch")
+	if machine != null:
+		var work := machine.get_node("TaskLight") as OmniLight3D
+		var pilot := machine.get_node("Pilot") as OmniLight3D
+		_check(not work.visible and pilot.visible, "switch lit before start")
+		_check(machine.get_node("Light4").light_energy < 1.0, "dim standby lamp")
+		_tap(KEY_E)
+		await _frames(18)
+		_check(machine.active and machine.sound.playing, "start machinery")
+		_check(work.visible and not pilot.visible, "work light during operation")
+		_check(machine.part.transform != machine.home, "moving mechanism")
+		if machine.instrument:
+			var drive: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
+			var distance: float = machine.part.position.x - machine.home.origin.x
+			_check(is_equal_approx(drive.x, machine.elapsed), "instrument clock")
+			_check(is_equal_approx(drive.y, distance), "belt follows parcels")
+		if machine.projection:
+			_check(machine.projection.visible, "film on")
+		_tap(KEY_E)
+		if machine.instrument:
+			var parked: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
+			_check(parked == Vector2.ZERO, "instruments stop with machinery")
+		_check(not work.visible and pilot.visible, "return to standby light")
+		_check(not machine.active and not machine.sound.playing, "park machinery")
+	player.rotation.y = 0.0
+	player.eyes.rotation.x = 0.0

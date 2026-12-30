@@ -331,7 +331,7 @@ material_override = SubResource("s7")
 [node name="Part183" type="OmniLight3D" parent="."]
 position = Vector3(-56, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -341,7 +341,7 @@ distance_fade_length = 22.0
 [node name="Part184" type="OmniLight3D" parent="."]
 position = Vector3(-56, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -393,7 +393,7 @@ material_override = SubResource("s7")
 [node name="Part241" type="OmniLight3D" parent="."]
 position = Vector3(-48, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -403,7 +403,7 @@ distance_fade_length = 22.0
 [node name="Part242" type="OmniLight3D" parent="."]
 position = Vector3(-48, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -455,7 +455,7 @@ material_override = SubResource("s7")
 [node name="Part299" type="OmniLight3D" parent="."]
 position = Vector3(-40, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -465,7 +465,7 @@ distance_fade_length = 22.0
 [node name="Part300" type="OmniLight3D" parent="."]
 position = Vector3(-40, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -517,7 +517,7 @@ material_override = SubResource("s7")
 [node name="Part357" type="OmniLight3D" parent="."]
 position = Vector3(-32, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -527,7 +527,7 @@ distance_fade_length = 22.0
 [node name="Part358" type="OmniLight3D" parent="."]
 position = Vector3(-32, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -579,7 +579,7 @@ material_override = SubResource("s7")
 [node name="Part415" type="OmniLight3D" parent="."]
 position = Vector3(-24, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -589,7 +589,7 @@ distance_fade_length = 22.0
 [node name="Part416" type="OmniLight3D" parent="."]
 position = Vector3(-24, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -641,7 +641,7 @@ material_override = SubResource("s7")
 [node name="Part473" type="OmniLight3D" parent="."]
 position = Vector3(-16, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -651,7 +651,7 @@ distance_fade_length = 22.0
 [node name="Part474" type="OmniLight3D" parent="."]
 position = Vector3(-16, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -703,7 +703,7 @@ material_override = SubResource("s7")
 [node name="Part531" type="OmniLight3D" parent="."]
 position = Vector3(-8, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -713,7 +713,7 @@ distance_fade_length = 22.0
 [node name="Part532" type="OmniLight3D" parent="."]
 position = Vector3(-8, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -765,7 +765,7 @@ material_override = SubResource("s7")
 [node name="Part589" type="OmniLight3D" parent="."]
 position = Vector3(0, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -775,7 +775,7 @@ distance_fade_length = 22.0
 [node name="Part590" type="OmniLight3D" parent="."]
 position = Vector3(0, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -827,7 +827,7 @@ material_override = SubResource("s7")
 [node name="Part647" type="OmniLight3D" parent="."]
 position = Vector3(8, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -837,7 +837,7 @@ distance_fade_length = 22.0
 [node name="Part648" type="OmniLight3D" parent="."]
 position = Vector3(8, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -889,7 +889,7 @@ material_override = SubResource("s7")
 [node name="Part705" type="OmniLight3D" parent="."]
 position = Vector3(16, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -899,7 +899,7 @@ distance_fade_length = 22.0
 [node name="Part706" type="OmniLight3D" parent="."]
 position = Vector3(16, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -951,7 +951,7 @@ material_override = SubResource("s7")
 [node name="Part763" type="OmniLight3D" parent="."]
 position = Vector3(24, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -961,7 +961,7 @@ distance_fade_length = 22.0
 [node name="Part764" type="OmniLight3D" parent="."]
 position = Vector3(24, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1013,7 +1013,7 @@ material_override = SubResource("s7")
 [node name="Part821" type="OmniLight3D" parent="."]
 position = Vector3(32, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1023,7 +1023,7 @@ distance_fade_length = 22.0
 [node name="Part822" type="OmniLight3D" parent="."]
 position = Vector3(32, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1075,7 +1075,7 @@ material_override = SubResource("s7")
 [node name="Part879" type="OmniLight3D" parent="."]
 position = Vector3(40, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1085,7 +1085,7 @@ distance_fade_length = 22.0
 [node name="Part880" type="OmniLight3D" parent="."]
 position = Vector3(40, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1137,7 +1137,7 @@ material_override = SubResource("s7")
 [node name="Part937" type="OmniLight3D" parent="."]
 position = Vector3(48, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1147,7 +1147,7 @@ distance_fade_length = 22.0
 [node name="Part938" type="OmniLight3D" parent="."]
 position = Vector3(48, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1199,7 +1199,7 @@ material_override = SubResource("s7")
 [node name="Part995" type="OmniLight3D" parent="."]
 position = Vector3(56, 4.78, 4.1)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1209,7 +1209,7 @@ distance_fade_length = 22.0
 [node name="Part996" type="OmniLight3D" parent="."]
 position = Vector3(56, 4.78, 12)
 light_color = Color(1.0,0.902,0.7294,1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.6
 omni_attenuation = 0.65
 distance_fade_enabled = true
@@ -1626,7 +1626,7 @@ shape = SubResource("SideWall")
 [node name="WorkshopLamp0" type="OmniLight3D" parent="."]
 position = Vector3(37, 3.69, 19)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true
@@ -1636,7 +1636,7 @@ distance_fade_length = 15
 [node name="WorkshopLamp1" type="OmniLight3D" parent="."]
 position = Vector3(37, 3.69, 26)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true
@@ -1646,7 +1646,7 @@ distance_fade_length = 15
 [node name="WorkshopLamp2" type="OmniLight3D" parent="."]
 position = Vector3(45, 3.69, 27)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true
@@ -1656,7 +1656,7 @@ distance_fade_length = 15
 [node name="WorkshopLamp3" type="OmniLight3D" parent="."]
 position = Vector3(54, 3.69, 26)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true
@@ -1666,7 +1666,7 @@ distance_fade_length = 15
 [node name="WorkshopLamp4" type="OmniLight3D" parent="."]
 position = Vector3(53, 3.69, 18)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true
@@ -1676,7 +1676,7 @@ distance_fade_length = 15
 [node name="WorkshopLamp5" type="OmniLight3D" parent="."]
 position = Vector3(43, 3.69, 32)
 light_color = Color(0.760784, 1, 0.952941, 1)
-light_energy = 2.85
+light_energy = 1.97
 omni_range = 8.55
 omni_attenuation = 0.76
 distance_fade_enabled = true

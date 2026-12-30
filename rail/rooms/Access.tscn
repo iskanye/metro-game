@@ -98,8 +98,8 @@ material_override = SubResource("s6")
 [node name="Unit40" type="OmniLight3D" parent="Portal"]
 position = Vector3(0, 2.85, -1.62)
 light_color = Color(1.0,0.7255,0.3961,1)
-light_energy = 0.62
-omni_range = 5.823
+light_energy = 0.34
+omni_range = 4.4
 omni_attenuation = 0.65
 distance_fade_enabled = true
 distance_fade_begin = 45.0

@@ -49,9 +49,10 @@ size = Vector3(10.105, 1.74, 1.252)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("Architecture/PostRoom")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(5.65, 0, 0)
 
@@ -148,8 +149,8 @@ distance_fade_length = 14
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -12.77)
 light_color = Color(1, 0.941176, 0.776471, 1)
-light_energy = 4.15
-omni_range = 7.56
+light_energy = 2.73
+omni_range = 6.65
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
@@ -158,28 +159,28 @@ distance_fade_length = 14
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -4.27)
 light_color = Color(1, 0.894118, 0.745098, 1)
-light_energy = 2.38
-omni_range = 6.36
+light_energy = 0.45
+omni_range = 4.2
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0, 3.21, -10.42)
+position = Vector3(2.16, 3.21, -10.42)
 light_color = Color(1, 0.894118, 0.745098, 1)
-light_energy = 2.71
-omni_range = 8.4
+light_energy = 0.44
+omni_range = 5.75
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.37, 3.27, -15.828)
+position = Vector3(-2.78, 3.27, -15.828)
 light_color = Color(1, 0.894118, 0.745098, 1)
-light_energy = 2.641
-omni_range = 8.1
+light_energy = 0.62
+omni_range = 5.95
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
@@ -214,8 +215,8 @@ shape = SubResource("Guard12")
 [node name="Light6" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(3.44, 2.88, -7.907)
 light_color = Color(1, 0.894118, 0.745098, 1)
-light_energy = 1.74
-omni_range = 5.92
+light_energy = 0.77
+omni_range = 4.71
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

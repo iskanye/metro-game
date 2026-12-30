@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rail/rooms/sight.gdshader" id="sight"]
+
+[resource]
+shader = ExtResource("sight")

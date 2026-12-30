@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rail/rooms/dial.gdshader" id="dial"]
+
+[resource]
+shader = ExtResource("dial")

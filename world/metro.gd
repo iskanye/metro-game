@@ -4,11 +4,11 @@ const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
 const Walker := preload("res://player/walker.gd")
 const Soundscape := preload("res://sound/soundscape.gd")
-const TUNNEL_FADE := 38.0
+const TUNNEL_FADE := 22.0
 
 var clock := 0.0
 var last_visible := INF
-var tunnel_shade := -1.0
+var shade := -1.0
 var update_timer := 0.0
 
 @onready var sections := get_tree().get_nodes_in_group("line_sections")
@@ -35,12 +35,17 @@ func _ready() -> void:
 func update_view() -> void:
 	var here := walker.position.x
 	var cover := maxf(Route.WEST_PORTAL - here, here - Route.EAST_PORTAL)
-	var distance := absf(walker.local_x()) - 60.0 if walker.track >= 0 or walker.riding else 0.0
-	var darkness := smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
-	if darkness != tunnel_shade:
-		tunnel_shade = darkness
-		sky.ambient_light_energy = lerpf(ambient, 0.026, darkness)
-		sky.fog_light_energy = lerpf(fog_energy, 0.045, darkness)
+	var darkness := 0.0
+	if walker.track >= 0 or walker.riding:
+		var distance := absf(walker.local_x()) - 60.0
+		darkness = smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
+	elif walker.station != Route.ORIGIN and walker.local_z() > 15.0:
+		# The workshops open through the east wall, away from the escalators.
+		darkness = 0.86 * smoothstep(60.0, 66.0, walker.local_x())
+	if darkness != shade:
+		shade = darkness
+		sky.ambient_light_energy = lerpf(ambient, 0.008, darkness)
+		sky.fog_light_energy = lerpf(fog_energy, 0.012, darkness)
 		sun.light_energy = sunlight * (1.0 - darkness)
 	sun.visible = cover < TUNNEL_FADE
 	if absf(here - last_visible) > 15.0:

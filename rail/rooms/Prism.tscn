@@ -194,8 +194,8 @@ distance_fade_length = 14
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -12.77)
 light_color = Color(0.933333, 0.564706, 1, 1)
-light_energy = 4.15
-omni_range = 7.56
+light_energy = 3.48
+omni_range = 6.65
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
@@ -204,28 +204,28 @@ distance_fade_length = 14
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -4.27)
 light_color = Color(0.901961, 0.682353, 1, 1)
-light_energy = 2.38
-omni_range = 6.36
+light_energy = 0.37
+omni_range = 4.2
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0, 3.21, -10.42)
+position = Vector3(-1.72, 3.21, -10.42)
 light_color = Color(0.901961, 0.682353, 1, 1)
-light_energy = 2.71
-omni_range = 8.4
+light_energy = 0.45
+omni_range = 5.75
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.37, 3.67, -15.828)
+position = Vector3(-1.04, 3.67, -15.828)
 light_color = Color(0.901961, 0.682353, 1, 1)
-light_energy = 2.641
-omni_range = 8.1
+light_energy = 0.6
+omni_range = 5.95
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
@@ -234,8 +234,8 @@ distance_fade_length = 14
 [node name="Light6" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(3, 1.31, -14.5)
 light_color = Color(0.592157, 0.45098, 1, 1)
-light_energy = 4.25
-omni_range = 6.5
+light_energy = 1.16
+omni_range = 4.71
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36
