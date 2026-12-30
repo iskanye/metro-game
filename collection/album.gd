@@ -29,10 +29,10 @@ func _ready() -> void:
 
 func show_controls(gamepad: bool) -> void:
 	var guide := $Information/ControlsGuide
-	guide.visible = gamepad or DisplayServer.is_touchscreen_available()
-	$Information/KeyboardGuide.visible = not guide.visible
-	$Information/ControlsGuide/Gamepad.visible = gamepad
-	$Information/ControlsGuide/Touch.visible = not gamepad
+	var touch := not gamepad and DisplayServer.is_touchscreen_available()
+	guide.get_node("Keyboard").visible = not gamepad and not touch
+	guide.get_node("Gamepad").visible = gamepad
+	guide.get_node("Touch").visible = touch
 
 
 func refresh() -> void:

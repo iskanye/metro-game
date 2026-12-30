@@ -32,23 +32,45 @@ text = "Справочник пассажира"
 position = Vector3(-0.8, 0.09, 0.003)
 pixel_size = 0.0015
 font_size = 48
-line_spacing = 35
+line_spacing = 22
 outline_size = 0
 horizontal_alignment = 0
 modulate = Color(0.8, 0.165, 0.11, 1)
-text = "Движение\nБыстрый шаг\nОбзор\nПриближение\nСесть и встать\nЗначок, экспонат\nФонарь\nПауза"
+text = "Движение\nБыстрый шаг\nОбзор\nПриближение\nСесть и встать\nЗначок, экспонат\nФонарь\nВремя ×10\nПауза"
+
+[node name="Keyboard" type="Node3D" parent="."]
+
+[node name="Keys" type="Label3D" parent="Keyboard"]
+position = Vector3(-0.12, 0.09, 0.003)
+pixel_size = 0.0015
+font_size = 48
+line_spacing = 22
+outline_size = 0
+horizontal_alignment = 0
+modulate = Color(0.067, 0.153, 0.224, 1)
+text = "WASD\nУдерживайте Shift\nДвигайте мышью\nУдерживайте ПКМ\nF\nE\nL\nУдерживайте пробел\nEsc"
+
+[node name="Travel" type="Label3D" parent="Keyboard"]
+position = Vector3(-0.8, -0.69, 0.003)
+pixel_size = 0.00135
+font_size = 40
+outline_size = 0
+horizontal_alignment = 0
+modulate = Color(0.2, 0.33, 0.41, 1)
+text = "F11 — полный экран. На паузе Q — выход.\nПоезда отправляются автоматически.\nНа табло — направление и время ожидания.\nСпуск по лестницам у краёв платформы.\n15 значков дают золотой проездной."
 
 [node name="Touch" type="Node3D" parent="."]
+visible = false
 
 [node name="Gestures" type="Label3D" parent="Touch"]
 position = Vector3(-0.12, 0.09, 0.003)
 pixel_size = 0.0015
 font_size = 48
-line_spacing = 35
+line_spacing = 22
 outline_size = 0
 horizontal_alignment = 0
 modulate = Color(0.067, 0.153, 0.224, 1)
-text = "Ведите пальцем слева\nСдвиньте палец дальше\nВедите пальцем справа\nУдерживайте справа\nКоснитесь слева\nКоснитесь справа\nПравый верхний угол\nЛевый верхний угол"
+text = "Ведите пальцем слева\nСдвиньте палец дальше\nВедите пальцем справа\nУдерживайте справа\nКоснитесь слева\nКоснитесь справа\nПравый верхний угол\nДержите сверху в центре\nЛевый верхний угол"
 
 [node name="Travel" type="Label3D" parent="Touch"]
 position = Vector3(-0.8, -0.714, 0.003)
@@ -66,11 +88,11 @@ visible = false
 position = Vector3(-0.12, 0.09, 0.003)
 pixel_size = 0.0015
 font_size = 48
-line_spacing = 35
+line_spacing = 22
 outline_size = 0
 horizontal_alignment = 0
 modulate = Color(0.067, 0.153, 0.224, 1)
-text = "Левый стик\nУдерживайте RT / R2\nПравый стик\nУдерживайте LT / L2\nX / □  (слева)\nA / ×  (снизу)\nY / △  (сверху)\nStart / Menu / Options"
+text = "Левый стик\nУдерживайте RT / R2\nПравый стик\nУдерживайте LT / L2\nX / □  (слева)\nA / ×  (снизу)\nY / △  (сверху)\nУдерживайте RB / R1\nStart / Menu / Options"
 
 [node name="Exit" type="Label3D" parent="Gamepad"]
 position = Vector3(-0.8, -0.714, 0.003)

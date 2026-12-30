@@ -5,6 +5,7 @@ const Train := preload("res://rail/schedule.gd")
 const Walker := preload("res://player/walker.gd")
 const Soundscape := preload("res://sound/soundscape.gd")
 const TUNNEL_FADE := 22.0
+const FAST_FORWARD := 10.0
 
 var clock := 0.0
 var last_visible := INF
@@ -62,7 +63,7 @@ func update_view() -> void:
 func toggle_pause() -> void:
 	var value := not get_tree().paused
 	walker.touch.reset()
-	walker.gamepad.cancel_exit()
+	walker.gamepad.reset()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = value
 
@@ -105,6 +106,6 @@ func run_line(dt: float) -> void:
 func _physics_process(dt: float) -> void:
 	if get_tree().paused:
 		return
-	run_line(dt)
-	walker.advance(dt, clock, trains)
+	run_line(dt * FAST_FORWARD if walker.fast_forward() else dt)
+	walker.advance(dt, trains)
 	audio.update_mix(dt, walker)
