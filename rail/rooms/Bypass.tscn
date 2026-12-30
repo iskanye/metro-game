@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/ValveBlock.glb" id="ValveBlock"]
 [ext_resource type="PackedScene" path="res://rail/rooms/BypassDrive.glb" id="BypassDrive"]
 [ext_resource type="PackedScene" path="res://stations/service/Valves.glb" id="Valves"]
 [ext_resource type="PackedScene" path="res://rail/rooms/BypassRoom.glb" id="BypassRoom"]
@@ -41,9 +41,6 @@ size = Vector3(1.283, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(3.01302, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard12"]
-size = Vector3(0.43, 1.08, 0.46)
-
 [sub_resource type="BoxShape3D" id="Guard13"]
 size = Vector3(2.84, 1.74, 1.8)
 
@@ -58,10 +55,11 @@ size = Vector3(7.82, 1.74, 0.74)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
 instrument = NodePath("Architecture/BypassRoom")
+panel_button = NodePath("ValveBlock/ValveBlock")
 angular_speed = Vector3(0, 0, 1.0472)
 stroke = Vector3(0, 0, 0)
 
@@ -149,21 +147,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(-0.67, 0, -10.77)
-
-[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-0.67, 0.54, -10.77)
-collision_layer = 2
-
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
-shape = SubResource("Guard12")
+[node name="ValveBlock" parent="Apparatus" instance=ExtResource("ValveBlock")]
+position = Vector3(2.152, 1.321, -13.92)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-0.67, 1.21, -10.66)
+position = Vector3(2.152, 1.346, -13.805)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

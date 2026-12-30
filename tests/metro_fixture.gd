@@ -10,6 +10,26 @@ const SPACING := 2520.0
 const STATION_CYCLE := 178.0
 const TEST_HZ := 60
 const PAD := 5
+# Local floor coordinates from the threshold to the working side of each machine.
+const APPROACHES := {
+	"OverhaulRoom": [Vector2(2, -7.65), Vector2(4.16, -8.48)],
+	"DrillRoom": [Vector2(-1.64, -8.83)],
+	"RadarRoom": [Vector2(1.42, -8.431)],
+	"FilterRoom": [Vector2(0, -4.35), Vector2(-6.48, -4.35)],
+	"FilmVaultRoom": [Vector2(0.17, -4.71), Vector2(1.61, -4.71)],
+	"BlowerRoom": [Vector2(2.82, -10.19), Vector2(3.55, -14.87)],
+	"SignalShopRoom": [Vector2(-2.39, -12.25)],
+	"TurntableRoom": [Vector2(3.09, -10.14), Vector2(3.05, -11.34)],
+	"ReceiverRoom": [Vector2(0.1, -8.12), Vector2(5.94, -8.12)],
+	"ReservoirRoom": [Vector2(-2.88, -10.706)],
+	"CinemaRoom": [Vector2(-1.663, -12.17)],
+	"ArmatureRoom": [Vector2(-4.37, -9.697), Vector2(-4.3, -14.018)],
+	"PostRoom": [Vector2(2.43, -10.216), Vector2(3.7, -12.039)],
+	"BypassRoom": [Vector2(1.56, -10.34), Vector2(2.035, -12.595)],
+	"PrismRoom": [Vector2(2.68, -10.11), Vector2(1.46, -11.695)],
+	"GearworksRoom": [Vector2(-1.84, -10), Vector2(-3.17, -11.615)],
+	"FreightRoom": [Vector2(-1.974, -11.034)],
+}
 
 var game: Node
 var player: Walker
@@ -151,41 +171,42 @@ func _test_lenses(machine) -> void:
 		_check(not machine.get_node("Aspect%d" % i).visible, "standby lamps off")
 
 
-func _operate(yaw: float) -> void:
+func _operate(machine: Node3D, yaw: float) -> void:
 	player.rotation.y = yaw
 	player.eyes.rotation.x = -0.23
-	var machine
-	for candidate in get_nodes_in_group("machines"):
-		if candidate.button.global_position.distance_to(player.position) < 2.8:
-			machine = candidate
-			break
-	_check(machine != null, "reachable switch")
-	if machine != null:
-		if machine.has_node("Semaphore0"):
-			_test_lenses(machine)
-		var work := machine.get_node("TaskLight") as OmniLight3D
-		var pilot := machine.get_node("Pilot") as OmniLight3D
-		_check(not work.visible and pilot.visible, "switch lit before start")
-		_check(machine.get_node("Light4").light_energy < 1.0, "dim standby lamp")
-		_tap(KEY_E)
-		await _frames(18)
-		_check(machine.active and machine.sound.playing, "start machinery")
-		_check(work.visible and not pilot.visible, "work light during operation")
-		_check(machine.part.transform != machine.home, "moving mechanism")
-		if machine.instrument:
-			var drive: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
-			var offset: Vector3 = machine.part.position - machine.home.origin
-			var distance := offset.y if machine.stroke.y != 0.0 else offset.x
-			_check(is_equal_approx(drive.x, machine.elapsed), "instrument clock")
-			_check(is_equal_approx(drive.y, distance), "effect follows mechanism")
-		if machine.projection:
-			_check(machine.projection.visible, "film on")
-		_tap(KEY_E)
-		if machine.instrument:
-			var parked: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
-			_check(parked == Vector2.ZERO, "instruments stop with machinery")
-		_check(not work.visible and pilot.visible, "return to standby light")
-		_check(not machine.active and not machine.sound.playing, "park machinery")
+	_check(
+		machine.panel_button.global_position.distance_to(player.eyes.global_position) < 1.85,
+		"reachable switch"
+	)
+	if machine.has_node("Semaphore0"):
+		_test_lenses(machine)
+	var work := machine.get_node("TaskLight") as OmniLight3D
+	var pilot := machine.get_node("Pilot") as OmniLight3D
+	_check(not work.visible and pilot.visible, "switch lit before start")
+	_check(machine.get_node("Light4").light_energy < 1.0, "dim standby lamp")
+	_tap(KEY_E)
+	await _frames(18)
+	_check(machine.active and machine.sound.playing, "start machinery")
+	if machine.panel_button is MeshInstance3D:
+		_check(machine.panel_button.get_instance_shader_parameter(&"engaged"), "running indicator")
+	_check(work.visible and not pilot.visible, "work light during operation")
+	_check(machine.part.transform != machine.home, "moving mechanism")
+	if machine.instrument:
+		var drive: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
+		var offset: Vector3 = machine.part.position - machine.home.origin
+		var distance := offset.y if machine.stroke.y != 0.0 else offset.x
+		_check(is_equal_approx(drive.x, machine.elapsed), "instrument clock")
+		_check(is_equal_approx(drive.y, distance), "effect follows mechanism")
+	if machine.projection:
+		_check(machine.projection.visible, "film on")
+	_tap(KEY_E)
+	if machine.instrument:
+		var parked: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
+		_check(parked == Vector2.ZERO, "instruments stop with machinery")
+	_check(not work.visible and pilot.visible, "return to standby light")
+	_check(not machine.active and not machine.sound.playing, "park machinery")
+	if machine.panel_button is MeshInstance3D:
+		_check(not machine.panel_button.get_instance_shader_parameter(&"engaged"), "idle indicator")
 	player.rotation.y = 0.0
 	player.eyes.rotation.x = 0.0
 
@@ -217,10 +238,10 @@ func _test_catwalk(station: int) -> void:
 	_check(is_equal_approx(player.position.y, floor_y), "service room floor")
 	if station == 0:
 		await _walk(KEY_D, 165)
-		await _operate(-PI / 2)
+		await _visit_machine()
 		await _walk(KEY_A, 165)
 	else:
-		await _operate(PI if side > 0 else 0.0)
+		await _visit_machine()
 	if station == 4:
 		await _walk(enter, 92)
 		_tap(KEY_F)
@@ -260,18 +281,64 @@ func _ride_hoist(descend: bool) -> void:
 	_check(is_equal_approx(player.position.y, 21.6 if descend else 30.0), "lift landing")
 
 
+func _walk_to_panel(target: Vector3) -> void:
+	var step := target - player.position
+	player.rotation.y = atan2(-step.x, -step.z)
+	await _walk(KEY_W, roundi(Vector2(step.x, step.z).length() * TEST_HZ / Walker.FAST_PACE))
+	_check(player.position.distance_to(target) < 0.13, "clear passage to machinery")
+
+
+func _check_radar_trees(architecture: Node3D) -> void:
+	var shell := architecture.get_child(0) as MeshInstance3D
+	var room := shell.global_transform * shell.get_aabb()
+	for part: MeshInstance3D in game.find_children("*", "MeshInstance3D", true, false):
+		if part.name in [&"Birch", &"Linden", &"Poplar", &"Thicket"]:
+			var crown := part.global_transform * part.get_aabb()
+			_check(not room.intersects(crown), "foliage outside the radar room")
+
+
+func _visit_machine() -> void:
+	var start := player.position
+	for machine in get_nodes_in_group("machines"):
+		if machine.name != &"Apparatus" or machine.global_position.distance_to(start) > 11:
+			continue
+		var room: String = (
+			machine.get_node("Architecture").scene_file_path.get_file().get_basename()
+		)
+		if room == "RadarRoom":
+			_check_radar_trees(machine.get_node("Architecture"))
+		var route: Array = APPROACHES[room]
+		_check(not machine.has_node("Switch"), room + " pedestal removed")
+		_check(machine.panel_button is MeshInstance3D, room + " built-in control")
+		_key(KEY_SHIFT, true)
+		for point: Vector2 in route:
+			await _walk_to_panel(machine.to_global(Vector3(point.x, 0, point.y)))
+		await _try_panel(machine)
+		for i in range(route.size() - 2, -1, -1):
+			await _walk_to_panel(machine.to_global(Vector3(route[i].x, 0, route[i].y)))
+		await _walk_to_panel(start)
+		_key(KEY_SHIFT, false)
+		player.rotation.y = 0.0
+		return
+	_check(false, "workshop by the entrance")
+
+
 func _panel(room: String) -> void:
 	var machine := game.find_child(room, true, false)
 	var key := machine.panel_button as Marker3D
 	_check(key.get_parent() == machine.instrument.get_parent(), "button on the equipment")
 	_check(not machine.has_node("Switch") and not machine.has_node("Stand"), "no podium")
 	_check(Geometry.room_enclosed(machine, player.eyes.global_position), room + " enclosure")
-	var facing := player.position.direction_to(key.global_position)
+	await _try_panel(machine)
+
+
+func _try_panel(machine: Node3D) -> void:
+	var facing := player.position.direction_to(machine.panel_button.global_position)
 	var yaw := atan2(-facing.x, -facing.z)
 	player.rotation.y = yaw + PI
 	_tap(KEY_E)
 	_check(not machine.active, "look at the panel to start")
-	await _operate(yaw)
+	await _operate(machine, yaw)
 
 
 func _test_quay_hall() -> void:

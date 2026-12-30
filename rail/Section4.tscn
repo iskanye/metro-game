@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Thicket.glb" id="Thicket"]
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Lofts.glb" id="Lofts"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Baffle.glb" id="Baffle"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Coping.glb" id="Coping"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Wires.glb" id="Wires"]
@@ -116,42 +118,42 @@ rotation = Vector3(0, 3.14159, 0)
 scale = Vector3(1, 0.93, 1)
 
 [node name="Part269" instance=ExtResource("e8") parent="."]
-position = Vector3(-46, -7, -16)
+position = Vector3(-46, -7, -19.44)
 rotation = Vector3(0, -1.89374, 0)
 scale = Vector3(1.5, 1.5, 1.5)
 
 [node name="Part270" instance=ExtResource("e9") parent="."]
-position = Vector3(-35, -7, -17)
+position = Vector3(-35, -7, -19.12)
 rotation = Vector3(0, -3.03809, 0)
 scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="Part271" instance=ExtResource("e8") parent="."]
-position = Vector3(-24, -7, -16)
+position = Vector3(-24, -7, -18.8)
 rotation = Vector3(0, 1.64933, 0)
 scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="Part272" instance=ExtResource("e8") parent="."]
-position = Vector3(-13, -7, -16)
+position = Vector3(-13, -7, -19.76)
 rotation = Vector3(0, 0.319464, 0)
 scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="Part273" instance=ExtResource("e10") parent="."]
-position = Vector3(-2, -7, -16)
+position = Vector3(-2, -7, -19.44)
 rotation = Vector3(0, -0.199627, 0)
 scale = Vector3(1.3, 1.3, 1.3)
 
 [node name="Part274" instance=ExtResource("e8") parent="."]
-position = Vector3(9, -7, -15)
+position = Vector3(9, -7, -19.12)
 rotation = Vector3(0, 0.506614, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Part275" instance=ExtResource("e8") parent="."]
-position = Vector3(20, -7, -16)
+position = Vector3(20, -7, -18.8)
 rotation = Vector3(0, -1.80025, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
 [node name="Part276" instance=ExtResource("e8") parent="."]
-position = Vector3(31, -7, -16)
+position = Vector3(31, -7, -19.76)
 rotation = Vector3(0, 0.564216, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
@@ -165,17 +167,17 @@ position = Vector3(0, -7, 89)
 scale = Vector3(1, 0.93, 1)
 
 [node name="Part452" instance=ExtResource("e10") parent="."]
-position = Vector3(-46, -7, 12)
+position = Vector3(-46, -7, 14.66)
 rotation = Vector3(0, -1.88617, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
 [node name="Part453" instance=ExtResource("e9") parent="."]
-position = Vector3(-35, -7, 12)
+position = Vector3(-35, -7, 13.7)
 rotation = Vector3(0, -1.31105, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Part454" instance=ExtResource("e9") parent="."]
-position = Vector3(-24, -7, 11)
+position = Vector3(-24, -7, 13.94)
 rotation = Vector3(0, 2.25063, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
@@ -195,7 +197,7 @@ rotation = Vector3(0, -0.557116, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Part458" instance=ExtResource("e10") parent="."]
-position = Vector3(20, -7, 12)
+position = Vector3(20, -7, 13.7)
 rotation = Vector3(0, -0.540355, 0)
 scale = Vector3(1.3, 1.3, 1.3)
 
@@ -467,3 +469,48 @@ scale = Vector3(1.39, 1.12, 1.39)
 position = Vector3(-27, -7, -22)
 rotation = Vector3(0, -1.65, 0)
 scale = Vector3(1.02, 1.12, 1.02)
+
+[node name="Lofts1" parent="Roadside" instance=ExtResource("Lofts")]
+position = Vector3(-19, -0.564, -46)
+rotation = Vector3(0, 3.14159265, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="Thicket1" parent="Roadside" instance=ExtResource("Thicket")]
+position = Vector3(-32, -7, -22)
+rotation = Vector3(0, -0.08, 0)
+scale = Vector3(0.894, 1.98, 0.894)
+
+[node name="Thicket2" parent="Roadside" instance=ExtResource("Thicket")]
+position = Vector3(16, -7, 12)
+rotation = Vector3(0, 0.092, 0)
+scale = Vector3(0.894, 1.9, 0.894)
+
+[node name="Thicket3" parent="Roadside" instance=ExtResource("Thicket")]
+position = Vector3(30, -7, -16)
+rotation = Vector3(0, 0.119, 0)
+scale = Vector3(0.894, 1.57, 0.894)
+
+[node name="Birch1" parent="Roadside" instance=ExtResource("e10")]
+position = Vector3(-46, -7, 17)
+rotation = Vector3(0, 2.935, 0)
+scale = Vector3(1.62, 1.51, 1.62)
+
+[node name="Poplar1" parent="Roadside" instance=ExtResource("e8")]
+position = Vector3(-18, -7, 17)
+rotation = Vector3(0, -1.809, 0)
+scale = Vector3(1.31, 1.75, 1.31)
+
+[node name="Birch2" parent="Roadside" instance=ExtResource("e10")]
+position = Vector3(43, -7, 20)
+rotation = Vector3(0, -2.877, 0)
+scale = Vector3(1.65, 1.33, 1.65)
+
+[node name="Linden1" parent="Roadside" instance=ExtResource("e9")]
+position = Vector3(-32, -7, -28)
+rotation = Vector3(0, 2.312, 0)
+scale = Vector3(1.39, 1.27, 1.39)
+
+[node name="Linden2" parent="Roadside" instance=ExtResource("e9")]
+position = Vector3(1, -7, -19.12)
+rotation = Vector3(0, 0.156, 0)
+scale = Vector3(1.29, 1.65, 1.29)

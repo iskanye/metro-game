@@ -946,7 +946,7 @@ func _test_tunnels() -> void:
 			await _place(x, z, time, lane)
 			await _walk(KEY_S if lane == 0 else KEY_W, 274)
 			_check(player.track == lane and absf(player.local_z() - z) > 9, "tunnel room")
-			await _operate(PI if lane == 0 else 0.0)
+			await _visit_machine()
 			await _walk(KEY_W if lane == 0 else KEY_S, 274)
 			_check(absf(player.local_z() - z) < 1.6, "back on tracks")
 

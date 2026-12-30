@@ -3,7 +3,7 @@ extends Node3D
 ## the working light. A second press parks the equipment.
 
 @export var instrument: MeshInstance3D
-@export var panel_button: Marker3D
+@export var panel_button: Node3D
 @export var angular_speed := Vector3.ZERO
 @export var stroke := Vector3.ZERO
 @export var cycle := 6.0
@@ -12,12 +12,11 @@ extends Node3D
 var elapsed := 0.0
 var active := false
 
-@onready var button: Node3D = panel_button if panel_button else $Switch
 @onready var part: Node3D = $Moving
 @onready var home := part.transform
 @onready var sound: AudioStreamPlayer3D = $Machinery
 @onready var pinion := get_node_or_null("Pinion") as Node3D
-@onready var signals := find_children("Aspect*", "Node3D", false, false)
+@onready var signals := find_children("Aspect*", "OmniLight3D", false, false)
 @onready var projection := get_node_or_null("Projection") as Node3D
 
 
@@ -27,19 +26,13 @@ func _ready() -> void:
 
 
 func operate(eyes: Camera3D) -> bool:
-	# Legacy pedestals have their origin at the floor. Built-in buttons face local +Z.
-	var target := button.global_position
-	if panel_button:
-		if button.to_local(eyes.global_position).z <= 0.0:
-			return false
-	else:
-		target += Vector3.UP
-	var offset := target - eyes.global_position
-	var reach := 1.85 if panel_button else 2.8
-	var alignment := 0.63 if panel_button else 0.33
+	# Both the marker inside a machine and a separate control housing face local +Z.
+	if panel_button.to_local(eyes.global_position).z <= 0.0:
+		return false
+	var offset := panel_button.global_position - eyes.global_position
 	if (
-		offset.length_squared() > reach * reach
-		or -eyes.global_basis.z.dot(offset.normalized()) < alignment
+		offset.length_squared() > 1.85 * 1.85
+		or -eyes.global_basis.z.dot(offset.normalized()) < 0.63
 	):
 		return false
 	set_running(not active)
@@ -50,6 +43,8 @@ func set_running(value: bool) -> void:
 	active = value
 	elapsed = 0.0
 	part.transform = home
+	if panel_button is MeshInstance3D:
+		panel_button.set_instance_shader_parameter(&"engaged", active)
 	if instrument:
 		instrument.set_instance_shader_parameter(&"drive", Vector2.ZERO)
 	if pinion:

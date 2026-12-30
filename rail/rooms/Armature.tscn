@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/WindingTap.glb" id="WindingTap"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/WindingFence.glb" id="WindingFence"]
 [ext_resource type="PackedScene" path="res://stations/service/Inductor.glb" id="Inductor"]
 [ext_resource type="PackedScene" path="res://rail/rooms/ArmatureDrive.glb" id="ArmatureDrive"]
 [ext_resource type="PackedScene" path="res://rail/rooms/ArmatureRoom.glb" id="ArmatureRoom"]
@@ -46,8 +47,8 @@ size = Vector3(1.633, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(4.21301, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard12"]
-size = Vector3(0.43, 1.08, 0.46)
+[sub_resource type="BoxShape3D" id="WindingFenceGuard"]
+size = Vector3(6.854, 2.38, 0.285)
 
 [sub_resource type="BoxShape3D" id="Guard13"]
 size = Vector3(11, 1.74, 0.97)
@@ -57,10 +58,11 @@ size = Vector3(5.1, 1.74, 2.29)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
 instrument = NodePath("Discharger/Discharger")
+panel_button = NodePath("WindingTap/WindingTap")
 angular_speed = Vector3(3.14, 0, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -148,21 +150,24 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(0.73, 0, -10.77)
+[node name="WindingTap" parent="Apparatus" instance=ExtResource("WindingTap")]
+position = Vector3(-4.348, 1.229, -15.322)
 
-[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(0.73, 0.54, -10.77)
+[node name="WindingFence" parent="Apparatus" instance=ExtResource("WindingFence")]
+position = Vector3(0.67, 0, -11.316)
+
+[node name="WindingFenceGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0.67, 1.19, -11.316)
 collision_layer = 2
 
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
-shape = SubResource("Guard12")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/WindingFenceGuard"]
+shape = SubResource("WindingFenceGuard")
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0.73, 1.21, -10.66)
+position = Vector3(-4.348, 1.254, -15.207)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

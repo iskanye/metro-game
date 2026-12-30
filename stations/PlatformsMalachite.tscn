@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/details/HeelMarks.glb" id="wear"]
 [ext_resource type="PackedScene" path="res://stations/models/JadeBezel.glb" id="JadeBezel"]
 [ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
 [ext_resource type="PackedScene" path="res://stations/JadeExit.tscn" id="street"]
@@ -93,6 +94,9 @@ shading_mode = 0
 size = Vector3(0.39, 3.2, 5.7)
 
 [node name="Platforms" type="Node3D"]
+
+[node name="HeelMarks" parent="." instance=ExtResource("wear")]
+position = Vector3(-19.68, 0, -8.31)
 
 [node name="Part2" instance=ExtResource("e0") parent="."]
 position = Vector3(0, 0, -18.4)

@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/RollerDrive.glb" id="RollerDrive"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/MailCart.glb" id="MailCart"]
 [ext_resource type="PackedScene" path="res://stations/service/Lockers.glb" id="Lockers"]
 [ext_resource type="PackedScene" path="res://rail/rooms/PostDrive.glb" id="PostDrive"]
 [ext_resource type="PackedScene" path="res://rail/rooms/PostRoom.glb" id="PostRoom"]
@@ -35,8 +36,8 @@ size = Vector3(7.703, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard9"]
 size = Vector3(7.21301, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard10"]
-size = Vector3(0.43, 1.08, 0.46)
+[sub_resource type="BoxShape3D" id="MailCartGuard"]
+size = Vector3(1.99, 1.505, 1.229)
 
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(2.62, 2, 1.39)
@@ -49,10 +50,11 @@ size = Vector3(10.105, 1.74, 1.252)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
 instrument = NodePath("Architecture/PostRoom")
+panel_button = NodePath("RollerDrive/RollerDrive")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(5.65, 0, 0)
 
@@ -126,21 +128,24 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
 shape = SubResource("Guard9")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(1.56, 0, -10.77)
+[node name="RollerDrive" parent="Apparatus" instance=ExtResource("RollerDrive")]
+position = Vector3(3.66, 0.944, -13.312)
 
-[node name="Guard10" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(1.56, 0.54, -10.77)
+[node name="MailCart" parent="Apparatus" instance=ExtResource("MailCart")]
+position = Vector3(-0.647, 0, -11.672)
+
+[node name="MailCartGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-0.647, 0.7525, -11.672)
 collision_layer = 2
 
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard10"]
-shape = SubResource("Guard10")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/MailCartGuard"]
+shape = SubResource("MailCartGuard")
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(1.56, 1.21, -10.66)
+position = Vector3(3.66, 0.969, -13.197)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

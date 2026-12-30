@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/BeamShutter.glb" id="BeamShutter"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/CoreRack.glb" id="CoreRack"]
 [ext_resource type="PackedScene" path="res://models/Ore.glb" id="Ore"]
 [ext_resource type="PackedScene" path="res://rail/rooms/PrismRoom.glb" id="PrismRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
@@ -48,8 +49,8 @@ size = Vector3(1.72195, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard12"]
 size = Vector3(3.81301, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard13"]
-size = Vector3(0.43, 1.08, 0.46)
+[sub_resource type="BoxShape3D" id="CoreRackGuard"]
+size = Vector3(1.084, 1.714, 2.908)
 
 [sub_resource type="BoxShape3D" id="Guard14"]
 size = Vector3(1.65, 1.74, 1.71)
@@ -74,10 +75,11 @@ size = Vector3(3.58, 1.74, 3.24)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
 instrument = NodePath("Spectrometer/Spectrometer")
+panel_button = NodePath("BeamShutter/BeamShutter")
 angular_speed = Vector3(0, 1.0472, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -177,21 +179,24 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
 shape = SubResource("Guard12")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(-0.67, 0, -10.77)
+[node name="BeamShutter" parent="Apparatus" instance=ExtResource("BeamShutter")]
+position = Vector3(1.044, 0.824, -12.906)
 
-[node name="Guard13" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-0.67, 0.54, -10.77)
+[node name="CoreRack" parent="Apparatus" instance=ExtResource("CoreRack")]
+position = Vector3(-2.649, 0, -11.6)
+
+[node name="CoreRackGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-2.649, 0.857, -11.6)
 collision_layer = 2
 
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
-shape = SubResource("Guard13")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/CoreRackGuard"]
+shape = SubResource("CoreRackGuard")
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-0.67, 1.21, -10.66)
+position = Vector3(1.044, 0.849, -12.791)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

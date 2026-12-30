@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/WaveBand.glb" id="WaveBand"]
 [ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="Desk"]
 [ext_resource type="PackedScene" path="res://rail/rooms/RelayCase.glb" id="RelayCase"]
 [ext_resource type="PackedScene" path="res://rail/rooms/ReceiverDrive.glb" id="ReceiverDrive"]
@@ -44,9 +44,6 @@ size = Vector3(1.903, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard10"]
 size = Vector3(6.21301, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard11"]
-size = Vector3(0.43, 1.08, 0.46)
-
 [sub_resource type="BoxShape3D" id="Guard12"]
 size = Vector3(2.65, 1.438, 0.94)
 
@@ -58,10 +55,11 @@ size = Vector3(3.58, 1.74, 3.58)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
 instrument = NodePath("Tuner/Tuner")
+panel_button = NodePath("WaveBand/WaveBand")
 angular_speed = Vector3(0, 1.0472, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -143,21 +141,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard10"]
 shape = SubResource("Guard10")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(1.32, 0, -10.77)
-
-[node name="Guard11" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(1.32, 0.54, -10.77)
-collision_layer = 2
-
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
-shape = SubResource("Guard11")
+[node name="WaveBand" parent="Apparatus" instance=ExtResource("WaveBand")]
+position = Vector3(5.739, 1.258, -9.424)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(1.32, 1.21, -10.66)
+position = Vector3(5.739, 1.283, -9.309)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/details/CatchDrain.glb" id="wear"]
 [ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
 [ext_resource type="PackedScene" path="res://stations/TideHall.tscn" id="hall"]
 
@@ -100,6 +101,9 @@ roughness = 0.77
 shading_mode = 0
 
 [node name="Platforms" type="Node3D"]
+
+[node name="CatchDrain" parent="." instance=ExtResource("wear")]
+position = Vector3(-12, 0, 11.56)
 
 [node name="Part2" instance=ExtResource("e0") parent="."]
 position = Vector3(0, 0, -6.2)

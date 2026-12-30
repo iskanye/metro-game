@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/HaulDrive.glb" id="HaulDrive"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/Wheelsets.glb" id="Wheelsets"]
 [ext_resource type="PackedScene" path="res://stations/service/OverhaulDrive.glb" id="OverhaulDrive"]
 [ext_resource type="PackedScene" path="res://stations/service/Inductor.glb" id="Inductor"]
 [ext_resource type="PackedScene" path="res://stations/service/Lockers.glb" id="Lockers"]
@@ -50,8 +51,11 @@ size = Vector3(2.668, 2.52, 0.146)
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(2.063, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="Guard12"]
-size = Vector3(0.43, 1.08, 0.46)
+[sub_resource type="BoxShape3D" id="WheelsetsGuard"]
+size = Vector3(4.424, 1.119, 1.121)
+
+[sub_resource type="BoxShape3D" id="HaulDriveGuard"]
+size = Vector3(1.43, 1.39, 0.908)
 
 [sub_resource type="BoxShape3D" id="Guard13"]
 size = Vector3(11, 1.74, 0.99)
@@ -150,12 +154,13 @@ distance_fade_length = 9
 
 [node name="Access" parent="." instance=ExtResource("PitSteps")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(1.3, -1.92, -6)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(0.72, 0.94, 0.714)
 script = ExtResource("operator")
 instrument = NodePath("Moving/ToolRack/ToolRack")
+panel_button = NodePath("HaulDrive/HaulDrive")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(7.84, 0, 0)
 
@@ -243,21 +248,31 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(1.43, 0, -8.11)
+[node name="HaulDrive" parent="Apparatus" instance=ExtResource("HaulDrive")]
+position = Vector3(4.26, 1.076, -10.06)
 
-[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(1.43, 0.54, -8.11)
+[node name="Wheelsets" parent="Apparatus" instance=ExtResource("Wheelsets")]
+position = Vector3(-3.61, 0, -8.646)
+
+[node name="WheelsetsGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-3.61, 0.5595, -8.646)
 collision_layer = 1
 
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
-shape = SubResource("Guard12")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/WheelsetsGuard"]
+shape = SubResource("WheelsetsGuard")
+
+[node name="HaulDriveGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(4.44, 0.695, -10.48)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/HaulDriveGuard"]
+shape = SubResource("HaulDriveGuard")
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(1.43, 1.21, -8)
+position = Vector3(4.26, 1.101, -9.945)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

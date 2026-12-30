@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://stations/service/QuayApproach.glb" id="QuayApproach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/SweepTrim.glb" id="SweepTrim"]
 [ext_resource type="PackedScene" path="res://models/Clock.glb" id="Clock"]
 [ext_resource type="PackedScene" path="res://stations/service/RadarDrive.glb" id="RadarDrive"]
 [ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="Desk"]
@@ -49,9 +49,6 @@ size = Vector3(1.768, 2.52, 0.146)
 
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(2.163, 2.52, 0.146)
-
-[sub_resource type="BoxShape3D" id="Guard12"]
-size = Vector3(0.43, 1.08, 0.46)
 
 [sub_resource type="BoxShape3D" id="Guard13"]
 size = Vector3(0.48, 1.03, 2.05)
@@ -151,10 +148,11 @@ distance_fade_enabled = true
 distance_fade_begin = 28
 distance_fade_length = 9
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, 0, -1.47)
 script = ExtResource("operator")
 instrument = NodePath("SweepGlass/SweepGlass")
+panel_button = NodePath("SweepTrim/SweepTrim")
 angular_speed = Vector3(0, 2.0944, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -244,21 +242,15 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(0.99, 0, -8.11)
-
-[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(0.99, 0.54, -8.11)
-collision_layer = 1
-
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
-shape = SubResource("Guard12")
+[node name="SweepTrim" parent="Apparatus" instance=ExtResource("SweepTrim")]
+position = Vector3(1.14, 1.119, -9.737)
+rotation = Vector3(0, 0.544, 0)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0.99, 1.21, -8)
+position = Vector3(1.19952, 1.144, -9.6386)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/details/MarbleMend.glb" id="wear"]
 [ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
 [ext_resource type="PackedScene" path="res://stations/PalaceExit.tscn" id="street"]
 [ext_resource type="PackedScene" path="res://stations/models/PalacePylon.glb" id="PalacePylon"]
@@ -92,6 +93,9 @@ shading_mode = 0
 size = Vector3(0.39, 3.2, 5.7)
 
 [node name="Platforms" type="Node3D"]
+
+[node name="MarbleMend" parent="." instance=ExtResource("wear")]
+position = Vector3(-29.78, 0, -6.66)
 
 [node name="Part2" instance=ExtResource("e0") parent="."]
 position = Vector3(0, 0, -18.4)

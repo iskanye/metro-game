@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/FeedMotor.glb" id="FeedMotor"]
 [ext_resource type="PackedScene" path="res://models/Ore.glb" id="Ore"]
 [ext_resource type="PackedScene" path="res://stations/service/DrillDrive.glb" id="DrillDrive"]
 [ext_resource type="PackedScene" path="res://stations/service/DrillRoom.glb" id="DrillRoom"]
@@ -48,9 +48,6 @@ size = Vector3(4.49929, 2.52, 0.146)
 
 [sub_resource type="BoxShape3D" id="Guard11"]
 size = Vector3(4.323, 2.52, 0.146)
-
-[sub_resource type="BoxShape3D" id="Guard12"]
-size = Vector3(0.43, 1.08, 0.46)
 
 [sub_resource type="BoxShape3D" id="Guard13"]
 size = Vector3(1.65, 1.74, 1.71)
@@ -160,11 +157,12 @@ distance_fade_length = 9
 
 [node name="Access" parent="." instance=ExtResource("CoreSteps")]
 
-[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, 4.76, -13)
 scale = Vector3(0.76, 0.94, 0.61)
 script = ExtResource("operator")
 instrument = NodePath("FeedColumn/FeedColumn")
+panel_button = NodePath("FeedMotor/FeedMotor")
 angular_speed = Vector3(0, 6.28, 0)
 stroke = Vector3(0, -1.1, 0)
 
@@ -256,21 +254,14 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
-[node name="Switch" parent="Apparatus" instance=ExtResource("PowerKey")]
-position = Vector3(-1.33, 0, -8.11)
-
-[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-1.33, 0.54, -8.11)
-collision_layer = 1
-
-[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
-shape = SubResource("Guard12")
+[node name="FeedMotor" parent="Apparatus" instance=ExtResource("FeedMotor")]
+position = Vector3(-1.6, 1.288, -11.02)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.33, 1.21, -8)
+position = Vector3(-1.6, 1.313, -10.905)
 light_color = Color(0.411765, 1, 0.74902, 1)
-light_energy = 1.22
-omni_range = 1.48
+light_energy = 0.31
+omni_range = 0.91
 omni_attenuation = 0.79
 distance_fade_enabled = true
 distance_fade_begin = 36

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/details/Windfall.glb" id="wear"]
 [ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/TrackDrain120.res" id="Drain"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/WireSupports.res" id="WireSupports"]
@@ -110,6 +111,9 @@ roughness = 0.77
 shading_mode = 0
 
 [node name="Platforms" type="Node3D"]
+
+[node name="Windfall" parent="." instance=ExtResource("wear") groups=["sunlit"]]
+position = Vector3(-19.99, 0, 8.547)
 
 [node name="Part2" groups=["sunlit"] instance=ExtResource("e0") parent="."]
 position = Vector3(0, 0, -6.2)
