@@ -101,7 +101,7 @@ pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin2")
 metadata/title = "Контакт"
-metadata/hint = "На старом пульте диспетчера у окна."
+metadata/hint = "На пульте диспетчера в восточном цехе."
 metadata/story = "На обороте нацарапано «Лида, встречай».\nПодписи нет. Только номер смены."
 
 [node name="Glint" type="Sprite3D" parent="Badges/Badge02"]
@@ -326,7 +326,7 @@ pixel_size = 0.0015
 billboard = 1
 texture = ExtResource("pin11")
 metadata/title = "Золотая рыбка"
-metadata/hint = "У аквариума в вестибюле."
+metadata/hint = "У аквариума в зале с фонтанами."
 metadata/story = "В первый день работы дети дали рыбкам\nимена всех пяти станций."
 
 [node name="Glint" type="Sprite3D" parent="Badges/Badge11"]

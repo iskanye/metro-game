@@ -4,13 +4,19 @@ const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
 const Walker := preload("res://player/walker.gd")
 const Soundscape := preload("res://sound/soundscape.gd")
+const TUNNEL_FADE := 38.0
 
 var clock := 0.0
 var last_visible := INF
+var tunnel_shade := -1.0
 var update_timer := 0.0
 
 @onready var sections := get_tree().get_nodes_in_group("line_sections")
 @onready var sun: DirectionalLight3D = $Evening/Sun
+@onready var sky: Environment = $Evening.environment
+@onready var ambient := sky.ambient_light_energy
+@onready var fog_energy := sky.fog_light_energy
+@onready var sunlight := sun.light_energy
 @onready var walker: Walker = $Walker
 @onready var trains: Array[Train] = [$East, $West]
 @onready var audio: Soundscape = $Audio
@@ -28,14 +34,19 @@ func _ready() -> void:
 
 func update_view() -> void:
 	var here := walker.position.x
+	var cover := maxf(Route.WEST_PORTAL - here, here - Route.EAST_PORTAL)
+	var distance := absf(walker.local_x()) - 60.0
+	var darkness := smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
+	if darkness != tunnel_shade:
+		tunnel_shade = darkness
+		sky.ambient_light_energy = lerpf(ambient, 0.026, darkness)
+		sky.fog_light_energy = lerpf(fog_energy, 0.045, darkness)
+		sun.light_energy = sunlight * (1.0 - darkness)
+	sun.visible = cover < TUNNEL_FADE
 	if absf(here - last_visible) > 15.0:
 		last_visible = here
-		var outdoors := false
 		for section in sections:
 			section.visible = absf(here - section.position.x) < 310
-			if section.visible and section.is_in_group("viaduct"):
-				outdoors = true
-		sun.visible = outdoors
 		$Line/Bridge.visible = absf(here - $Line/Bridge.position.x) < 450
 
 

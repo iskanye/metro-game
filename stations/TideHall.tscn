@@ -1,0 +1,732 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://stations/meshes/Ashlar.res" id="Ashlar"]
+[ext_resource type="PackedScene" path="res://stations/UpperStair.tscn" id="stair"]
+[ext_resource type="Texture2D" path="res://surfaces/terrazzo_tiles.jpg" id="floor"]
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.686275, 0.756863, 0.796078, 1)
+roughness = 0.62
+albedo_texture = ExtResource("floor")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.27, 0.27, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="Rail"]
+albedo_color = Color(0.690196, 0.843137, 0.862745, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.027451, 0.27451, 0.415686, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+albedo_color = Color(0.603922, 1, 0.996078, 1)
+roughness = 0.62
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.0470588, 0.101961, 0.156863, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.203922, 0.403922, 0.47451, 1)
+roughness = 0.62
+
+[sub_resource type="BoxShape3D" id="SouthWest"]
+size = Vector3(3.44, 1, 0.115)
+
+[sub_resource type="BoxShape3D" id="SouthWestNewel"]
+size = Vector3(0.115, 1, 1.3)
+
+[sub_resource type="BoxShape3D" id="SouthEast"]
+size = Vector3(3.44, 1, 0.115)
+
+[sub_resource type="BoxShape3D" id="SouthEastNewel"]
+size = Vector3(0.115, 1, 1.3)
+
+[sub_resource type="BoxShape3D" id="NorthWest"]
+size = Vector3(3.44, 1, 0.115)
+
+[sub_resource type="BoxShape3D" id="NorthWestNewel"]
+size = Vector3(0.115, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="NorthEast"]
+size = Vector3(3.44, 1, 0.115)
+
+[sub_resource type="BoxShape3D" id="NorthEastNewel"]
+size = Vector3(0.115, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="West"]
+size = Vector3(0.125, 1, 9.95)
+
+[sub_resource type="BoxShape3D" id="East"]
+size = Vector3(0.125, 1, 9.95)
+
+[sub_resource type="BoxShape3D" id="Post"]
+size = Vector3(0.5, 3.4, 0.52)
+
+[sub_resource type="BoxShape3D" id="Counter"]
+size = Vector3(1.18, 2.3, 4.34)
+
+[sub_resource type="BoxShape3D" id="Gate"]
+size = Vector3(0.65, 2.31, 3.45)
+
+[node name="TideHall" type="Node3D"]
+
+[node name="South" parent="." instance=ExtResource("stair")]
+position = Vector3(0, 0, 11.2)
+
+[node name="North" parent="." instance=ExtResource("stair")]
+position = Vector3(0, 0, -14.76)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Bridge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.5, -1.68)
+scale = Vector3(10, 0.26, 9.96)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Floor")
+
+[node name="SouthApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.5, 3.95)
+scale = Vector3(3.25, 0.26, 1.3)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Floor")
+
+[node name="SouthWest" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 4.1, 3.3)
+scale = Vector3(3.44, 0.94, 0.115)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthWestTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 4.61, 3.3)
+scale = Vector3(3.465, 0.08, 0.14)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthWestLight" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 3.89, 3.3)
+scale = Vector3(3.47, 0.07, 0.145)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="SouthWestGuard" type="StaticBody3D" parent="."]
+position = Vector3(-3.28, 4.13, 3.3)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="SouthWestGuard"]
+shape = SubResource("SouthWest")
+
+[node name="SouthWestNewel" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 4.1, 3.95)
+scale = Vector3(0.115, 0.94, 1.3)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthWestNewelTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 4.61, 3.95)
+scale = Vector3(0.14, 0.08, 1.325)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthWestNewelLight" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 3.89, 3.95)
+scale = Vector3(0.145, 0.07, 1.33)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="SouthWestNewelGuard" type="StaticBody3D" parent="."]
+position = Vector3(-1.57, 4.13, 3.95)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="SouthWestNewelGuard"]
+shape = SubResource("SouthWestNewel")
+
+[node name="SouthEast" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 4.1, 3.3)
+scale = Vector3(3.44, 0.94, 0.115)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthEastTrim" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 4.61, 3.3)
+scale = Vector3(3.465, 0.08, 0.14)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthEastLight" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 3.89, 3.3)
+scale = Vector3(3.47, 0.07, 0.145)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="SouthEastGuard" type="StaticBody3D" parent="."]
+position = Vector3(3.28, 4.13, 3.3)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="SouthEastGuard"]
+shape = SubResource("SouthEast")
+
+[node name="SouthEastNewel" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 4.1, 3.95)
+scale = Vector3(0.115, 0.94, 1.3)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthEastNewelTrim" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 4.61, 3.95)
+scale = Vector3(0.14, 0.08, 1.325)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthEastNewelLight" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 3.89, 3.95)
+scale = Vector3(0.145, 0.07, 1.33)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="SouthEastNewelGuard" type="StaticBody3D" parent="."]
+position = Vector3(1.57, 4.13, 3.95)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="SouthEastNewelGuard"]
+shape = SubResource("SouthEastNewel")
+
+[node name="SouthSign" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.14, 11.2)
+scale = Vector3(3.38, 0.54, 0.11)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthUp" type="Label3D" parent="."]
+position = Vector3(0, 3.14, 11.26)
+text = "↑   Вестибюль"
+font_size = 64
+pixel_size = 0.0053
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="SouthHook-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.08, 4.69, 11.2)
+scale = Vector3(0.035, 2.59, 0.035)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthHook1" type="MeshInstance3D" parent="."]
+position = Vector3(1.08, 4.69, 11.2)
+scale = Vector3(0.035, 2.59, 0.035)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="SouthDown" type="Label3D" parent="."]
+position = Vector3(2.98, 4.27, 3.233)
+rotation = Vector3(0, 3.14159, 0)
+text = "Путь 1"
+font_size = 64
+pixel_size = 0.005
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="SouthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 4.95, 3.95)
+light_color = Color(0.627451, 0.92549, 1, 1)
+light_energy = 1.25
+omni_range = 4.9
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="NorthApron" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.5, -7.41)
+scale = Vector3(3.25, 0.26, 1.5)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Floor")
+
+[node name="NorthWest" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 4.1, -6.66)
+scale = Vector3(3.44, 0.94, 0.115)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthWestTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 4.61, -6.66)
+scale = Vector3(3.465, 0.08, 0.14)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthWestLight" type="MeshInstance3D" parent="."]
+position = Vector3(-3.28, 3.89, -6.66)
+scale = Vector3(3.47, 0.07, 0.145)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthWestGuard" type="StaticBody3D" parent="."]
+position = Vector3(-3.28, 4.13, -6.66)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="NorthWestGuard"]
+shape = SubResource("NorthWest")
+
+[node name="NorthWestNewel" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 4.1, -7.41)
+scale = Vector3(0.115, 0.94, 1.5)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthWestNewelTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 4.61, -7.41)
+scale = Vector3(0.14, 0.08, 1.525)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthWestNewelLight" type="MeshInstance3D" parent="."]
+position = Vector3(-1.57, 3.89, -7.41)
+scale = Vector3(0.145, 0.07, 1.53)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthWestNewelGuard" type="StaticBody3D" parent="."]
+position = Vector3(-1.57, 4.13, -7.41)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="NorthWestNewelGuard"]
+shape = SubResource("NorthWestNewel")
+
+[node name="NorthEast" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 4.1, -6.66)
+scale = Vector3(3.44, 0.94, 0.115)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthEastTrim" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 4.61, -6.66)
+scale = Vector3(3.465, 0.08, 0.14)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthEastLight" type="MeshInstance3D" parent="."]
+position = Vector3(3.28, 3.89, -6.66)
+scale = Vector3(3.47, 0.07, 0.145)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthEastGuard" type="StaticBody3D" parent="."]
+position = Vector3(3.28, 4.13, -6.66)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="NorthEastGuard"]
+shape = SubResource("NorthEast")
+
+[node name="NorthEastNewel" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 4.1, -7.41)
+scale = Vector3(0.115, 0.94, 1.5)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthEastNewelTrim" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 4.61, -7.41)
+scale = Vector3(0.14, 0.08, 1.525)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthEastNewelLight" type="MeshInstance3D" parent="."]
+position = Vector3(1.57, 3.89, -7.41)
+scale = Vector3(0.145, 0.07, 1.53)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthEastNewelGuard" type="StaticBody3D" parent="."]
+position = Vector3(1.57, 4.13, -7.41)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="NorthEastNewelGuard"]
+shape = SubResource("NorthEastNewel")
+
+[node name="NorthSign" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.14, -14.76)
+scale = Vector3(3.38, 0.54, 0.11)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthUp" type="Label3D" parent="."]
+position = Vector3(0, 3.14, -14.82)
+rotation = Vector3(0, 3.14159, 0)
+text = "↑   Вестибюль"
+font_size = 64
+pixel_size = 0.0053
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="NorthHook-1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.08, 5.2, -14.76)
+scale = Vector3(0.035, 3.6, 0.035)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthHook1" type="MeshInstance3D" parent="."]
+position = Vector3(1.08, 5.2, -14.76)
+scale = Vector3(0.035, 3.6, 0.035)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="NorthDown" type="Label3D" parent="."]
+position = Vector3(2.98, 4.27, -6.593)
+text = "Путь 2"
+font_size = 64
+pixel_size = 0.005
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="NorthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 4.95, -7.41)
+light_color = Color(0.627451, 0.92549, 1, 1)
+light_energy = 1.25
+omni_range = 4.9
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="West" type="MeshInstance3D" parent="."]
+position = Vector3(-4.94, 4.1, -1.68)
+scale = Vector3(0.125, 0.94, 9.95)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="WestTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-4.94, 4.61, -1.68)
+scale = Vector3(0.15, 0.08, 9.975)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="WestLight" type="MeshInstance3D" parent="."]
+position = Vector3(-4.94, 3.89, -1.68)
+scale = Vector3(0.155, 0.07, 9.98)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="WestGuard" type="StaticBody3D" parent="."]
+position = Vector3(-4.94, 4.13, -1.68)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="WestGuard"]
+shape = SubResource("West")
+
+[node name="WestStrip" type="MeshInstance3D" parent="."]
+position = Vector3(-4.91, 3.45, -1.68)
+scale = Vector3(0.21, 0.1, 9.96)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="WestSoffit" type="MeshInstance3D" parent="."]
+position = Vector3(-4.61, 3.344, -1.68)
+scale = Vector3(0.19, 0.035, 9.96)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="WestHall" type="OmniLight3D" parent="."]
+position = Vector3(-2.7, 5.58, -1.68)
+light_color = Color(0.643137, 0.92549, 1, 1)
+light_energy = 1.07
+omni_range = 6.2
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="WestPier0" type="MeshInstance3D" parent="."]
+position = Vector3(-4.56, 1.7, 2.82)
+scale = Vector3(0.49, 3.4, 0.51)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="East" type="MeshInstance3D" parent="."]
+position = Vector3(4.94, 4.1, -1.68)
+scale = Vector3(0.125, 0.94, 9.95)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="EastTrim" type="MeshInstance3D" parent="."]
+position = Vector3(4.94, 4.61, -1.68)
+scale = Vector3(0.15, 0.08, 9.975)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="EastLight" type="MeshInstance3D" parent="."]
+position = Vector3(4.94, 3.89, -1.68)
+scale = Vector3(0.155, 0.07, 9.98)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="EastGuard" type="StaticBody3D" parent="."]
+position = Vector3(4.94, 4.13, -1.68)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="EastGuard"]
+shape = SubResource("East")
+
+[node name="EastStrip" type="MeshInstance3D" parent="."]
+position = Vector3(4.91, 3.45, -1.68)
+scale = Vector3(0.21, 0.1, 9.96)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="EastSoffit" type="MeshInstance3D" parent="."]
+position = Vector3(4.61, 3.344, -1.68)
+scale = Vector3(0.19, 0.035, 9.96)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="EastHall" type="OmniLight3D" parent="."]
+position = Vector3(2.7, 5.58, -1.68)
+light_color = Color(0.643137, 0.92549, 1, 1)
+light_energy = 1.07
+omni_range = 6.2
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="EastPier0" type="MeshInstance3D" parent="."]
+position = Vector3(4.56, 1.7, 2.82)
+scale = Vector3(0.49, 3.4, 0.51)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="WestSupport" type="StaticBody3D" parent="."]
+position = Vector3(-4.56, 1.7, 2.82)
+
+[node name="Solid" type="CollisionShape3D" parent="WestSupport"]
+shape = SubResource("Post")
+
+[node name="EastSupport" type="StaticBody3D" parent="."]
+position = Vector3(4.56, 1.7, 2.82)
+
+[node name="Solid" type="CollisionShape3D" parent="EastSupport"]
+shape = SubResource("Post")
+
+[node name="Booth" type="StaticBody3D" parent="."]
+position = Vector3(-4.18, 4.78, -1.7)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Booth"]
+shape = SubResource("Counter")
+
+[node name="Kiosk" type="MeshInstance3D" parent="."]
+position = Vector3(-4.18, 4.76, -1.7)
+scale = Vector3(1.15, 2.26, 4.28)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(-4.18, 5.82, -1.7)
+scale = Vector3(1.19, 0.06, 4.32)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="Countertop" type="MeshInstance3D" parent="."]
+position = Vector3(-4.18, 4.57, -1.7)
+scale = Vector3(1.42, 0.09, 4.32)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Brass-1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.596, 5.05, -2.7)
+scale = Vector3(0.05, 0.94, 1.56)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Window-1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.56, 5.05, -2.7)
+scale = Vector3(0.06, 0.85, 1.47)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glass")
+
+[node name="Slot-1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.518, 4.7, -2.7)
+scale = Vector3(0.04, 0.18, 0.4)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Dark")
+
+[node name="Grille-1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.515, 5.11, -2.7)
+scale = Vector3(0.04, 0.7, 0.027)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Brass1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.596, 5.05, -0.7)
+scale = Vector3(0.05, 0.94, 1.56)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Window1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.56, 5.05, -0.7)
+scale = Vector3(0.06, 0.85, 1.47)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glass")
+
+[node name="Slot1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.518, 4.7, -0.7)
+scale = Vector3(0.04, 0.18, 0.4)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Dark")
+
+[node name="Grille1" type="MeshInstance3D" parent="."]
+position = Vector3(-3.515, 5.11, -0.7)
+scale = Vector3(0.04, 0.7, 0.027)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Tickets" type="Label3D" parent="."]
+position = Vector3(-3.57, 5.66, -1.7)
+rotation = Vector3(0, 1.5708, 0)
+text = "К А С С Ы"
+font_size = 64
+pixel_size = 0.0041
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Gate" type="MeshInstance3D" parent="."]
+position = Vector3(4.49, 4.77, -1.68)
+scale = Vector3(0.62, 2.3, 3.44)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="Barrier" type="StaticBody3D" parent="."]
+position = Vector3(4.49, 4.77, -1.68)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Barrier"]
+shape = SubResource("Gate")
+
+[node name="Door-1" type="MeshInstance3D" parent="."]
+position = Vector3(4.14, 4.59, -2.37)
+scale = Vector3(0.1, 1.94, 1.33)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glass")
+
+[node name="Push-1" type="MeshInstance3D" parent="."]
+position = Vector3(4.06, 4.65, -2.37)
+scale = Vector3(0.1, 0.072, 1.27)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Door1" type="MeshInstance3D" parent="."]
+position = Vector3(4.14, 4.59, -0.99)
+scale = Vector3(0.1, 1.94, 1.33)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glass")
+
+[node name="Push1" type="MeshInstance3D" parent="."]
+position = Vector3(4.06, 4.65, -0.99)
+scale = Vector3(0.1, 0.072, 1.27)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="Street" type="Label3D" parent="."]
+position = Vector3(4.15, 5.74, -1.68)
+rotation = Vector3(0, -1.5708, 0)
+text = "К набережной"
+font_size = 64
+pixel_size = 0.0046
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Crossbeam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.28, 2.82)
+scale = Vector3(9.71, 0.19, 0.52)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="Spine" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, -1.7)
+scale = Vector3(0.42, 0.12, 9.85)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="Keel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.23, -1.7)
+scale = Vector3(0.14, 0.06, 9.86)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthBeam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.28, -6.32)
+scale = Vector3(9.71, 0.19, 0.52)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="WestStrut" type="MeshInstance3D" parent="."]
+position = Vector3(-4.55, 4.64, -6.29)
+scale = Vector3(0.14, 2.72, 0.23)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="WestName" type="Label3D" parent="."]
+position = Vector3(-5.012, 4.27, -1.67)
+rotation = Vector3(0, -1.5708, 0)
+text = "Б А С С Е Й Н"
+font_size = 64
+pixel_size = 0.007
+outline_size = 0
+modulate = Color(0.760784, 0.980392, 1, 1)
+
+[node name="EastStrut" type="MeshInstance3D" parent="."]
+position = Vector3(4.55, 4.64, -6.29)
+scale = Vector3(0.14, 2.72, 0.23)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Rail")
+
+[node name="EastName" type="Label3D" parent="."]
+position = Vector3(5.012, 4.27, -1.67)
+rotation = Vector3(0, 1.5708, 0)
+text = "Б А С С Е Й Н"
+font_size = 64
+pixel_size = 0.007
+outline_size = 0
+modulate = Color(0.760784, 0.980392, 1, 1)
+
+[node name="NorthBoard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.9, -8.118)
+scale = Vector3(3.04, 0.69, 0.084)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="NorthBand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.56, -8.095)
+scale = Vector3(3.05, 0.035, 0.073)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="NorthDirections" type="Label3D" parent="."]
+position = Vector3(0, 1.93, -8.07)
+text = "←   К пути 1   →"
+font_size = 64
+pixel_size = 0.0053
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+
+[node name="SouthBoard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.9, 4.558)
+scale = Vector3(3.04, 0.69, 0.084)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Enamel")
+
+[node name="SouthBand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.56, 4.535)
+scale = Vector3(3.05, 0.035, 0.073)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Glow")
+
+[node name="SouthDirections" type="Label3D" parent="."]
+position = Vector3(0, 1.93, 4.51)
+rotation = Vector3(0, 3.14159, 0)
+text = "←   К пути 2   →"
+font_size = 64
+pixel_size = 0.0053
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)

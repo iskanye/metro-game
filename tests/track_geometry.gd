@@ -13,11 +13,22 @@ const CEILINGS := [
 
 
 static func ceiling_fits(building: Node3D, section: Vector2) -> bool:
+	if section == Vector2(-14, 4.23):
+		# The north flight at Pool opens through the lower canopy.
+		return (
+			_ceiling_span(building, section, -60, -14)
+			and _ceiling_span(building, Vector2(-14, 7), -14, -10)
+			and _ceiling_span(building, section, -10, 60)
+		)
+	return _ceiling_span(building, section, -60, 60)
+
+
+static func _ceiling_span(building: Node3D, section: Vector2, left: int, right: int) -> bool:
 	# Probe the rendered triangles every metre, including both ends of each canopy.
 	var samples := PackedByteArray()
-	samples.resize(120)
+	samples.resize(right - left)
 	var up := Vector3.UP * 0.025
-	var origin := Vector3(-59.65, section.y, section.x)
+	var origin := Vector3(left + 0.35, section.y, section.x)
 	var local := building.global_transform.affine_inverse()
 	for part: MeshInstance3D in building.find_children("*", "MeshInstance3D", true, false):
 		var pose := local * part.global_transform
@@ -40,8 +51,25 @@ static func ceiling_fits(building: Node3D, section: Vector2) -> bool:
 	return not samples.has(0)
 
 
-static func passages_fit(platforms: Node3D, station: int) -> bool:
+static func _headroom(building: Node3D, flight: Node3D) -> bool:
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	var landing: Vector3 = flight.get_node("Landing").position
+	for step in 23:
+		for x in [-1.12, 0.0, 1.12]:
+			var feet := flight.to_global(landing * (step / 22.0) + Vector3.RIGHT * x)
+			if _intersects(parts, feet + Vector3.UP * 0.24, feet + Vector3.UP * 1.93):
+				return false
+	return true
+
+
+static func passages_fit(building: Node3D, station: int) -> bool:
+	for flight in building.get_tree().get_nodes_in_group("upper_stairs"):
+		if building.is_ancestor_of(flight) and not _headroom(building, flight):
+			return false
+	var platforms: Node3D = building.get_node("Platforms")
 	var parts := platforms.find_children("*", "MeshInstance3D", true, false)
+	if station == Route.POOL:
+		return _pool_passages_fit(platforms, parts)
 	var far := -3.70 if Route.is_island(station) else -8.16
 	for x in [-36.0, 36.0]:
 		for z in [far, 5.45]:
@@ -52,6 +80,22 @@ static func passages_fit(platforms: Node3D, station: int) -> bool:
 				if not _intersects(parts, lip - along * 0.2, lip + along * 0.1):
 					return false
 				if _intersects(parts, lip + along * 0.11, lip + along * 0.5):
+					return false
+	return true
+
+
+static func _pool_passages_fit(platforms: Node3D, parts: Array) -> bool:
+	for x in [-36, 36]:
+		for z in [-12, 9]:
+			var foot := platforms.to_global(Vector3(x, 0, z))
+			if not _intersects(parts, foot + Vector3.UP, foot + Vector3.DOWN):
+				return false
+	# Clearance for the highest cab and its fittings under the ticket hall.
+	for z in [-6.2, 0.0]:
+		for offset in [-1.45, 0.0, 1.45]:
+			for i in range(-36, -11):
+				var p := platforms.to_global(Vector3(i * 0.5, 0, z + offset))
+				if _intersects(parts, p + Vector3.UP * 0.04, p + Vector3.UP * 3.16):
 					return false
 	return true
 
@@ -219,3 +263,65 @@ static func _blocked(faces: PackedVector3Array, start: Vector3, end: Vector3) ->
 		):
 			return true
 	return false
+
+
+static func platform_spans(station: Node3D, z: float) -> Array[Vector2]:
+	# Check the rendered lip, including the narrower slabs at the stairs.
+	var building := station.get_node("Building")
+	var spans: Array[Vector2] = []
+	for part in building.get_children() + building.get_node("Platforms").get_children():
+		if not part is MeshInstance3D:
+			continue
+		var bounds: AABB = part.transform * part.get_aabb()
+		if bounds.position.y > 0.001 or bounds.end.y < -0.001:
+			continue
+		var faces: PackedVector3Array = part.transform * part.mesh.get_faces()
+		for i in range(0, faces.size(), 3):
+			if maxf(absf(faces[i].y), maxf(absf(faces[i + 1].y), absf(faces[i + 2].y))) > 0.001:
+				continue
+			for j in 3:
+				var a := faces[i + j]
+				var b := faces[i + (j + 1) % 3]
+				# Short edges belong to the end barriers.
+				if absf(a.z - z) < 0.001 and absf(b.z - z) < 0.001 and absf(a.x - b.x) > 1:
+					spans.append(Vector2(minf(a.x, b.x), maxf(a.x, b.x)))
+	spans.sort()
+	return spans
+
+
+static func enclosed(building: Node3D) -> bool:
+	var wall := building.get_node("GalleryWall") as MeshInstance3D
+	var material := wall.material_override as StandardMaterial3D
+	if material.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		return false
+	for x in range(-59, 60, 2):
+		for y in [0.2, 1.6, 5.9]:
+			var p := building.to_global(Vector3(x, y, 33.85))
+			if not _intersects([wall], p + Vector3.FORWARD, p + Vector3.BACK):
+				return false
+	return true
+
+
+static func supports_fit(platforms: Node3D, index: int) -> bool:
+	var pattern := {0: "Truss*", 1: "Vault*", 4: "Rib*"}
+	var heights := {0: Vector2(3.67, 4.748), 1: Vector2(4.79, 7), 4: Vector2(4.727, 7.055)}
+	var supports := platforms.find_children(pattern[index], "MeshInstance3D", true, false)
+	if supports.size() != 15:
+		return false
+	for support: MeshInstance3D in supports:
+		var bounds := support.transform * support.get_aabb()
+		var ends := Vector2(bounds.position.y, bounds.end.y)
+		if ends.distance_to(heights[index]) > 0.001:
+			return false
+	return true
+
+
+static func bore_fits(wall: Mesh) -> bool:
+	var faces := wall.get_faces()
+	for i in range(0, faces.size(), 3):
+		for j in 3:
+			var a := faces[i + j].slide(Vector3.UP)
+			var b := faces[i + (j + 1) % 3].slide(Vector3.UP)
+			if Geometry3D.get_closest_point_to_segment(Vector3.ZERO, a, b).length() < 3:
+				return false
+	return not faces.is_empty()

@@ -11,6 +11,7 @@ const Gamepad := preload("res://player/gamepad.gd")
 const PLATFORM_MASK := 1
 const TRACK_MASK := 2
 const STAIR_MASK := 4
+const UPPER_MASK := 8
 const PACE := 2.12
 const FAST_PACE := 4.8
 
@@ -27,6 +28,7 @@ var stand_position := Vector3.ZERO
 @onready var touch: Touch = $Touch
 @onready var gamepad: Gamepad = $Gamepad
 @onready var seats := get_tree().get_nodes_in_group("bench_seats")
+@onready var flights := get_tree().get_nodes_in_group("upper_stairs")
 
 
 func _ready() -> void:
@@ -72,7 +74,7 @@ func sit() -> void:
 		)
 		seated = false
 		return
-	if track >= 0 or stair != 0:
+	if collision_mask != PLATFORM_MASK:
 		return
 	var spot := position
 	var yaw := rotation.y
@@ -175,6 +177,28 @@ func walk_tracks(train: Train) -> void:
 	position = center + Vector3(0, height, z * width)
 
 
+func walk_upstairs(previous: Vector3) -> bool:
+	# Each flight starts at platform level and rises along its local -Z axis.
+	# Walkers directly beneath the concourse stay on the platform layer.
+	var upstairs := collision_mask == UPPER_MASK
+	for flight: Node3D in flights:
+		var point := flight.to_local(position)
+		if absf(point.x) > 1.27:
+			continue
+		var top: Vector3 = flight.get_node("Landing").position
+		var before := flight.to_local(previous)
+		if not upstairs and (before.z < 0.0 or point.z >= 0.0):
+			continue
+		if point.z < top.z and before.z <= top.z:
+			continue
+		if point.z > 0.0 and before.z > 0.0:
+			continue
+		collision_mask = UPPER_MASK if point.z < 0.0 else PLATFORM_MASK
+		position.y = flight.global_position.y + top.y * clampf(point.z / top.z, 0.0, 1.0)
+		return true
+	return upstairs
+
+
 func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 	var x := local_x()
 	var z := local_z()
@@ -188,8 +212,11 @@ func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 			stair = 0
 			collision_mask = PLATFORM_MASK
 		return
+	if walk_upstairs(previous):
+		return
 	if (
-		absf(absf(x) - 36.0) < 1.049
+		station != Route.POOL
+		and absf(absf(x) - 36.0) < 1.049
 		and z > far_landing
 		and z < 12.05
 		and (previous_z >= 12.05 or previous_z <= far_landing)
@@ -298,7 +325,7 @@ func follow_train(car: Train, coach: Node3D, before: Transform3D, was_open: bool
 			passenger.z = clampf(passenger.z, -1.045, 1.045)
 		position = coach.to_global(passenger)
 		rotate_y(coach.global_rotation.y - before.basis.get_euler().y)
-	elif was_open and not car.boarding and track < 0 and stair == 0.0:
+	elif was_open and not car.boarding and collision_mask == PLATFORM_MASK:
 		var dz: float = position.z - car.position.z
 		if dz * car.side >= 0.0 and absf(dz) < 1.815 and absf(position.x - car.position.x) < 32:
 			position.z = car.position.z + car.side * 1.86

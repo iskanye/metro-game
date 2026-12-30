@@ -4,6 +4,7 @@ const NAMES := ["Заводская", "Малахитовая", "Заречье"
 const SPACING := 2520.0
 const TRACK_SPACING := 6.2
 const ORIGIN := 2
+const POOL := 3
 const ISLANDS := [0, 1, 4]
 # X is timetable chainage. Y is elevation relative to Заречье, +Z points south.
 const STOPS := [
@@ -14,7 +15,9 @@ const STOPS := [
 	Vector3(5040, 30, -220),
 ]
 const STRAIGHT := 360.0
-const EAST_SPURS := [-4830.0, -2730.0, -2210.0, -310.0, 310.0, 2310.0, 2830.0, 4830.0]
+const WEST_PORTAL := -1060.0
+const EAST_PORTAL := 1460.0
+const EAST_SPURS := [-4830.0, -2730.0, -2310.0, -2210.0, 2210.0, 2310.0, 2830.0, 4830.0]
 const WEST_SPURS := [-4730.0, -2210.0, 2210.0, 4730.0]
 
 
@@ -42,6 +45,9 @@ static func point(lane: int, x: float) -> Vector3:
 		var t := (distance - STRAIGHT) / span
 		var target: Vector3 = STOPS[next]
 		result = center.lerp(target, smoothstep(0.0, 1.0, t))
+		# The eastern tunnel dips under the old town before climbing to the terminus.
+		if mini(station, next) == POOL:
+			result.y -= 14.0 * sin(PI * t) ** 2
 		if lane == 1:
 			# Project the perpendicular tunnel spacing onto Z using the smoothstep slope.
 			var slope := (target.z - center.z) * 6.0 * t * (1.0 - t) / span

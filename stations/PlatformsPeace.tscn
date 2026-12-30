@@ -1,5 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://stations/meshes/Ashlar.res" id="Ashlar"]
+
+[ext_resource type="ArrayMesh" path="res://stations/meshes/PalacePier.res" id="PalacePier"]
+[ext_resource type="ArrayMesh" path="res://stations/meshes/GiltRib.res" id="GiltRib"]
+[ext_resource type="PackedScene" path="res://stations/PeaceGallery.tscn" id="hall"]
+
 [ext_resource type="ArrayMesh" path="res://stations/meshes/IslandPortals.res" id="Portals"]
 [ext_resource type="PackedScene" path="res://rail/Bed.tscn" id="e0"]
 [ext_resource type="Texture2D" path="res://surfaces/terrazzo_tiles.jpg" id="e1"]
@@ -15,7 +21,6 @@
 [ext_resource type="PackedScene" path="res://stations/DepartureBoard.tscn" id="board"]
 [ext_resource type="PackedScene" path="res://stations/SignHangers.tscn" id="hangers"]
 [ext_resource type="PackedScene" path="res://stations/StairLight.tscn" id="stair_light"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteArcade.res" id="mesh0"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteFacade5.res" id="mesh1"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteFacade16.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteBeam21.res" id="mesh3"]
@@ -103,7 +108,7 @@ albedo_color = Color(0.37,0.54,0.65,0.13)
 roughness = 0.22
 
 [sub_resource type="BoxShape3D" id="s64"]
-size = Vector3(1.42, 4, 1.42)
+size = Vector3(4.09, 4, 1.64)
 
 [sub_resource type="ShaderMaterial" id="s65"]
 shader = ExtResource("e5")
@@ -135,6 +140,22 @@ roughness = 0.77
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 roughness = 0.77
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.94902, 0.862745, 0.698039, 1)
+roughness = 0.62
+albedo_texture = ExtResource("e2")
+uv1_triplanar = true
+uv1_scale = Vector3(0.27, 0.27, 0.27)
+
+[sub_resource type="StandardMaterial3D" id="Wine"]
+albedo_color = Color(0.454902, 0.0509804, 0.113725, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Pearl"]
+albedo_color = Color(1, 0.92549, 0.686275, 1)
+roughness = 0.62
 shading_mode = 0
 
 [node name="Platforms" type="Node3D"]
@@ -283,7 +304,7 @@ pixel_size = 0.004326923076923077
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓   Вестибюль"
+text = "↓   Галерея"
 
 [node name="Part149" type="MeshInstance3D" parent="."]
 position = Vector3(-37.374, -2.82, 0.875)
@@ -544,7 +565,7 @@ pixel_size = 0.004326923076923077
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓   Вестибюль"
+text = "↓   Галерея"
 
 [node name="Part371" type="MeshInstance3D" parent="."]
 position = Vector3(34.626, -2.82, 0.875)
@@ -861,7 +882,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part528" instance=ExtResource("e6") parent="."]
-position = Vector3(-56, 3.368, -5.498)
+position = Vector3(-56, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part534" type="StaticBody3D" parent="."]
@@ -876,7 +897,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part537" instance=ExtResource("e6") parent="."]
-position = Vector3(-48, 3.368, -5.498)
+position = Vector3(-48, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part543" type="StaticBody3D" parent="."]
@@ -891,7 +912,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part546" instance=ExtResource("e6") parent="."]
-position = Vector3(-40, 3.368, -5.498)
+position = Vector3(-40, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part552" type="StaticBody3D" parent="."]
@@ -906,7 +927,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part555" instance=ExtResource("e6") parent="."]
-position = Vector3(-32, 3.368, -5.498)
+position = Vector3(-32, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part561" type="StaticBody3D" parent="."]
@@ -921,7 +942,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part564" instance=ExtResource("e6") parent="."]
-position = Vector3(-24, 3.368, -5.498)
+position = Vector3(-24, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part570" type="StaticBody3D" parent="."]
@@ -936,7 +957,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part573" instance=ExtResource("e6") parent="."]
-position = Vector3(-16, 3.368, -5.498)
+position = Vector3(-16, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part579" type="StaticBody3D" parent="."]
@@ -951,7 +972,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part582" instance=ExtResource("e6") parent="."]
-position = Vector3(-8, 3.368, -5.498)
+position = Vector3(-8, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part588" type="StaticBody3D" parent="."]
@@ -966,7 +987,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part591" instance=ExtResource("e6") parent="."]
-position = Vector3(0, 3.368, -5.498)
+position = Vector3(0, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part597" type="StaticBody3D" parent="."]
@@ -981,7 +1002,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part600" instance=ExtResource("e6") parent="."]
-position = Vector3(8, 3.368, -5.498)
+position = Vector3(8, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part606" type="StaticBody3D" parent="."]
@@ -996,7 +1017,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part609" instance=ExtResource("e6") parent="."]
-position = Vector3(16, 3.368, -5.498)
+position = Vector3(16, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part615" type="StaticBody3D" parent="."]
@@ -1011,7 +1032,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part618" instance=ExtResource("e6") parent="."]
-position = Vector3(24, 3.368, -5.498)
+position = Vector3(24, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part624" type="StaticBody3D" parent="."]
@@ -1026,7 +1047,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part627" instance=ExtResource("e6") parent="."]
-position = Vector3(32, 3.368, -5.498)
+position = Vector3(32, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part633" type="StaticBody3D" parent="."]
@@ -1041,7 +1062,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part636" instance=ExtResource("e6") parent="."]
-position = Vector3(40, 3.368, -5.498)
+position = Vector3(40, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part642" type="StaticBody3D" parent="."]
@@ -1056,7 +1077,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part645" instance=ExtResource("e6") parent="."]
-position = Vector3(48, 3.368, -5.498)
+position = Vector3(48, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part651" type="StaticBody3D" parent="."]
@@ -1071,7 +1092,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part654" instance=ExtResource("e6") parent="."]
-position = Vector3(56, 3.368, -5.498)
+position = Vector3(56, 3.368, -5.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part660" type="StaticBody3D" parent="."]
@@ -1086,7 +1107,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part663" instance=ExtResource("e6") parent="."]
-position = Vector3(-56, 3.368, -11.458)
+position = Vector3(-56, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part669" type="StaticBody3D" parent="."]
@@ -1101,7 +1122,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part672" instance=ExtResource("e6") parent="."]
-position = Vector3(-48, 3.368, -11.458)
+position = Vector3(-48, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part678" type="StaticBody3D" parent="."]
@@ -1116,7 +1137,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part681" instance=ExtResource("e6") parent="."]
-position = Vector3(-40, 3.368, -11.458)
+position = Vector3(-40, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part687" type="StaticBody3D" parent="."]
@@ -1131,7 +1152,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part690" instance=ExtResource("e6") parent="."]
-position = Vector3(-32, 3.368, -11.458)
+position = Vector3(-32, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part696" type="StaticBody3D" parent="."]
@@ -1146,7 +1167,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part699" instance=ExtResource("e6") parent="."]
-position = Vector3(-24, 3.368, -11.458)
+position = Vector3(-24, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part705" type="StaticBody3D" parent="."]
@@ -1161,7 +1182,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part708" instance=ExtResource("e6") parent="."]
-position = Vector3(-16, 3.368, -11.458)
+position = Vector3(-16, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part714" type="StaticBody3D" parent="."]
@@ -1176,7 +1197,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part717" instance=ExtResource("e6") parent="."]
-position = Vector3(-8, 3.368, -11.458)
+position = Vector3(-8, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part723" type="StaticBody3D" parent="."]
@@ -1191,7 +1212,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part726" instance=ExtResource("e6") parent="."]
-position = Vector3(0, 3.368, -11.458)
+position = Vector3(0, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part732" type="StaticBody3D" parent="."]
@@ -1206,7 +1227,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part735" instance=ExtResource("e6") parent="."]
-position = Vector3(8, 3.368, -11.458)
+position = Vector3(8, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part741" type="StaticBody3D" parent="."]
@@ -1221,7 +1242,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part744" instance=ExtResource("e6") parent="."]
-position = Vector3(16, 3.368, -11.458)
+position = Vector3(16, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part750" type="StaticBody3D" parent="."]
@@ -1236,7 +1257,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part753" instance=ExtResource("e6") parent="."]
-position = Vector3(24, 3.368, -11.458)
+position = Vector3(24, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part759" type="StaticBody3D" parent="."]
@@ -1251,7 +1272,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part762" instance=ExtResource("e6") parent="."]
-position = Vector3(32, 3.368, -11.458)
+position = Vector3(32, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part768" type="StaticBody3D" parent="."]
@@ -1266,7 +1287,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part771" instance=ExtResource("e6") parent="."]
-position = Vector3(40, 3.368, -11.458)
+position = Vector3(40, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part777" type="StaticBody3D" parent="."]
@@ -1281,7 +1302,7 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part780" instance=ExtResource("e6") parent="."]
-position = Vector3(48, 3.368, -11.458)
+position = Vector3(48, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
 
 [node name="Part786" type="StaticBody3D" parent="."]
@@ -1296,12 +1317,8 @@ mesh = ExtResource("mesh12")
 material_override = SubResource("s65")
 
 [node name="Part789" instance=ExtResource("e6") parent="."]
-position = Vector3(56, 3.368, -11.458)
+position = Vector3(56, 3.368, -11.3)
 scale = Vector3(0.419, 0.419, 0.419)
-
-[node name="Part790" instance=ExtResource("e7") parent="."]
-position = Vector3(-52, 4.59, -9.17)
-scale = Vector3(0.81, 0.81, 0.81)
 
 [node name="Part793" type="OmniLight3D" parent="."]
 position = Vector3(-52, 4.18, -3.41)
@@ -1332,10 +1349,6 @@ omni_attenuation = 0.65
 distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
-
-[node name="Part798" instance=ExtResource("e7") parent="."]
-position = Vector3(-44, 4.59, -9.17)
-scale = Vector3(0.81, 0.81, 0.81)
 
 [node name="Part801" type="OmniLight3D" parent="."]
 position = Vector3(-44, 4.18, -3.41)
@@ -1775,81 +1788,6 @@ distance_fade_enabled = true
 distance_fade_begin = 45.0
 distance_fade_length = 22.0
 
-[node name="Vault0" type="MeshInstance3D" parent="."]
-position = Vector3(-56, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault1" type="MeshInstance3D" parent="."]
-position = Vector3(-48, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault2" type="MeshInstance3D" parent="."]
-position = Vector3(-40, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault3" type="MeshInstance3D" parent="."]
-position = Vector3(-32, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault4" type="MeshInstance3D" parent="."]
-position = Vector3(-24, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault5" type="MeshInstance3D" parent="."]
-position = Vector3(-16, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault6" type="MeshInstance3D" parent="."]
-position = Vector3(-8, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault7" type="MeshInstance3D" parent="."]
-position = Vector3(0, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault8" type="MeshInstance3D" parent="."]
-position = Vector3(8, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault9" type="MeshInstance3D" parent="."]
-position = Vector3(16, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault10" type="MeshInstance3D" parent="."]
-position = Vector3(24, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault11" type="MeshInstance3D" parent="."]
-position = Vector3(32, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault12" type="MeshInstance3D" parent="."]
-position = Vector3(40, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault13" type="MeshInstance3D" parent="."]
-position = Vector3(48, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
-[node name="Vault14" type="MeshInstance3D" parent="."]
-position = Vector3(56, 5.92222, -9.16998)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s19")
-
 [node name="IslandCeiling" type="MeshInstance3D" parent="."]
 mesh = ExtResource("mesh13")
 material_override = SubResource("s70")
@@ -1894,7 +1832,7 @@ pixel_size = 0.003076923076923077
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↑    Вестибюль       12 м"
+text = "↑    Верхние кассы    15 м"
 
 [node name="Sign1082" type="Node3D" parent="."]
 position = Vector3(-0.045, 3.284, -9.17)
@@ -1930,7 +1868,7 @@ pixel_size = 0.003076923076923077
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↑    Вестибюль       12 м"
+text = "↑    Галерея       12 м"
 
 [node name="Sign1094" type="Node3D" parent="."]
 position = Vector3(24.045, 3.284, -9.17)
@@ -2137,11 +2075,11 @@ modulate = Color(1.0,0.9451,0.8078,1)
 text = "Переход   →"
 
 [node name="Sign1190" type="Node3D" parent="."]
-position = Vector3(-49.5, 2.704, -9.18)
+position = Vector3(-49.5, 2.704, -14.525)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign1190" instance=ExtResource("hangers")]
-scale = Vector3(1.02, 4.306, 1)
+scale = Vector3(1.02, 2.096, 1)
 
 [node name="Part1194" type="Label3D" parent="Sign1190"]
 position = Vector3(0.04, 0.007, 0.046)
@@ -2166,7 +2104,7 @@ modulate = Color(1.0,0.9451,0.8078,1)
 text = "←   Переход"
 
 [node name="Sign1198" type="Node3D" parent="."]
-position = Vector3(49.5, 2.704, -9.18)
+position = Vector3(50, 2.704, -9.18)
 rotation = Vector3(0, 3.14159, 0)
 
 [node name="Hangers" parent="Sign1198" instance=ExtResource("hangers")]
@@ -2490,3 +2428,293 @@ surface_material_override/1 = SubResource("Lit")
 mesh = ExtResource("Portals")
 surface_material_override/0 = SubResource("Paint")
 surface_material_override/1 = SubResource("Lit")
+
+[node name="PeaceGallery" parent="." instance=ExtResource("hall")]
+position = Vector3(0, 0, -9.17)
+
+[node name="Rib0" type="MeshInstance3D" parent="."]
+position = Vector3(-56, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier0" type="MeshInstance3D" parent="."]
+position = Vector3(-56, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib1" type="MeshInstance3D" parent="."]
+position = Vector3(-48, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier1" type="MeshInstance3D" parent="."]
+position = Vector3(-48, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib2" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier2" type="MeshInstance3D" parent="."]
+position = Vector3(-40, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib3" type="MeshInstance3D" parent="."]
+position = Vector3(-32, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier3" type="MeshInstance3D" parent="."]
+position = Vector3(-32, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib4" type="MeshInstance3D" parent="."]
+position = Vector3(-24, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier4" type="MeshInstance3D" parent="."]
+position = Vector3(-24, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib5" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier5" type="MeshInstance3D" parent="."]
+position = Vector3(-16, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib6" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier6" type="MeshInstance3D" parent="."]
+position = Vector3(-8, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib8" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier8" type="MeshInstance3D" parent="."]
+position = Vector3(8, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib9" type="MeshInstance3D" parent="."]
+position = Vector3(16, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier9" type="MeshInstance3D" parent="."]
+position = Vector3(16, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib10" type="MeshInstance3D" parent="."]
+position = Vector3(24, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier10" type="MeshInstance3D" parent="."]
+position = Vector3(24, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib11" type="MeshInstance3D" parent="."]
+position = Vector3(32, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier11" type="MeshInstance3D" parent="."]
+position = Vector3(32, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib12" type="MeshInstance3D" parent="."]
+position = Vector3(40, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier12" type="MeshInstance3D" parent="."]
+position = Vector3(40, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib13" type="MeshInstance3D" parent="."]
+position = Vector3(48, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier13" type="MeshInstance3D" parent="."]
+position = Vector3(48, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+
+[node name="Rib14" type="MeshInstance3D" parent="."]
+position = Vector3(56, 0, -9.17)
+mesh = ExtResource("GiltRib")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Pearl")
+
+[node name="Pier14" type="MeshInstance3D" parent="."]
+position = Vector3(56, 0, -9.17)
+scale = Vector3(1.6, 1, 1)
+mesh = ExtResource("PalacePier")
+surface_material_override/0 = SubResource("Ivory")
+surface_material_override/1 = SubResource("s19")
+surface_material_override/2 = SubResource("Wine")
+surface_material_override/3 = SubResource("Pearl")
+[node name="SouthWall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.12, -6.19)
+scale = Vector3(120, 1.34, 1.51)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Ivory")
+
+[node name="SouthTrim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.47, -6.19)
+scale = Vector3(120, 0.14, 1.63)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("s19")
+
+[node name="SouthCornice" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.34, -6.19)
+scale = Vector3(120, 0.12, 1.62)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("s19")
+
+[node name="SouthCove" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.66, -6.19)
+scale = Vector3(120, 0.06, 1.55)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Pearl")
+
+[node name="NorthWall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.12, -12.15)
+scale = Vector3(120, 1.34, 1.51)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Ivory")
+
+[node name="NorthTrim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.47, -12.15)
+scale = Vector3(120, 0.14, 1.63)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("s19")
+
+[node name="NorthCornice" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.34, -12.15)
+scale = Vector3(120, 0.12, 1.62)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("s19")
+
+[node name="NorthCove" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.66, -12.15)
+scale = Vector3(120, 0.06, 1.55)
+mesh = ExtResource("Ashlar")
+material_override = SubResource("Pearl")
