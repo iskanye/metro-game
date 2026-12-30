@@ -7,7 +7,7 @@
 script = ExtResource("e0")
 
 [node name="Flywheel112" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(-27, 1.42, 27.59)
+position = Vector3(37.5, 1.42, 24.58)
 stream = ExtResource("e3")
 volume_db = -12
 unit_size = 5.5
@@ -15,7 +15,7 @@ max_db = -8
 max_distance = 16
 
 [node name="Flywheel113" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(27, 1.42, 27.59)
+position = Vector3(50, 1.42, 24.58)
 stream = ExtResource("e3")
 volume_db = -12
 unit_size = 5.5

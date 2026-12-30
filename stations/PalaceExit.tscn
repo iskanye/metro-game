@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stations/models/PalaceEntrance.glb" id="PalaceEntrance"]
+[ext_resource type="PackedScene" path="res://stations/models/PalaceTreads.glb" id="PalaceTreads"]
+[ext_resource type="PackedScene" path="res://stations/PalaceVestibule.tscn" id="PalaceVestibule"]
+[ext_resource type="PackedScene" path="res://stations/models/PalaceShaft.glb" id="PalaceShaft"]
+[ext_resource type="Script" path="res://stations/escalator.gd" id="drive"]
+
+[sub_resource type="BoxShape3D" id="WallLeft"]
+size = Vector3(5.63, 3.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="ThroatLeft"]
+size = Vector3(0.12, 3.2, 2.49)
+
+[sub_resource type="BoxShape3D" id="WallRight"]
+size = Vector3(5.63, 3.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="ThroatRight"]
+size = Vector3(0.12, 3.2, 2.49)
+
+[sub_resource type="BoxShape3D" id="Left0"]
+size = Vector3(0.45, 2.2, 2.15)
+
+[sub_resource type="BoxShape3D" id="Left1"]
+size = Vector3(0.45, 2.2, 2.15)
+
+[sub_resource type="BoxShape3D" id="Right0"]
+size = Vector3(0.45, 2.2, 2.15)
+
+[sub_resource type="BoxShape3D" id="Right1"]
+size = Vector3(0.45, 2.2, 2.15)
+
+[sub_resource type="BoxShape3D" id="Divider0"]
+size = Vector3(0.39, 2.2, 2.22)
+
+[sub_resource type="BoxShape3D" id="Divider1"]
+size = Vector3(0.39, 2.2, 2.22)
+
+[node name="PalaceExit" type="Node3D"]
+
+[node name="Portal" parent="." instance=ExtResource("PalaceEntrance")]
+position = Vector3(0, 0, 0)
+
+[node name="ExitName" type="Label3D" parent="."]
+position = Vector3(0, 2.82, 0.666)
+text = "↑   Выход"
+font_size = 64
+pixel_size = 0.00465
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="WallLeft" type="StaticBody3D" parent="."]
+position = Vector3(-4.77, 1.6, 0.15)
+
+[node name="Solid" type="CollisionShape3D" parent="WallLeft"]
+shape = SubResource("WallLeft")
+
+[node name="ThroatLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.961, 1.56, -0.92)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="ThroatLeft"]
+shape = SubResource("ThroatLeft")
+
+[node name="WallRight" type="StaticBody3D" parent="."]
+position = Vector3(4.77, 1.6, 0.15)
+
+[node name="Solid" type="CollisionShape3D" parent="WallRight"]
+shape = SubResource("WallRight")
+
+[node name="ThroatRight" type="StaticBody3D" parent="."]
+position = Vector3(1.961, 1.56, -0.92)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="ThroatRight"]
+shape = SubResource("ThroatRight")
+
+[node name="Drive" type="Node3D" parent="." groups=["escalators"]]
+position = Vector3(0, 0, -2)
+script = ExtResource("drive")
+
+[node name="Up" parent="Drive" instance=ExtResource("PalaceTreads")]
+position = Vector3(0.79, 0, 0)
+
+[node name="Down" parent="Drive" instance=ExtResource("PalaceTreads")]
+position = Vector3(-0.79, 0, 0)
+
+[node name="Lining" parent="Drive" instance=ExtResource("PalaceShaft")]
+position = Vector3(0, 0, 0)
+
+[node name="Landing" type="Marker3D" parent="Drive"]
+position = Vector3(0, 20.16, -40.32)
+
+[node name="Left0" type="StaticBody3D" parent="."]
+position = Vector3(-1.582, 1, -2)
+
+[node name="Solid" type="CollisionShape3D" parent="Left0"]
+shape = SubResource("Left0")
+
+[node name="Left1" type="StaticBody3D" parent="."]
+position = Vector3(-1.582, 21.16, -42.32)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Left1"]
+shape = SubResource("Left1")
+
+[node name="Right0" type="StaticBody3D" parent="."]
+position = Vector3(1.582, 1, -2)
+
+[node name="Solid" type="CollisionShape3D" parent="Right0"]
+shape = SubResource("Right0")
+
+[node name="Right1" type="StaticBody3D" parent="."]
+position = Vector3(1.582, 21.16, -42.32)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Right1"]
+shape = SubResource("Right1")
+
+[node name="Divider0" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -2)
+
+[node name="Solid" type="CollisionShape3D" parent="Divider0"]
+shape = SubResource("Divider0")
+
+[node name="Red0" type="Label3D" parent="."]
+position = Vector3(-0.79, 2.42, -1.932)
+text = "×"
+font_size = 64
+pixel_size = 0.0065
+outline_size = 0
+modulate = Color(1, 0.317647, 0.219608, 1)
+
+[node name="Green0" type="Label3D" parent="."]
+position = Vector3(0.79, 2.42, -1.932)
+text = "↑"
+font_size = 64
+pixel_size = 0.0065
+outline_size = 0
+modulate = Color(0.513725, 1, 0.745098, 1)
+
+[node name="Divider1" type="StaticBody3D" parent="."]
+position = Vector3(0, 21.16, -42.32)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Divider1"]
+shape = SubResource("Divider1")
+
+[node name="Green1" type="Label3D" parent="."]
+position = Vector3(-0.79, 22.58, -42.388)
+rotation = Vector3(0, 3.14159, 0)
+text = "↑"
+font_size = 64
+pixel_size = 0.0065
+outline_size = 0
+modulate = Color(0.513725, 1, 0.745098, 1)
+
+[node name="Red1" type="Label3D" parent="."]
+position = Vector3(0.79, 22.58, -42.388)
+rotation = Vector3(0, 3.14159, 0)
+text = "×"
+font_size = 64
+pixel_size = 0.0065
+outline_size = 0
+modulate = Color(1, 0.317647, 0.219608, 1)
+
+[node name="VaultLamp0" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.454, -4.268)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp1" type="OmniLight3D" parent="."]
+position = Vector3(0, 5.974, -9.308)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp2" type="OmniLight3D" parent="."]
+position = Vector3(0, 8.494, -14.348)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp3" type="OmniLight3D" parent="."]
+position = Vector3(0, 11.014, -19.388)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp4" type="OmniLight3D" parent="."]
+position = Vector3(0, 13.534, -24.428)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp5" type="OmniLight3D" parent="."]
+position = Vector3(0, 16.054, -29.468)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp6" type="OmniLight3D" parent="."]
+position = Vector3(0, 18.574, -34.508)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="VaultLamp7" type="OmniLight3D" parent="."]
+position = Vector3(0, 21.094, -39.548)
+light_color = Color(1, 0.901961, 0.717647, 1)
+light_energy = 2.4
+omni_range = 6.45
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="UpperLanding" parent="." instance=ExtResource("PalaceVestibule")]
+position = Vector3(0, 20.16, -42.32)
+
+[node name="EntryLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.42, 1.25)
+light_color = Color(1, 0.92549, 0.662745, 1)
+light_energy = 2.4
+omni_range = 5.52
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15

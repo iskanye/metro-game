@@ -11,9 +11,9 @@
 [ext_resource type="PackedScene" path="res://rail/Section6.tscn" id="Section6"]
 [ext_resource type="PackedScene" path="res://rail/Section8.tscn" id="Section8"]
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="Viaduct"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur3.tscn" id="Spur3"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Receiver.tscn" id="Receiver"]
 
 [node name="MalachiteRiver" type="Node3D"]
 script = ExtResource("alignment")
@@ -23,7 +23,7 @@ script = ExtResource("alignment")
 [node name="Tunnel01" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(-2410, 0, 0)
 
-[node name="Room02" parent="East" groups=["line_sections"] instance=ExtResource("Spur1")]
+[node name="Room02" parent="East" groups=["line_sections"] instance=ExtResource("Receiver")]
 position = Vector3(-2310, 0, 0)
 rotation = Vector3(0, 3.14159265, 0)
 

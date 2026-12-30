@@ -7,15 +7,7 @@
 script = ExtResource("e0")
 
 [node name="Cavern112" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(-16, 1.2, 25)
-stream = ExtResource("e3")
-volume_db = -13
-unit_size = 5.1
-max_db = -9
-max_distance = 14
-
-[node name="Cavern113" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(16, 1.2, 25)
+position = Vector3(40, 1.2, 24.75)
 stream = ExtResource("e3")
 volume_db = -13
 unit_size = 5.1

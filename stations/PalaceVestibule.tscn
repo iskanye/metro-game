@@ -1,0 +1,532 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://stations/models/PalaceVestibule.glb" id="PalaceVestibule"]
+
+[sub_resource type="BoxShape3D" id="Guard1"]
+size = Vector3(3.84619, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard2"]
+size = Vector3(4.59229, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard3"]
+size = Vector3(11.083, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard4"]
+size = Vector3(4.433, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard5"]
+size = Vector3(11.083, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard6"]
+size = Vector3(3.4062, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard7"]
+size = Vector3(4.08913, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard8"]
+size = Vector3(3.25776, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard9"]
+size = Vector3(3.25776, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard10"]
+size = Vector3(4.08913, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard11"]
+size = Vector3(3.4062, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard12"]
+size = Vector3(6.683, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard13"]
+size = Vector3(4.433, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard14"]
+size = Vector3(6.683, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard15"]
+size = Vector3(4.59229, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard16"]
+size = Vector3(3.84619, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard17"]
+size = Vector3(1.07, 2, 0.13)
+
+[sub_resource type="BoxShape3D" id="Guard18"]
+size = Vector3(1.07, 2, 0.13)
+
+[sub_resource type="BoxShape3D" id="Guard19"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard20"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard21"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard22"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard23"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard24"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard25"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard26"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard27"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard28"]
+size = Vector3(0.78, 2.84, 0.78)
+
+[sub_resource type="BoxShape3D" id="Guard29"]
+size = Vector3(3.615, 2.4, 1.394)
+
+[sub_resource type="BoxShape3D" id="Guard30"]
+size = Vector3(3.615, 2.4, 1.394)
+
+[sub_resource type="BoxShape3D" id="Guard31"]
+size = Vector3(3.615, 2.4, 1.394)
+
+[sub_resource type="BoxShape3D" id="Guard32"]
+size = Vector3(3.615, 2.4, 1.394)
+
+[sub_resource type="BoxShape3D" id="Guard33"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard34"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard35"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard36"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard37"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard38"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[node name="PalaceVestibule" type="Node3D"]
+
+[node name="Guard1" type="StaticBody3D" parent="."]
+position = Vector3(3.85, 1.25, -0.925)
+rotation = Vector3(0, 0.51095, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard1"]
+shape = SubResource("Guard1")
+
+[node name="Guard2" type="StaticBody3D" parent="."]
+position = Vector3(6.74, 1.25, -3.745)
+rotation = Vector3(0, 0.991367, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard2"]
+shape = SubResource("Guard2")
+
+[node name="Guard3" type="StaticBody3D" parent="."]
+position = Vector3(13.49, 1.25, -5.64)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard3"]
+shape = SubResource("Guard3")
+
+[node name="Guard4" type="StaticBody3D" parent="."]
+position = Vector3(19, 1.25, -7.825)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard4"]
+shape = SubResource("Guard4")
+
+[node name="Guard5" type="StaticBody3D" parent="."]
+position = Vector3(13.49, 1.25, -10.01)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard5"]
+shape = SubResource("Guard5")
+
+[node name="Guard6" type="StaticBody3D" parent="."]
+position = Vector3(7.175, 1.25, -11.475)
+rotation = Vector3(0, 2.07325, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard6"]
+shape = SubResource("Guard6")
+
+[node name="Guard7" type="StaticBody3D" parent="."]
+position = Vector3(4.75, 1.25, -14.135)
+rotation = Vector3(0, 2.50604, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard7"]
+shape = SubResource("Guard7")
+
+[node name="Guard8" type="StaticBody3D" parent="."]
+position = Vector3(1.565, 1.25, -15.65)
+rotation = Vector3(0, 2.9399, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard8"]
+shape = SubResource("Guard8")
+
+[node name="Guard9" type="StaticBody3D" parent="."]
+position = Vector3(-1.565, 1.25, -15.65)
+rotation = Vector3(0, -2.9399, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard9"]
+shape = SubResource("Guard9")
+
+[node name="Guard10" type="StaticBody3D" parent="."]
+position = Vector3(-4.75, 1.25, -14.135)
+rotation = Vector3(0, -2.50604, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard10"]
+shape = SubResource("Guard10")
+
+[node name="Guard11" type="StaticBody3D" parent="."]
+position = Vector3(-7.175, 1.25, -11.475)
+rotation = Vector3(0, -2.07325, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard11"]
+shape = SubResource("Guard11")
+
+[node name="Guard12" type="StaticBody3D" parent="."]
+position = Vector3(-11.29, 1.25, -10.01)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard12"]
+shape = SubResource("Guard12")
+
+[node name="Guard13" type="StaticBody3D" parent="."]
+position = Vector3(-14.6, 1.25, -7.825)
+rotation = Vector3(0, -1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard13"]
+shape = SubResource("Guard13")
+
+[node name="Guard14" type="StaticBody3D" parent="."]
+position = Vector3(-11.29, 1.25, -5.64)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard14"]
+shape = SubResource("Guard14")
+
+[node name="Guard15" type="StaticBody3D" parent="."]
+position = Vector3(-6.74, 1.25, -3.745)
+rotation = Vector3(0, -0.991367, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard15"]
+shape = SubResource("Guard15")
+
+[node name="Guard16" type="StaticBody3D" parent="."]
+position = Vector3(-3.85, 1.25, -0.925)
+rotation = Vector3(0, -0.51095, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard16"]
+shape = SubResource("Guard16")
+
+[node name="Guard17" type="StaticBody3D" parent="."]
+position = Vector3(-1.874, 1, 0.012)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard17"]
+shape = SubResource("Guard17")
+
+[node name="Guard18" type="StaticBody3D" parent="."]
+position = Vector3(1.874, 1, 0.012)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard18"]
+shape = SubResource("Guard18")
+
+[node name="Guard19" type="StaticBody3D" parent="."]
+position = Vector3(6.13458, 1.42, -3.725)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard19"]
+shape = SubResource("Guard19")
+
+[node name="Guard20" type="StaticBody3D" parent="."]
+position = Vector3(4.099, 1.42, -1.68942)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard20"]
+shape = SubResource("Guard20")
+
+[node name="Guard21" type="StaticBody3D" parent="."]
+position = Vector3(-4.099, 1.42, -1.68942)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard21"]
+shape = SubResource("Guard21")
+
+[node name="Guard22" type="StaticBody3D" parent="."]
+position = Vector3(-6.13458, 1.42, -3.725)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard22"]
+shape = SubResource("Guard22")
+
+[node name="Guard23" type="StaticBody3D" parent="."]
+position = Vector3(-6.13458, 1.42, -11.923)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard23"]
+shape = SubResource("Guard23")
+
+[node name="Guard24" type="StaticBody3D" parent="."]
+position = Vector3(-4.099, 1.42, -13.9586)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard24"]
+shape = SubResource("Guard24")
+
+[node name="Guard25" type="StaticBody3D" parent="."]
+position = Vector3(-1.43938, 1.42, -15.0602)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard25"]
+shape = SubResource("Guard25")
+
+[node name="Guard26" type="StaticBody3D" parent="."]
+position = Vector3(1.43938, 1.42, -15.0602)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard26"]
+shape = SubResource("Guard26")
+
+[node name="Guard27" type="StaticBody3D" parent="."]
+position = Vector3(4.099, 1.42, -13.9586)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard27"]
+shape = SubResource("Guard27")
+
+[node name="Guard28" type="StaticBody3D" parent="."]
+position = Vector3(6.13458, 1.42, -11.923)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard28"]
+shape = SubResource("Guard28")
+
+[node name="Guard29" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -7.824)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard29"]
+shape = SubResource("Guard29")
+
+[node name="Guard30" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -7.824)
+rotation = Vector3(0, 0.785398, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard30"]
+shape = SubResource("Guard30")
+
+[node name="Guard31" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -7.824)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard31"]
+shape = SubResource("Guard31")
+
+[node name="Guard32" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, -7.824)
+rotation = Vector3(0, 2.35619, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard32"]
+shape = SubResource("Guard32")
+
+[node name="Light1" type="OmniLight3D" parent="."]
+position = Vector3(-3.9624, 3.46, -7.824)
+light_color = Color(1, 0.858824, 0.611765, 1)
+light_energy = 3.34
+omni_range = 8.35
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Guard33" type="StaticBody3D" parent="."]
+position = Vector3(-5.2, 0.532, -9.194)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard33"]
+shape = SubResource("Guard33")
+
+[node name="Guard34" type="StaticBody3D" parent="."]
+position = Vector3(-5.2, 0.532, -7.824)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard34"]
+shape = SubResource("Guard34")
+
+[node name="Guard35" type="StaticBody3D" parent="."]
+position = Vector3(-5.2, 0.532, -6.454)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard35"]
+shape = SubResource("Guard35")
+
+[node name="Light2" type="OmniLight3D" parent="."]
+position = Vector3(3.9624, 3.46, -7.824)
+light_color = Color(1, 0.858824, 0.611765, 1)
+light_energy = 3.34
+omni_range = 8.35
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Guard36" type="StaticBody3D" parent="."]
+position = Vector3(5.2, 0.532, -9.194)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard36"]
+shape = SubResource("Guard36")
+
+[node name="Guard37" type="StaticBody3D" parent="."]
+position = Vector3(5.2, 0.532, -7.824)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard37"]
+shape = SubResource("Guard37")
+
+[node name="Guard38" type="StaticBody3D" parent="."]
+position = Vector3(5.2, 0.532, -6.454)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard38"]
+shape = SubResource("Guard38")
+
+[node name="Light3" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.48, -3.15)
+light_color = Color(1, 0.823529, 0.568627, 1)
+light_energy = 3.51
+omni_range = 8
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light4" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.48, -12.7)
+light_color = Color(1, 0.823529, 0.568627, 1)
+light_energy = 3.51
+omni_range = 8
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light5" type="OmniLight3D" parent="."]
+position = Vector3(8, 3.34, -7.824)
+light_color = Color(1, 0.898039, 0.741176, 1)
+light_energy = 2.31
+omni_range = 6.45
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light6" type="OmniLight3D" parent="."]
+position = Vector3(12, 3.34, -7.824)
+light_color = Color(1, 0.898039, 0.741176, 1)
+light_energy = 2.31
+omni_range = 6.45
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light7" type="OmniLight3D" parent="."]
+position = Vector3(16, 3.34, -7.824)
+light_color = Color(1, 0.898039, 0.741176, 1)
+light_energy = 2.31
+omni_range = 6.45
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Street7" type="Label3D" parent="."]
+position = Vector3(18.682, 2.72, -7.824)
+rotation = Vector3(0, -1.5708, 0)
+text = "Площадь Мира"
+font_size = 64
+pixel_size = 0.004
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Light8" type="OmniLight3D" parent="."]
+position = Vector3(17.586, 2.81, -7.824)
+light_color = Color(1, 0.905882, 0.701961, 1)
+light_energy = 1.9
+omni_range = 5.6
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light9" type="OmniLight3D" parent="."]
+position = Vector3(-8, 3.34, -7.824)
+light_color = Color(1, 0.898039, 0.741176, 1)
+light_energy = 2.31
+omni_range = 6.45
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light10" type="OmniLight3D" parent="."]
+position = Vector3(-12, 3.34, -7.824)
+light_color = Color(1, 0.898039, 0.741176, 1)
+light_energy = 2.31
+omni_range = 6.45
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Street10" type="Label3D" parent="."]
+position = Vector3(-14.282, 2.72, -7.824)
+rotation = Vector3(0, 1.5708, 0)
+text = "Театр"
+font_size = 64
+pixel_size = 0.004
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Light11" type="OmniLight3D" parent="."]
+position = Vector3(-13.186, 2.81, -7.824)
+light_color = Color(1, 0.905882, 0.701961, 1)
+light_energy = 1.9
+omni_range = 5.6
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Architecture" parent="." instance=ExtResource("PalaceVestibule")]
+position = Vector3(0, 0, 0)

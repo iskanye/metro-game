@@ -35,7 +35,7 @@ func _ready() -> void:
 func update_view() -> void:
 	var here := walker.position.x
 	var cover := maxf(Route.WEST_PORTAL - here, here - Route.EAST_PORTAL)
-	var distance := absf(walker.local_x()) - 60.0
+	var distance := absf(walker.local_x()) - 60.0 if walker.track >= 0 or walker.riding else 0.0
 	var darkness := smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
 	if darkness != tunnel_shade:
 		tunnel_shade = darkness

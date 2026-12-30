@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" path="res://rail/Section8.tscn" id="Section8"]
 [ext_resource type="PackedScene" path="res://rail/Section9.tscn" id="Section9"]
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="Viaduct"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="Spur0"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Armature.tscn" id="Armature"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Post.tscn" id="Post"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Bypass.tscn" id="Bypass"]
 
 [node name="RiverPool" type="Node3D"]
 script = ExtResource("alignment")
@@ -85,11 +85,11 @@ position = Vector3(2010, 0, 0)
 [node name="Tunnel21" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(2110, 0, 0)
 
-[node name="Room22" parent="East" groups=["line_sections"] instance=ExtResource("Spur0")]
+[node name="Room22" parent="East" groups=["line_sections"] instance=ExtResource("Armature")]
 position = Vector3(2210, 0, 0)
 rotation = Vector3(0, 3.14159265, 0)
 
-[node name="Room23" parent="East" groups=["line_sections"] instance=ExtResource("Spur2")]
+[node name="Room23" parent="East" groups=["line_sections"] instance=ExtResource("Post")]
 position = Vector3(2310, 0, 0)
 rotation = Vector3(0, 3.14159265, 0)
 
@@ -161,7 +161,7 @@ position = Vector3(2010, 0, 0)
 [node name="Tunnel21" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(2110, 0, 0)
 
-[node name="Room22" parent="West" groups=["line_sections"] instance=ExtResource("Spur1")]
+[node name="Room22" parent="West" groups=["line_sections"] instance=ExtResource("Bypass")]
 position = Vector3(2210, 0, 0)
 
 [node name="Tunnel23" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]

@@ -8,6 +8,7 @@ const Route := preload("res://rail/line.gd")
 const Train := preload("res://rail/schedule.gd")
 const Touch := preload("res://player/touch.gd")
 const Gamepad := preload("res://player/gamepad.gd")
+const Escalator := preload("res://stations/escalator.gd")
 const PLATFORM_MASK := 1
 const TRACK_MASK := 2
 const STAIR_MASK := 4
@@ -22,12 +23,17 @@ var foot := 0.0
 var riding: Train
 var track := -1
 var stair := 0.0
+var escalator: Escalator
+var lift_direction := 0
 var stand_position := Vector3.ZERO
 
 @onready var eyes: Camera3D = $Eyes
 @onready var touch: Touch = $Touch
 @onready var gamepad: Gamepad = $Gamepad
-@onready var seats := get_tree().get_nodes_in_group("bench_seats")
+@onready var seats := (
+	get_tree().get_nodes_in_group("bench_seats") + get_tree().get_nodes_in_group("cinema_seats")
+)
+@onready var drives := get_tree().get_nodes_in_group("escalators")
 @onready var flights := get_tree().get_nodes_in_group("upper_stairs")
 
 
@@ -91,7 +97,7 @@ func sit() -> void:
 		yaw = car.global_rotation.y + (0.0 if side > 0 else PI)
 	else:
 		var best := 1.8
-		for seat: Marker3D in seats:
+		for seat: Node3D in seats:
 			var dist: float = seat.global_position.distance_to(position)
 			if dist < best:
 				best = dist
@@ -181,6 +187,12 @@ func walk_upstairs(previous: Vector3) -> bool:
 	# Each flight starts at platform level and rises along its local -Z axis.
 	# Walkers directly beneath the concourse stay on the platform layer.
 	var upstairs := collision_mask == UPPER_MASK
+	for drive: Escalator in drives:
+		lift_direction = drive.boarding(self, previous, upstairs)
+		if lift_direction != 0:
+			escalator = drive
+			collision_mask = UPPER_MASK
+			return true
 	for flight: Node3D in flights:
 		var point := flight.to_local(position)
 		if absf(point.x) > 1.27:
@@ -268,7 +280,7 @@ func advance(dt: float, clock: float, trains: Array[Train]) -> void:
 		look(turn * dt)
 	eyes.position.y = lerpf(eyes.position.y, 1.15 if seated else 1.61, minf(dt * 8, 1))
 	if not seated:
-		walk(trains)
+		walk(trains, dt)
 	eyes.rotation.z = 0.0028 * sin(clock * 3.0) * riding.speed if on_moving_train() else 0.0
 
 
@@ -284,11 +296,20 @@ func walk_input() -> Vector2:
 	return gamepad.movement() * (FAST_PACE if gamepad.fast() else PACE)
 
 
-func walk(trains: Array[Train]) -> void:
+func walk(trains: Array[Train], dt: float) -> void:
 	var movement := walk_input()
 	var previous := position
 	velocity = basis * Vector3(movement.x, 0, movement.y)
-	move_and_slide()
+	if escalator:
+		var along := -escalator.global_basis.z * lift_direction
+		var pace := maxf(velocity.dot(along), 0.0)
+		if escalator.carry(self, lift_direction, dt, pace):
+			collision_mask = UPPER_MASK if lift_direction > 0 else PLATFORM_MASK
+			escalator = null
+		if pace == 0:
+			return
+	else:
+		move_and_slide()
 	if riding:
 		var car := riding.carriage_at(position)
 		var offset := car.to_local(position)
@@ -300,7 +321,7 @@ func walk(trains: Array[Train]) -> void:
 			position = car.to_global(offset)
 	elif track >= 0:
 		walk_tracks(trains[track])
-	else:
+	elif escalator == null:
 		walk_platform(previous, trains)
 	var dist := minf(0.081, position.distance_to(previous))
 	stride += dist * 4.35

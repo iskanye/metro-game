@@ -89,6 +89,12 @@ func interact() -> void:
 	var item := nearby_exhibit()
 	if item:
 		item.activate()
+		return
+	if walker.riding or walker.seated:
+		return
+	for machine in get_tree().get_nodes_in_group("machines"):
+		if machine.operate(walker.eyes):
+			return
 
 
 func nearby_exhibit() -> Node:

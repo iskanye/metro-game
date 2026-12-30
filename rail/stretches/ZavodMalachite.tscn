@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://rail/Section3.tscn" id="Section3"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="Spur0"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Turntable.tscn" id="Turntable"]
 
 [node name="ZavodMalachite" type="Node3D"]
 script = ExtResource("alignment")
@@ -96,7 +96,7 @@ position = Vector3(-4930, 0, 0)
 [node name="Tunnel02" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-4830, 0, 0)
 
-[node name="Room03" parent="West" groups=["line_sections"] instance=ExtResource("Spur2")]
+[node name="Room03" parent="West" groups=["line_sections"] instance=ExtResource("Turntable")]
 position = Vector3(-4730, 0, 0)
 
 [node name="Tunnel04" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]

@@ -1,24 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://stations/meshes/StairFlight.res" id="StairFlight"]
-
-[sub_resource type="StandardMaterial3D" id="Granite"]
-albedo_color = Color(0.505882, 0.486275, 0.462745, 1)
-roughness = 0.62
-
-[sub_resource type="StandardMaterial3D" id="Nosing"]
-albedo_color = Color(1, 0.8, 0.407843, 1)
-roughness = 0.62
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="Handrail"]
-albedo_color = Color(0.768627, 0.737255, 0.698039, 1)
-roughness = 0.62
-
-[sub_resource type="StandardMaterial3D" id="Strip"]
-albedo_color = Color(1, 0.913725, 0.721569, 1)
-roughness = 0.62
-shading_mode = 0
+[ext_resource type="PackedScene" path="res://stations/models/TideFlight.glb" id="TideFlight"]
 
 [sub_resource type="BoxShape3D" id="Side"]
 size = Vector3(0.15, 5.25, 6.65)
@@ -27,14 +9,6 @@ size = Vector3(0.15, 5.25, 6.65)
 size = Vector3(3.2, 3.54, 0.08)
 
 [node name="UpperStair" type="Node3D" groups=["upper_stairs"]]
-
-[node name="Steps" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0, 0)
-mesh = ExtResource("StairFlight")
-surface_material_override/0 = SubResource("Granite")
-surface_material_override/1 = SubResource("Nosing")
-surface_material_override/2 = SubResource("Handrail")
-surface_material_override/3 = SubResource("Strip")
 
 [node name="Landing" type="Marker3D" parent="."]
 position = Vector3(0, 3.63, -6.6)
@@ -58,3 +32,5 @@ position = Vector3(0, 1.77, -6.55)
 
 [node name="Solid" type="CollisionShape3D" parent="Footprint"]
 shape = SubResource("Back")
+[node name="Steps" parent="." instance=ExtResource("TideFlight")]
+position = Vector3(0, 0, 0)

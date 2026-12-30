@@ -1,29 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://stations/details/Minerals.tscn" id="e0"]
-[ext_resource type="Texture2D" path="res://art/boards.png" id="e1"]
-[ext_resource type="ArrayMesh" path="res://stations/details/meshes/MalachiteDetailsPanel16.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://stations/details/meshes/MalachiteDetailsDecor0.res" id="mesh1"]
-[ext_resource type="ArrayMesh" path="res://stations/details/meshes/MalachiteDetailsDecor1.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://stations/details/meshes/MalachiteDetailsDecor2.res" id="mesh3"]
-
-[sub_resource type="StandardMaterial3D" id="s0"]
-albedo_color = Color(0.5765,0.3373,0.1686,1)
-roughness = 0.77
-albedo_texture = ExtResource("e1")
-uv1_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
-
-[sub_resource type="StandardMaterial3D" id="s15"]
-transparency = 1
-albedo_color = Color(0.37,0.54,0.65,0.13)
-roughness = 0.22
-
-[sub_resource type="StandardMaterial3D" id="Lit"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
-shading_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="Paint"]
 vertex_color_use_as_albedo = true
@@ -33,24 +11,8 @@ roughness = 0.77
 [node name="MalachiteDetails" type="Node3D"]
 
 [node name="Minerals" instance=ExtResource("e0") parent="."]
-position = Vector3(-45, 0, 29)
+position = Vector3(51, 0, 29)
 rotation = Vector3(0, 3.14159, 0)
-
-[node name="West" type="Node3D" parent="."]
-position = Vector3(-50, 0, 20.584)
-
-[node name="Part64" type="MeshInstance3D" parent="West"]
-position = Vector3(0, 1.785, 0.086)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s15")
-
-[node name="East" type="Node3D" parent="."]
-position = Vector3(50, 0, 20.584)
-
-[node name="Part168" type="MeshInstance3D" parent="East"]
-position = Vector3(0, 1.785, 0.086)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s15")
 
 [node name="EndЗАПАД" type="Node3D" parent="."]
 position = Vector3(-59.7, 0, 8)
@@ -107,20 +69,6 @@ font_size = 44
 outline_size = 2
 modulate = Color(0.851,0.7294,0.5176,1)
 text = "СТАНЦИЯ   •   02"
-
-[node name="Decor0" type="MeshInstance3D" parent="West"]
-position = Vector3(0.032, 1.738, 0.035)
-mesh = ExtResource("mesh1")
-surface_material_override/0 = SubResource("s0")
-surface_material_override/1 = SubResource("Lit")
-surface_material_override/2 = SubResource("Paint")
-
-[node name="Decor1" type="MeshInstance3D" parent="East"]
-position = Vector3(0, 1.774, 0.027)
-mesh = ExtResource("mesh2")
-surface_material_override/0 = SubResource("s0")
-surface_material_override/1 = SubResource("Lit")
-surface_material_override/2 = SubResource("Paint")
 
 [node name="Decor2" type="MeshInstance3D" parent="EndЗАПАД"]
 position = Vector3(0, 2.619, 0.053)

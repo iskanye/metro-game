@@ -7,7 +7,7 @@ const CEILINGS := [
 	ISLAND + [Vector2(0, 7.45), Vector2(11, 7.754)],
 	ISLAND + [Vector2(0, 6.289)],
 	[Vector2(-14, 4.62), Vector2(4.8, 5.023)],
-	[Vector2(-14, 4.23), Vector2(-5, 6), Vector2(0, 6), Vector2(6, 6), Vector2(24, 6)],
+	[Vector2(-14, 4.23), Vector2(-5, 6), Vector2(0, 6), Vector2(6, 6)],
 	ISLAND + [Vector2(0, 7.45), Vector2(11, 6.87)],
 ]
 
@@ -54,16 +54,19 @@ static func _ceiling_span(building: Node3D, section: Vector2, left: int, right: 
 static func _headroom(building: Node3D, flight: Node3D) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
 	var landing: Vector3 = flight.get_node("Landing").position
-	for step in 23:
-		for x in [-1.12, 0.0, 1.12]:
-			var feet := flight.to_global(landing * (step / 22.0) + Vector3.RIGHT * x)
+	var lanes := [-0.79, 0.79] if flight.is_in_group("escalators") else [-1.12, 0.0, 1.12]
+	var steps := roundi(-landing.z / 0.3)
+	for step in steps + 1:
+		for x in lanes:
+			var feet := flight.to_global(landing * (float(step) / steps) + Vector3.RIGHT * x)
 			if _intersects(parts, feet + Vector3.UP * 0.24, feet + Vector3.UP * 1.93):
 				return false
 	return true
 
 
 static func passages_fit(building: Node3D, station: int) -> bool:
-	for flight in building.get_tree().get_nodes_in_group("upper_stairs"):
+	var tree := building.get_tree()
+	for flight in tree.get_nodes_in_group("upper_stairs") + tree.get_nodes_in_group("escalators"):
 		if building.is_ancestor_of(flight) and not _headroom(building, flight):
 			return false
 	var platforms: Node3D = building.get_node("Platforms")
@@ -90,7 +93,11 @@ static func _pool_passages_fit(platforms: Node3D, parts: Array) -> bool:
 			var foot := platforms.to_global(Vector3(x, 0, z))
 			if not _intersects(parts, foot + Vector3.UP, foot + Vector3.DOWN):
 				return false
-	# Clearance for the highest cab and its fittings under the ticket hall.
+	# Clear path from the railings to the exit doors, across the full deck.
+	var hall := platforms.to_global(Vector3(-12, 4.6, -1.7))
+	if _intersects(parts, hall + Vector3.LEFT * 4.2, hall + Vector3.RIGHT * 3.8):
+		return false
+	# Clearance for the highest cab and its fittings below the footbridge.
 	for z in [-6.2, 0.0]:
 		for offset in [-1.45, 0.0, 1.45]:
 			for i in range(-36, -11):
@@ -289,30 +296,62 @@ static func platform_spans(station: Node3D, z: float) -> Array[Vector2]:
 	return spans
 
 
+static func benches_fit(building: Node3D) -> bool:
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	var count := 0
+	for seat: Node3D in building.get_tree().get_nodes_in_group("bench_seats"):
+		if not building.is_ancestor_of(seat):
+			continue
+		var pair := seat.get_parent()
+		var north := pair.get_node("North") as Marker3D
+		var south := pair.get_node("South") as Marker3D
+		if not north.is_in_group("bench_seats") or not south.is_in_group("bench_seats"):
+			return false
+		if north.basis.z.dot(south.basis.z) > -0.99 or seat.position.dot(seat.basis.z) >= 0:
+			return false
+		var eye := seat.global_position + Vector3.UP * 1.15
+		if _intersects(parts, eye, eye - seat.global_basis.z * 0.97):
+			return false
+		count += 1
+	return count > 0 and count % 2 == 0
+
+
 static func enclosed(building: Node3D) -> bool:
-	var wall := building.get_node("GalleryWall") as MeshInstance3D
-	var material := wall.material_override as StandardMaterial3D
-	if material.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+	var parts := building.find_children("*", "MeshInstance3D", true, false)
+	if building.has_node("GalleryWall"):
 		return false
 	for x in range(-59, 60, 2):
-		for y in [0.2, 1.6, 5.9]:
-			var p := building.to_global(Vector3(x, y, 33.85))
-			if not _intersects([wall], p + Vector3.FORWARD, p + Vector3.BACK):
+		if absf(x - 37.5) < 1.8:
+			continue
+		for y in [0.2, 1.6, 3.26]:
+			var p := building.to_global(Vector3(x, y, 15))
+			if not _intersects(parts, p + Vector3.FORWARD, p + Vector3.BACK):
 				return false
 	return true
 
 
 static func supports_fit(platforms: Node3D, index: int) -> bool:
 	var pattern := {0: "Truss*", 1: "Vault*", 4: "Rib*"}
-	var heights := {0: Vector2(3.67, 4.748), 1: Vector2(4.79, 7), 4: Vector2(4.727, 7.055)}
-	var supports := platforms.find_children(pattern[index], "MeshInstance3D", true, false)
+	var heights := {0: Vector2(3.67, 4.742), 1: Vector2(4.79, 7), 4: Vector2(3.45, 7.045)}
+	var supports := platforms.find_children(pattern[index], "Node3D", false, false)
 	if supports.size() != 15:
 		return false
-	for support: MeshInstance3D in supports:
-		var bounds := support.transform * support.get_aabb()
+	for support: Node3D in supports:
+		var mesh: MeshInstance3D = support if support is MeshInstance3D else support.get_child(0)
+		var bounds := mesh.transform * mesh.get_aabb()
 		var ends := Vector2(bounds.position.y, bounds.end.y)
 		if ends.distance_to(heights[index]) > 0.001:
 			return false
+	if index == 0:
+		var parts := platforms.find_children("*", "MeshInstance3D", true, false)
+		for x in range(-56, 57, 8):
+			var axis := platforms.to_global(Vector3(x, 2, -9.2))
+			if not _intersects(parts, axis, axis + Vector3.BACK):
+				return false
+			for side in [-1, 1]:
+				var clear: Vector3 = axis + Vector3.BACK * 3 * side
+				if _intersects(parts, clear + Vector3.UP, clear + Vector3.DOWN):
+					return false
 	return true
 
 

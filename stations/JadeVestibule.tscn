@@ -1,0 +1,282 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://stations/models/JadeVestibule.glb" id="JadeVestibule"]
+
+[sub_resource type="BoxShape3D" id="Guard1"]
+size = Vector3(2.863, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard2"]
+size = Vector3(9.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard3"]
+size = Vector3(8.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard4"]
+size = Vector3(2.89143, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard5"]
+size = Vector3(8.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard6"]
+size = Vector3(4.463, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard7"]
+size = Vector3(5.463, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard8"]
+size = Vector3(15.663, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard9"]
+size = Vector3(13.663, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard10"]
+size = Vector3(2.863, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard11"]
+size = Vector3(1.07, 2, 0.13)
+
+[sub_resource type="BoxShape3D" id="Guard12"]
+size = Vector3(1.07, 2, 0.13)
+
+[sub_resource type="BoxShape3D" id="Guard13"]
+size = Vector3(1.764, 2.6, 4.26)
+
+[sub_resource type="BoxShape3D" id="Guard14"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard15"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard16"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard17"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard18"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard19"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[sub_resource type="BoxShape3D" id="Guard20"]
+size = Vector3(0.36, 1.08, 0.36)
+
+[node name="JadeVestibule" type="Node3D"]
+
+[node name="Guard1" type="StaticBody3D" parent="."]
+position = Vector3(3.6, 1.25, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard1"]
+shape = SubResource("Guard1")
+
+[node name="Guard2" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.25, -4.5)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard2"]
+shape = SubResource("Guard2")
+
+[node name="Guard3" type="StaticBody3D" parent="."]
+position = Vector3(9, 1.25, -9)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard3"]
+shape = SubResource("Guard3")
+
+[node name="Guard4" type="StaticBody3D" parent="."]
+position = Vector3(14, 1.25, -10)
+rotation = Vector3(0, 0.785398, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard4"]
+shape = SubResource("Guard4")
+
+[node name="Guard5" type="StaticBody3D" parent="."]
+position = Vector3(15, 1.25, -15)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard5"]
+shape = SubResource("Guard5")
+
+[node name="Guard6" type="StaticBody3D" parent="."]
+position = Vector3(12.8, 1.25, -19)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard6"]
+shape = SubResource("Guard6")
+
+[node name="Guard7" type="StaticBody3D" parent="."]
+position = Vector3(10.6, 1.25, -16.3)
+rotation = Vector3(0, -1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard7"]
+shape = SubResource("Guard7")
+
+[node name="Guard8" type="StaticBody3D" parent="."]
+position = Vector3(2.8, 1.25, -13.6)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard8"]
+shape = SubResource("Guard8")
+
+[node name="Guard9" type="StaticBody3D" parent="."]
+position = Vector3(-5, 1.25, -6.8)
+rotation = Vector3(0, -1.5708, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard9"]
+shape = SubResource("Guard9")
+
+[node name="Guard10" type="StaticBody3D" parent="."]
+position = Vector3(-3.6, 1.25, 0)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard10"]
+shape = SubResource("Guard10")
+
+[node name="Guard11" type="StaticBody3D" parent="."]
+position = Vector3(-1.874, 1, 0.012)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard11"]
+shape = SubResource("Guard11")
+
+[node name="Guard12" type="StaticBody3D" parent="."]
+position = Vector3(1.874, 1, 0.012)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard12"]
+shape = SubResource("Guard12")
+
+[node name="Guard13" type="StaticBody3D" parent="."]
+position = Vector3(-4.103, 1.3, -4.64)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard13"]
+shape = SubResource("Guard13")
+
+[node name="Guard14" type="StaticBody3D" parent="."]
+position = Vector3(-4.02, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard14"]
+shape = SubResource("Guard14")
+
+[node name="Guard15" type="StaticBody3D" parent="."]
+position = Vector3(-2.68, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard15"]
+shape = SubResource("Guard15")
+
+[node name="Guard16" type="StaticBody3D" parent="."]
+position = Vector3(-1.34, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard16"]
+shape = SubResource("Guard16")
+
+[node name="Guard17" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard17"]
+shape = SubResource("Guard17")
+
+[node name="Guard18" type="StaticBody3D" parent="."]
+position = Vector3(1.34, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard18"]
+shape = SubResource("Guard18")
+
+[node name="Guard19" type="StaticBody3D" parent="."]
+position = Vector3(2.68, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard19"]
+shape = SubResource("Guard19")
+
+[node name="Guard20" type="StaticBody3D" parent="."]
+position = Vector3(4.02, 0.532, -7.54)
+collision_layer = 8
+
+[node name="Shape" type="CollisionShape3D" parent="Guard20"]
+shape = SubResource("Guard20")
+
+[node name="Light1" type="OmniLight3D" parent="."]
+position = Vector3(0.55, 3.06, -2)
+light_color = Color(0.764706, 1, 0.917647, 1)
+light_energy = 3.24
+omni_range = 8
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light2" type="OmniLight3D" parent="."]
+position = Vector3(0.55, 3.06, -6)
+light_color = Color(0.764706, 1, 0.917647, 1)
+light_energy = 3.24
+omni_range = 8
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light3" type="OmniLight3D" parent="."]
+position = Vector3(0.55, 3.06, -10)
+light_color = Color(0.764706, 1, 0.917647, 1)
+light_energy = 3.24
+omni_range = 8
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light4" type="OmniLight3D" parent="."]
+position = Vector3(7.7, 2.89, -11.2)
+light_color = Color(0.733333, 1, 0.905882, 1)
+light_energy = 2.93
+omni_range = 6.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light5" type="OmniLight3D" parent="."]
+position = Vector3(12.7, 2.84, -12.2)
+light_color = Color(0.686275, 1, 0.964706, 1)
+light_energy = 2.73
+omni_range = 6
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Street5" type="Label3D" parent="."]
+position = Vector3(12.8, 2.72, -18.692)
+text = "Улица Геологов"
+font_size = 64
+pixel_size = 0.004
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Light6" type="OmniLight3D" parent="."]
+position = Vector3(12.8, 2.81, -17.596)
+light_color = Color(1, 0.905882, 0.701961, 1)
+light_energy = 1.9
+omni_range = 5.6
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Architecture" parent="." instance=ExtResource("JadeVestibule")]
+position = Vector3(0, 0, 0)
