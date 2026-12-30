@@ -1,11 +1,16 @@
 [gd_scene format=3]
 [ext_resource type="PackedScene" path="res://stations/models/JadeVestibule.glb" id="JadeVestibule"]
 
+[ext_resource type="PackedScene" path="res://stations/service/WatchRoom.tscn" id="WatchRoom"]
+
+[sub_resource type="BoxShape3D" id="Guard2Near"]
+size = Vector3(0.18, 2.52, 3.771)
+
+[sub_resource type="BoxShape3D" id="Guard2Far"]
+size = Vector3(0.18, 2.52, 3.871)
+
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(2.863, 2.52, 0.146)
-
-[sub_resource type="BoxShape3D" id="Guard2"]
-size = Vector3(9.063, 2.52, 0.146)
 
 [sub_resource type="BoxShape3D" id="Guard3"]
 size = Vector3(8.063, 2.52, 0.146)
@@ -69,14 +74,6 @@ collision_layer = 8
 
 [node name="Shape" type="CollisionShape3D" parent="Guard1"]
 shape = SubResource("Guard1")
-
-[node name="Guard2" type="StaticBody3D" parent="."]
-position = Vector3(5, 1.25, -4.5)
-rotation = Vector3(0, 1.5708, 0)
-collision_layer = 8
-
-[node name="Shape" type="CollisionShape3D" parent="Guard2"]
-shape = SubResource("Guard2")
 
 [node name="Guard3" type="StaticBody3D" parent="."]
 position = Vector3(9, 1.25, -9)
@@ -280,3 +277,21 @@ distance_fade_length = 14
 
 [node name="Architecture" parent="." instance=ExtResource("JadeVestibule")]
 position = Vector3(0, 0, 0)
+
+[node name="Guard2Near" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.25, -1.8505)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Guard2Near"]
+shape = SubResource("Guard2Near")
+
+[node name="Guard2Far" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.25, -7.0995)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Guard2Far"]
+shape = SubResource("Guard2Far")
+
+[node name="WatchRoom" parent="." instance=ExtResource("WatchRoom")]
+position = Vector3(5, 0, -4.45)
+rotation = Vector3(0, -1.5708, 0)

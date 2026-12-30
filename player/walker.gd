@@ -9,6 +9,8 @@ const Train := preload("res://rail/schedule.gd")
 const Touch := preload("res://player/touch.gd")
 const Gamepad := preload("res://player/gamepad.gd")
 const Escalator := preload("res://stations/escalator.gd")
+const ServiceSteps := preload("res://stations/service/stairs.gd")
+const Hoist := preload("res://stations/service/hoist.gd")
 const PLATFORM_MASK := 1
 const TRACK_MASK := 2
 const STAIR_MASK := 4
@@ -34,6 +36,8 @@ var stand_position := Vector3.ZERO
 	get_tree().get_nodes_in_group("bench_seats") + get_tree().get_nodes_in_group("cinema_seats")
 )
 @onready var drives := get_tree().get_nodes_in_group("escalators")
+@onready var stairways := get_tree().get_nodes_in_group("service_stairs")
+@onready var hoist: Hoist = get_tree().get_first_node_in_group("service_lifts")
 @onready var flights := get_tree().get_nodes_in_group("upper_stairs")
 
 
@@ -70,6 +74,8 @@ func toggle_torch() -> void:
 
 
 func use() -> void:
+	if not riding and track < 0 and hoist.start(self):
+		return
 	interact.emit()
 
 
@@ -205,31 +211,49 @@ func walk_upstairs(previous: Vector3) -> bool:
 	return upstairs
 
 
-func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
+func walk_underpass(previous: Vector3) -> bool:
+	if station != Route.ORIGIN:
+		return false
 	var x := local_x()
 	var z := local_z()
 	var origin: Vector3 = Route.STOPS[station]
 	var previous_z := previous.z - origin.z
 	var far_landing := -14.76
-	if stair != 0.0:
-		position.x = clampf(position.x, stair - 1.026, stair + 1.026)
-		position.y = origin.y - 4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
-		if z > 12.05 or z < far_landing:
-			stair = 0
-			collision_mask = PLATFORM_MASK
-		return
-	if walk_upstairs(previous):
-		return
-	if (
-		station == Route.ORIGIN
-		and absf(absf(x) - 36.0) < 1.049
-		and z > far_landing
-		and z < 12.05
-		and (previous_z >= 12.05 or previous_z <= far_landing)
-	):
-		stair = Route.station_x(station) + signf(x) * 36.0
+	if stair == 0.0:
+		if absf(absf(x) - 36.0) >= 1.049 or z <= far_landing or z >= 12.05:
+			return false
+		if previous_z < 12.05 and previous_z > far_landing:
+			return false
+		stair = signf(x) * 36.0
 		collision_mask = STAIR_MASK
+	# Both flights meet the west concourse on the flat part of the crossing.
+	if stair < 0 and ((z >= -8.16 and z <= 5.45) or x < -37.32):
+		position.x = origin.x + minf(x, stair + 1.026)
+		position.y = origin.y - 4.3
+		return true
+	position.x = origin.x + clampf(x, stair - 1.026, stair + 1.026)
+	position.y = origin.y - 4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
+	if z > 12.05 or z < far_landing:
+		stair = 0.0
+		collision_mask = PLATFORM_MASK
+	return true
+
+
+func walk_service() -> bool:
+	if local_x() * Route.workshop_end(station) <= 60.0:
+		return false
+	if hoist.follow(self):
+		return true
+	for steps: ServiceSteps in stairways:
+		if steps.follow(self):
+			return true
+	return false
+
+
+func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
+	if walk_underpass(previous) or walk_upstairs(previous) or walk_service():
 		return
+	var x := local_x()
 	for lane in 2:
 		var car := trains[lane]
 		var center := Route.point(lane, position.x).z
@@ -292,6 +316,10 @@ func walk_input() -> Vector2:
 
 
 func walk(trains: Array[Train], dt: float) -> void:
+	if hoist.travelling:
+		velocity = Vector3.ZERO
+		hoist.carry(self, dt)
+		return
 	var movement := walk_input()
 	var previous := position
 	velocity = basis * Vector3(movement.x, 0, movement.y)

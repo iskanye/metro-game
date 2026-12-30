@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stations/service/stairs.gd" id="stairs"]
+[ext_resource type="PackedScene" path="res://stations/service/PitSteps.glb" id="PitSteps"]
+
+[sub_resource type="BoxShape3D" id="Left"]
+size = Vector3(0.18, 4.88, 7.13)
+
+[sub_resource type="BoxShape3D" id="Right"]
+size = Vector3(0.18, 4.88, 4.81)
+
+[sub_resource type="BoxShape3D" id="Return"]
+size = Vector3(2.65, 2.72, 0.17)
+
+[sub_resource type="BoxShape3D" id="Jamb"]
+size = Vector3(0.42, 2.72, 0.14)
+
+[node name="PitSteps" type="Node3D" groups=["service_stairs"]]
+script = ExtResource("stairs")
+landings = PackedVector2Array(1.45, 0, 4.81, -1.92, 7.13, -1.92)
+corner = 1.25
+
+[node name="Stairwell" parent="." instance=ExtResource("PitSteps")]
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-1.097, 0.27, -3.565)
+
+[node name="Solid" type="CollisionShape3D" parent="Left"]
+shape = SubResource("Left")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(1.097, 0.27, -2.405)
+
+[node name="Solid" type="CollisionShape3D" parent="Right"]
+shape = SubResource("Right")
+
+[node name="Return" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.65, -7.135)
+
+[node name="Solid" type="CollisionShape3D" parent="Return"]
+shape = SubResource("Return")
+
+[node name="Jamb" type="StaticBody3D" parent="."]
+position = Vector3(1.18, -0.65, -4.8)
+
+[node name="Solid" type="CollisionShape3D" parent="Jamb"]
+shape = SubResource("Jamb")
+
+[node name="Fluorescent0" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.18, -0.725)
+light_color = Color(1, 0.736, 0.448, 1)
+light_energy = 0.68
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Fluorescent1" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.22, -3.13)
+light_color = Color(1, 0.736, 0.448, 1)
+light_energy = 1.08
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Fluorescent2" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.26, -5.97)
+light_color = Color(1, 0.736, 0.448, 1)
+light_energy = 1.08
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://stations/models/QuayGuard.glb" id="QuayGuard"]
 [ext_resource type="PackedScene" path="res://stations/models/QuayLintel.glb" id="QuayLintel"]
 [ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
-[ext_resource type="PackedScene" path="res://stations/QuayExit.tscn" id="street"]
+[ext_resource type="PackedScene" path="res://stations/QuayHall.tscn" id="street"]
 [ext_resource type="PackedScene" path="res://stations/PlatformsRiver.tscn" id="paired"]
 [ext_resource type="PackedScene" path="res://stations/service/RiverWing.tscn" id="ward"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_tiles_02.jpg" id="e0"]
@@ -267,10 +267,7 @@ size = Vector3(0.23, 2.4, 11.96)
 size = Vector3(120, 2.4, 0.136)
 
 [sub_resource type="BoxShape3D" id="WestRail0"]
-size = Vector3(0.16, 2.4, 3.04)
-
-[sub_resource type="BoxShape3D" id="WestRail1"]
-size = Vector3(0.16, 2.4, 7.08)
+size = Vector3(0.16, 2.4, 13.42)
 
 [node name="River" type="Node3D"]
 
@@ -3311,8 +3308,8 @@ mesh = ExtResource("mesh81")
 surface_material_override/0 = SubResource("Paint")
 
 [node name="CityExit" parent="." instance=ExtResource("street")]
-position = Vector3(-60, 0, 6.25)
-rotation = Vector3(0, 1.5708, 0)
+position = Vector3(-37.32, -4.3, -1.355)
+rotation = Vector3(0, 1.57079633, 0)
 
 [node name="Rail" type="StaticBody3D" parent="."]
 position = Vector3(0, 1.2, 14.93)
@@ -3411,26 +3408,15 @@ position = Vector3(56, 0, 14.93)
 position = Vector3(56, 0, 8.8)
 
 [node name="WestRail0" type="StaticBody3D" parent="."]
-position = Vector3(-59.9, 1.2, 3.06)
+position = Vector3(-59.9, 1.2, 8.25)
 
 [node name="Solid" type="CollisionShape3D" parent="WestRail0"]
 shape = SubResource("WestRail0")
 
 [node name="EndRail0" parent="." instance=ExtResource("QuayGuard")]
-position = Vector3(-59.9, 0, 3.06)
+position = Vector3(-59.9, 0, 8.25)
 rotation = Vector3(0, -1.570796, 0)
-scale = Vector3(0.38, 1, 1)
-
-[node name="WestRail1" type="StaticBody3D" parent="."]
-position = Vector3(-59.9, 1.2, 11.46)
-
-[node name="Solid" type="CollisionShape3D" parent="WestRail1"]
-shape = SubResource("WestRail1")
-
-[node name="EndRail1" parent="." instance=ExtResource("QuayGuard")]
-position = Vector3(-59.9, 0, 11.46)
-rotation = Vector3(0, -1.570796, 0)
-scale = Vector3(0.885, 1, 1)
+scale = Vector3(1.6775, 1, 1)
 
 [node name="WorkLight" type="OmniLight3D" parent="."]
 position = Vector3(57.1, 2.71, 3.75)

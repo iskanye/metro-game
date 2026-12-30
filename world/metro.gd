@@ -39,6 +39,8 @@ func update_view() -> void:
 	if walker.track >= 0 or walker.riding:
 		var distance := absf(walker.local_x()) - 60.0
 		darkness = smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
+	elif walker.stair != 0.0:
+		darkness = 0.48 * smoothstep(0.0, 4.3, Route.STOPS[Route.ORIGIN].y - walker.position.y)
 	elif walker.station != Route.ORIGIN:
 		# The walk extends alongside track one. Only the room beyond the door has work lights.
 		var depth := walker.local_x() * Route.workshop_end(walker.station) - 60.0

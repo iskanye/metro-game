@@ -9,7 +9,10 @@ func _run() -> void:
 	await _load_world()
 	_test_models()
 	_test_alignment()
+	_test_curves()
 	_test_platform_edges()
+	for steps: Walker.ServiceSteps in player.stairways:
+		_check(Geometry.stair_clearance(steps, steps.landings), "clear stairs and landings")
 	_test_lining()
 	_test_lighting()
 	_test_signs()
@@ -53,8 +56,8 @@ func _run() -> void:
 		else:
 			_check(instrument.mesh.get_surface_count() == 2, "one housing and one effect")
 			_check(shaders.size() == 1, "one active surface per instrument")
-	_check(rooms.size() == 17, "unique layouts for workshops and track branches")
-	_check(effects.size() == 18, "distinct instrument effects across 17 workshops")
+	_check(rooms.size() == 20, "unique layouts for workshops and track branches")
+	_check(effects.size() == 21, "distinct instrument effects across 20 rooms")
 	await _test_tunnels()
 	await _test_album()
 	await _unload_world()
@@ -819,18 +822,17 @@ func _test_upper_halls() -> void:
 	_check(player.local_z() < -14.8 and player.position.y == 7, "down to second platform")
 	await _walk(KEY_S, 348)
 	_check(player.local_z() > 11.2 and player.position.y == 7, "return over tracks")
-	for station in [0, Route.ORIGIN]:
-		var works: bool = station == 0
-		var z := -9.2 if works else 6.25
-		await _place(Route.station_x(station) - 58.8, z)
-		var frames := 182 if works else 137
-		await _walk(KEY_A, frames)
-		var height := 14.44 if works else 3.3
-		_check(is_equal_approx(player.position.y, height), "stairs to street at %d" % station)
-		_check(player.collision_mask == Walker.UPPER_MASK, "upper exit")
-		await _walk(KEY_D, frames)
-		_check(player.collision_mask == Walker.PLATFORM_MASK, "return down street stairs")
-		_check(player.local_x() > -59.3, "back on platform")
+	await _place(Route.station_x(0) - 58.8, -9.2)
+	await _walk(KEY_A, 189)
+	_check(is_equal_approx(player.position.y, 14.44), "stairs to the factory gate")
+	await _walk(KEY_W, 39)
+	_check(player.local_z() < -12.0, "cleaning store on street landing")
+	await _operate(0.0)
+	await _walk(KEY_S, 39)
+	await _walk(KEY_D, 189)
+	_check(player.collision_mask == Walker.PLATFORM_MASK, "return down street stairs")
+	_check(player.local_x() > -59.3, "back on platform")
+	await _test_quay_hall()
 	_key(KEY_SHIFT, false)
 
 
@@ -888,7 +890,12 @@ func _tour_lobby(drive: Node3D, side: int) -> void:
 	var landing := drive.get_node("Landing") as Node3D
 	_key(KEY_SHIFT, true)
 	if side == 1:
-		await _walk(ahead, 121)
+		await _walk(ahead, 37)
+		await _walk(KEY_S, 79)
+		_check(landing.to_local(player.position).x > 6.9, "enter escalator duty room")
+		await _operate(PI)
+		await _walk(KEY_W, 79)
+		await _walk(ahead, 84)
 		await _walk(KEY_S, 150)
 		await _walk(ahead, 87)
 		var corner := landing.to_local(player.position)

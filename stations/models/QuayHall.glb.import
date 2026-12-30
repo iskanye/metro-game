@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bn86r4amdlvux"
-path="res://.godot/imported/QuayStairs.glb-8f6624c719cac97f18891b8c0dbcce40.scn"
+uid="uid://byxh85hg22ylb"
+path="res://.godot/imported/QuayHall.glb-b1b43e9a11cbca87ae0cd8e44ad55388.scn"
 
 [deps]
 
-source_file="res://stations/models/QuayStairs.glb"
-dest_files=["res://.godot/imported/QuayStairs.glb-8f6624c719cac97f18891b8c0dbcce40.scn"]
+source_file="res://stations/models/QuayHall.glb"
+dest_files=["res://.godot/imported/QuayHall.glb-b1b43e9a11cbca87ae0cd8e44ad55388.scn"]
 
 [params]
 
@@ -39,7 +39,30 @@ import_script/path="res://models/enamel.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://rail/stock/steel.tres",
+"use_external/path": "res://rail/stock/steel.tres"
+},
+"Enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/long_white_tiles.tres",
+"use_external/path": "res://surfaces/long_white_tiles.tres"
+},
+"Floor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://stations/veins.tres",
+"use_external/path": "res://stations/veins.tres"
+},
+"Plaster": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://stations/cement.tres",
+"use_external/path": "res://stations/cement.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=0

@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
+[ext_resource type="Shader" path="res://stations/service/surveillance.gdshader" id="effect"]
+[ext_resource type="Material" path="res://surfaces/Metal009.tres" id="metal"]
+[ext_resource type="AudioStreamOggVorbis" path="res://ambience/Flywheel.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/WatchRoom.glb" id="WatchRoom"]
+[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
+[ext_resource type="PackedScene" path="res://stations/service/Selector.glb" id="Selector"]
+[ext_resource type="PackedScene" path="res://stations/service/MonitorBank.glb" id="MonitorBank"]
+
+[sub_resource type="ShaderMaterial" id="Effect"]
+shader = ExtResource("effect")
+
+[sub_resource type="BoxShape3D" id="LeftWall"]
+size = Vector3(0.18, 2.52, 5.08)
+
+[sub_resource type="BoxShape3D" id="BackWall"]
+size = Vector3(5.7, 2.52, 0.17)
+
+[sub_resource type="BoxShape3D" id="LeftReturn"]
+size = Vector3(1.71, 2.52, 0.2)
+
+[sub_resource type="BoxShape3D" id="RightReturn"]
+size = Vector3(2.63, 2.52, 0.2)
+
+[sub_resource type="BoxShape3D" id="Door"]
+size = Vector3(0.099, 2.16, 1.32)
+
+[sub_resource type="BoxShape3D" id="Stand"]
+size = Vector3(0.43, 1.08, 0.46)
+
+[sub_resource type="BoxShape3D" id="Desk"]
+size = Vector3(3.68, 1.66, 0.82)
+
+[sub_resource type="BoxShape3D" id="Relays"]
+size = Vector3(1.58, 1.66, 1.61)
+
+[sub_resource type="BoxShape3D" id="Partition"]
+size = Vector3(1.72, 1.66, 0.19)
+
+[node name="WatchRoom" type="Node3D" node_paths=PackedStringArray("instrument") groups=["machines"]]
+script = ExtResource("operator")
+instrument = NodePath("MonitorBank/MonitorBank")
+stroke = Vector3(0.87, 0, 0)
+cycle = 3.2
+
+[node name="Architecture" parent="." instance=ExtResource("WatchRoom")]
+
+[node name="Switch" parent="." instance=ExtResource("PowerKey")]
+position = Vector3(-0.64, 0, -3.27)
+
+[node name="Moving" parent="." instance=ExtResource("Selector")]
+position = Vector3(-0.52, 0.98, -4.08)
+
+[node name="MonitorBank" parent="." instance=ExtResource("MonitorBank")]
+position = Vector3(-0.417, 1.42, -4.389)
+
+[node name="MonitorBank" parent="MonitorBank" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/0 = ExtResource("metal")
+surface_material_override/1 = SubResource("Effect")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-2.39, 1.26, -2.54)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(3.31, 1.26, -2.54)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("LeftWall")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0.46, 1.26, -5.08)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("BackWall")
+
+[node name="LeftReturn" type="StaticBody3D" parent="."]
+position = Vector3(-1.535, 1.26, -0.1)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="LeftReturn"]
+shape = SubResource("LeftReturn")
+
+[node name="RightReturn" type="StaticBody3D" parent="."]
+position = Vector3(1.995, 1.26, -0.1)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="RightReturn"]
+shape = SubResource("RightReturn")
+
+[node name="Door" type="StaticBody3D" parent="."]
+position = Vector3(-0.655, 1.08, -0.869)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Door"]
+shape = SubResource("Door")
+
+[node name="Stand" type="StaticBody3D" parent="."]
+position = Vector3(-0.64, 0.54, -3.27)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Stand"]
+shape = SubResource("Stand")
+
+[node name="Desk" type="StaticBody3D" parent="."]
+position = Vector3(-0.395, 0.83, -4.368)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Desk"]
+shape = SubResource("Desk")
+
+[node name="Relays" type="StaticBody3D" parent="."]
+position = Vector3(2.36, 0.83, -4.11)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Relays"]
+shape = SubResource("Relays")
+
+[node name="Partition" type="StaticBody3D" parent="."]
+position = Vector3(2.47, 0.83, -1.72)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Partition"]
+shape = SubResource("Partition")
+
+[node name="Light4" type="OmniLight3D" parent="."]
+position = Vector3(0.15, 2.17, -2.5908)
+light_color = Color(0.568, 0.846, 0.933, 1)
+light_energy = 0.83
+omni_range = 4.0
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Pilot" type="OmniLight3D" parent="."]
+position = Vector3(-0.64, 1.22, -3.09)
+light_color = Color(0.28, 1, 0.698, 1)
+light_energy = 0.48
+omni_range = 1.52
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="TaskLight" type="OmniLight3D" parent="."]
+position = Vector3(0.19, 2.14, -3.1242)
+visible = false
+light_color = Color(0.568, 0.846, 0.933, 1)
+light_energy = 1.46
+omni_range = 4.05
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Machinery" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.417, 1.42, -4.389)
+stream = ExtResource("noise")
+volume_db = -20.0
+unit_size = 1.5
+max_distance = 8.0
+
+[editable path="MonitorBank"]

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dkjyu3c33a228"
-path="res://.godot/imported/QuayExit.glb-d4df29ecf80e7d83391a3b26548e19a9.scn"
+uid="uid://2y1n8vbka7lu"
+path="res://.godot/imported/LiftNeedle.glb-41e11102a7e13d986df31f7bb3f74c44.scn"
 
 [deps]
 
-source_file="res://stations/models/QuayExit.glb"
-dest_files=["res://.godot/imported/QuayExit.glb-d4df29ecf80e7d83391a3b26548e19a9.scn"]
+source_file="res://stations/service/LiftNeedle.glb"
+dest_files=["res://.godot/imported/LiftNeedle.glb-41e11102a7e13d986df31f7bb3f74c44.scn"]
 
 [params]
 
@@ -39,7 +39,9 @@ import_script/path="res://models/enamel.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=0

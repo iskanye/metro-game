@@ -108,6 +108,29 @@ static func _pool_passages_fit(platforms: Node3D, parts: Array) -> bool:
 	return true
 
 
+static func service_clearance(access: Node3D, feet: Vector3) -> bool:
+	var parts := access.find_children("*", "MeshInstance3D", true, false)
+	var low := feet + Vector3.UP * 0.24
+	var high := feet + Vector3.UP * 1.94
+	return (
+		_intersects(parts, low, feet + Vector3.DOWN * 0.24)
+		and not _intersects(parts, low, high)
+		and _intersects(parts, high, high + Vector3.UP * 1.5)
+	)
+
+
+static func stair_clearance(steps: Node3D, landings: PackedVector2Array) -> bool:
+	var start := Vector2.ZERO
+	for end in landings:
+		var count := ceili((end.x - start.x) / 0.12)
+		for i in count:
+			var at := start.lerp(end, (i + 0.5) / count)
+			if not service_clearance(steps, steps.to_global(Vector3(0, at.y, -at.x))):
+				return false
+		start = end
+	return true
+
+
 static func catwalk_fits(building: Node3D, station: int) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
 	var end := Route.workshop_end(station)

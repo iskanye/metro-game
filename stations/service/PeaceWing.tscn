@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/service/FilmHoist.tscn" id="FilmHoist"]
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
@@ -152,7 +153,10 @@ distance_fade_enabled = true
 distance_fade_begin = 28
 distance_fade_length = 9
 
+[node name="Access" parent="." instance=ExtResource("FilmHoist")]
+
 [node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+position = Vector3(0, -8.4, -5.56)
 scale = Vector3(0.76, 0.94, 0.715)
 script = ExtResource("operator")
 instrument = NodePath("Lantern/Lantern")

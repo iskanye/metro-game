@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://stations/service/PumpSteps.tscn" id="PumpSteps"]
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
@@ -147,7 +148,10 @@ distance_fade_enabled = true
 distance_fade_begin = 28
 distance_fade_length = 9
 
+[node name="Access" parent="." instance=ExtResource("PumpSteps")]
+
 [node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
+position = Vector3(0, -3.4, -10.5)
 script = ExtResource("operator")
 instrument = NodePath("SettlingBeds/SettlingBeds")
 angular_speed = Vector3(0, 0, 1.0472)

@@ -205,11 +205,22 @@ func _test_catwalk(station: int) -> void:
 	await _walk(along, 450)
 	_check(player.track < 0 and absf(player.local_x() - end * 73.5) < 0.1, "walk beside rails")
 	_check((game.sky.ambient_light_energy < 0.04) == (station != Route.ORIGIN), "dark catwalk")
-	var approach := [147, 125, 249, 207, 147]
+	if station == 4:
+		await _walk(enter, 98)
+		await _ride_hoist(true)
+	var approach := [188, 493, 249, 504, 206]
 	var frames: int = approach[station]
 	await _walk(enter, frames)
 	_check(player.local_z() * side > 6, "enter workshop through small door")
-	await _operate(PI if side > 0 else 0.0)
+	var heights := [-1.92, 4.76, 0.0, -3.4, -8.4]
+	var floor_y: float = Route.STOPS[station].y + heights[station]
+	_check(is_equal_approx(player.position.y, floor_y), "service room floor")
+	if station == 0:
+		await _walk(KEY_D, 165)
+		await _operate(-PI / 2)
+		await _walk(KEY_A, 165)
+	else:
+		await _operate(PI if side > 0 else 0.0)
 	if station == 4:
 		await _walk(enter, 92)
 		_tap(KEY_F)
@@ -218,5 +229,66 @@ func _test_catwalk(station: int) -> void:
 		player.rotation.y = 0.0
 		await _walk(leave, 92)
 	await _walk(leave, frames)
+	if station == 4:
+		await _ride_hoist(false)
+		await _walk(leave, 98)
+	_check(is_equal_approx(player.position.y, Route.STOPS[station].y), "back at deck level")
 	await _walk(back, 450)
 	_check(player.track < 0 and absf(player.local_x()) < 59.0, "back along the same deck")
+
+
+func _ride_hoist(descend: bool) -> void:
+	var lift := player.hoist
+	var start := player.position
+	var threshold := lift.cab.to_global(Vector3(0, 0, 1.11 if descend else -1.11))
+	_check(Geometry.service_clearance(lift, threshold), "lift sill and lintel meet the cab")
+	_tap(KEY_E)
+	await _walk(KEY_W, 150)
+	var halfway := player.position
+	_check(lift.get_node("Cab/Motor").playing, "lift drive")
+	_check(absf(start.y - halfway.y) > 3.0, "lift in motion")
+	_check(halfway.z == start.z, "closed doors hold passenger")
+	game.toggle_pause()
+	await _frames(6)
+	_check(halfway == player.position, "paused lift")
+	game.toggle_pause()
+	await _frames(170)
+	_check(lift.downstairs == descend and not lift.travelling, "lift stopped")
+	_check(not lift.get_node("Cab/Motor").playing, "lift motor stopped")
+	var closed := "FrontRight" if descend else "BackRight"
+	_check(is_equal_approx(lift.cab.get_node(closed).position.x, 0.33), "shaft stays closed")
+	_check(is_equal_approx(player.position.y, 21.6 if descend else 30.0), "lift landing")
+
+
+func _test_quay_hall() -> void:
+	await _place(-36, 13.07)
+	await _walk(KEY_W, 180)
+	await _walk(KEY_A, 98)
+	await _walk(KEY_W, 84)
+	_check(player.position.z < -7.8 and is_equal_approx(player.position.y, -4.3), "gate office")
+	await _operate(0.0)
+	await _walk(KEY_S, 84)
+	await _walk(KEY_A, 168)
+	_check(player.position.x < -57 and player.track < 0, "ticket hall below tracks")
+	await _walk(KEY_D, 266)
+	await _walk(KEY_W, 180)
+	_check(player.stair == 0.0 and player.local_z() < -15, "from hall to platform two")
+
+
+func _test_curves() -> void:
+	for lane in 2:
+		for leg in STATIONS - 1:
+			var start := int(Route.station_x(leg) + Route.STRAIGHT)
+			var end := int(Route.station_x(leg + 1) - Route.STRAIGHT)
+			var heading := Route.orientation(lane, start).x
+			var turns := 0
+			var direction := 0.0
+			for x in range(start + 20, end + 1, 20):
+				var next := Route.orientation(lane, x).x
+				var angle := heading.signed_angle_to(next, Vector3.UP)
+				_check(absf(angle) < 0.075, "smooth coach rotation")
+				if absf(angle) > 0.003 and signf(angle) != direction:
+					turns += 1
+					direction = signf(angle)
+				heading = next
+			_check(turns >= 4, "reverse curves between stations")

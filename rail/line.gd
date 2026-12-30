@@ -17,6 +17,14 @@ const STOPS := [
 const STRAIGHT := 360.0
 const WEST_PORTAL := -1060.0
 const EAST_PORTAL := 1460.0
+# Local S curves, grouped by stretch. Each triple is start X, end X, lateral offset.
+# Keep the station throats, service branches, river bridge and portals on their old axes.
+const BENDS := [
+	[Vector3(-4680, -3800, 42), Vector3(-3800, -2880, -48)],
+	[Vector3(-2160, -1100, 64)],
+	[Vector3(360, 1320, -52), Vector3(1520, 2160, 23)],
+	[Vector3(2880, 3950, -65), Vector3(3950, 4680, 29)],
+]
 const EAST_SPURS := [-4830.0, -2730.0, -2310.0, -2210.0, 2210.0, 2310.0, 2830.0, 4830.0]
 const WEST_SPURS := [-4730.0, -2210.0, 2210.0, 4730.0]
 
@@ -57,9 +65,18 @@ static func point(lane: int, x: float) -> Vector3:
 		# The eastern tunnel dips under the old town before climbing to the terminus.
 		if mini(station, next) == POOL:
 			result.y -= 14.0 * sin(PI * t) ** 2
+		var slope := (target.z - center.z) * signf(x - center.x) * 6.0 * t * (1.0 - t) / span
+		for bend: Vector3 in BENDS[mini(station, next)]:
+			if x <= bend.x or x >= bend.y:
+				continue
+			# sin^4 joins the approach with zero offset, slope and curvature at both ends.
+			var rate := PI / (bend.y - bend.x)
+			var angle := (x - bend.x) * rate
+			var wave := sin(angle)
+			result.z += bend.z * wave ** 4
+			slope += 4.0 * bend.z * rate * wave ** 3 * cos(angle)
 		if lane == 1:
-			# Project the perpendicular tunnel spacing onto Z using the smoothstep slope.
-			var slope := (target.z - center.z) * 6.0 * t * (1.0 - t) / span
+			# Project the perpendicular spacing onto Z using the full tangent.
 			separation *= Vector2(1.0, slope).length()
 	result.x = x
 	if lane == 1:

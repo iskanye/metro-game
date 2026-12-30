@@ -181,11 +181,11 @@ position = Vector3(-36, 2.87, 12.05)
 
 [node name="Part73" type="Label3D" parent="Sign69"]
 position = Vector3(0.04, 0.007, 0.046)
-pixel_size = 0.004326923076923077
+pixel_size = 0.00353
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓   К пути 2"
+text = "↓  Путь 2 · Выход"
 
 [node name="Part124" type="MeshInstance3D" parent="."]
 position = Vector3(-37.373, -1.92, -11.46)
@@ -255,16 +255,11 @@ rotation = Vector3(0, 3.14159, 0)
 
 [node name="Part146" type="Label3D" parent="Sign142"]
 position = Vector3(0.04, 0.007, 0.046)
-pixel_size = 0.004326923076923077
+pixel_size = 0.00353
 font_size = 52
 outline_size = 0
 modulate = Color(1.0,0.9451,0.8078,1)
-text = "↓   К пути 1"
-
-[node name="Part149" type="MeshInstance3D" parent="."]
-position = Vector3(-37.374, -2.82, -1.355)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s4")
+text = "↓  Путь 1 · Выход"
 
 [node name="Part152" type="MeshInstance3D" parent="."]
 position = Vector3(-34.626, -2.82, -1.355)
