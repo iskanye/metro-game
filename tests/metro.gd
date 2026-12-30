@@ -32,23 +32,29 @@ func _run() -> void:
 	await _test_upper_halls()
 	await _test_escalators()
 	var rooms := {}
+	var effects := {}
 	for machine in get_nodes_in_group("machines"):
 		rooms[machine.get_node("Architecture").scene_file_path] = true
 		_check(Geometry.textured(machine), "room surfaces have UVs and relief")
-		var layout := machine.get_node("Architecture").scene_file_path.get_file()
-		if layout in ["BypassRoom.glb", "PostRoom.glb"]:
-			var panel := machine.get_node("Architecture").get_child(0) as MeshInstance3D
-			_check(machine.instrument == panel, "live instruments on the room mesh")
-			var shaders := []
-			for i in panel.mesh.get_surface_count():
-				var material := panel.get_active_material(i) as ShaderMaterial
-				if material:
-					shaders.append(material.shader.resource_path.get_file())
-			if layout == "BypassRoom.glb":
-				_check("dial.gdshader" in shaders and "sight.gdshader" in shaders, "water flow")
-			else:
-				_check("belt.gdshader" in shaders, "conveyor belt")
+		var instrument: MeshInstance3D = machine.instrument
+		_check(instrument != null, "each workshop has an instrument")
+		if not instrument:
+			continue
+		var shaders := []
+		for i in instrument.mesh.get_surface_count():
+			var material := instrument.get_active_material(i) as ShaderMaterial
+			if material:
+				shaders.append(material.shader.resource_path.get_file())
+				effects[material.shader.resource_path] = true
+		if instrument.name == &"BypassRoom":
+			_check("dial.gdshader" in shaders and "sight.gdshader" in shaders, "water flow")
+		elif instrument.name == &"PostRoom":
+			_check("belt.gdshader" in shaders, "conveyor belt")
+		else:
+			_check(instrument.mesh.get_surface_count() == 2, "one housing and one effect")
+			_check(shaders.size() == 1, "one active surface per instrument")
 	_check(rooms.size() == 17, "unique layouts for workshops and track branches")
+	_check(effects.size() == 18, "distinct instrument effects across 17 workshops")
 	await _test_tunnels()
 	await _test_album()
 	await _unload_world()

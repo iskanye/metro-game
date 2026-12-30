@@ -11,6 +11,11 @@
 [ext_resource type="PackedScene" path="res://stations/service/RadarRoom.glb" id="RadarRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Boulevard.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/SweepGlass.glb" id="SweepGlass"]
+[ext_resource type="Shader" path="res://stations/service/radar_trace.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="SweepGlassEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="s0"]
 size = Vector3(0.4, 3.2, 23.65)
@@ -100,10 +105,11 @@ position = Vector3(60, 2.75, 30.9)
 mesh = ExtResource("mesh1")
 material_override = SubResource("s5")
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(60, 0, 26.5)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
+instrument = NodePath("SweepGlass/SweepGlass")
 angular_speed = Vector3(0, 2.0944, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -331,6 +337,14 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard17"]
 shape = SubResource("Guard17")
 
+[node name="SweepGlass" parent="Apparatus" instance=ExtResource("SweepGlass")]
+position = Vector3(0, 1.33, -11.56)
+
+[node name="SweepGlass" parent="Apparatus/SweepGlass" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SweepGlassEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("RadarRoom")]
 position = Vector3(0, 0, 0)
 
@@ -341,3 +355,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/SweepGlass"]

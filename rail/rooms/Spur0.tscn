@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/BlowerRoom.glb" id="BlowerRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Flywheel.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/WindGuard.glb" id="WindGuard"]
+[ext_resource type="Shader" path="res://rail/rooms/streamer.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="WindGuardEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(5.21301, 2.52, 0.146)
@@ -38,9 +43,10 @@ size = Vector3(10, 1.74, 0.88)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("WindGuard/WindGuard")
 angular_speed = Vector3(0, 0, 4.145)
 stroke = Vector3(0, 0, 0)
 
@@ -179,6 +185,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
 shape = SubResource("Guard9")
 
+[node name="WindGuard" parent="Apparatus" instance=ExtResource("WindGuard")]
+position = Vector3(0, 2.52, -16.53)
+
+[node name="WindGuard" parent="Apparatus/WindGuard" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("WindGuardEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("BlowerRoom")]
 position = Vector3(0, 0, 0)
 
@@ -189,3 +203,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/WindGuard"]

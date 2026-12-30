@@ -11,6 +11,11 @@
 [ext_resource type="PackedScene" path="res://stations/service/OverhaulRoom.glb" id="OverhaulRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Flywheel.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/ToolRack.glb" id="ToolRack"]
+[ext_resource type="Shader" path="res://stations/service/headlamps.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="ToolRackEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="s0"]
 size = Vector3(0.4, 3.2, 23.65)
@@ -102,10 +107,11 @@ position = Vector3(60, 5.33, 26.5)
 mesh = ExtResource("mesh2")
 material_override = SubResource("s2")
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(60, 0, 26.5)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
+instrument = NodePath("Moving/ToolRack/ToolRack")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(7.84, 0, 0)
 
@@ -215,7 +221,7 @@ distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -10.11)
-light_color = Color(1, 0.941176, 0.776471, 1)
+light_color = Color(0.9831, 0.937, 0.8, 1)
 light_energy = 3.44
 omni_range = 6.65
 omni_attenuation = 0.79
@@ -225,7 +231,7 @@ distance_fade_length = 14
 
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -1.42)
-light_color = Color(1, 0.803922, 0.509804, 1)
+light_color = Color(0.9831, 0.8354, 0.6027, 1)
 light_energy = 0.83
 omni_range = 4.65
 omni_attenuation = 0.79
@@ -235,7 +241,7 @@ distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(2.38, 3.21, -7.76)
-light_color = Color(1, 0.803922, 0.509804, 1)
+light_color = Color(0.9831, 0.8354, 0.6027, 1)
 light_energy = 0.79
 omni_range = 6.35
 omni_attenuation = 0.79
@@ -245,7 +251,7 @@ distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-2.31, 3.67, -13.168)
-light_color = Color(1, 0.803922, 0.509804, 1)
+light_color = Color(0.9831, 0.8354, 0.6027, 1)
 light_energy = 1.26
 omni_range = 6.38
 omni_attenuation = 0.79
@@ -307,6 +313,14 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard16"]
 shape = SubResource("Guard16")
 
+[node name="ToolRack" parent="Apparatus/Moving" instance=ExtResource("ToolRack")]
+position = Vector3(0, 0, 0)
+
+[node name="ToolRack" parent="Apparatus/Moving/ToolRack" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("ToolRackEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("OverhaulRoom")]
 position = Vector3(0, 0, 0)
 
@@ -317,3 +331,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/Moving/ToolRack"]

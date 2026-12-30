@@ -155,9 +155,10 @@ func _operate(yaw: float) -> void:
 		_check(machine.part.transform != machine.home, "moving mechanism")
 		if machine.instrument:
 			var drive: Vector2 = machine.instrument.get_instance_shader_parameter(&"drive")
-			var distance: float = machine.part.position.x - machine.home.origin.x
+			var offset: Vector3 = machine.part.position - machine.home.origin
+			var distance := offset.y if machine.stroke.y != 0.0 else offset.x
 			_check(is_equal_approx(drive.x, machine.elapsed), "instrument clock")
-			_check(is_equal_approx(drive.y, distance), "belt follows parcels")
+			_check(is_equal_approx(drive.y, distance), "effect follows mechanism")
 		if machine.projection:
 			_check(machine.projection.visible, "film on")
 		_tap(KEY_E)

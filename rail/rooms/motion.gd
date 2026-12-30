@@ -60,9 +60,12 @@ func _process(delta: float) -> void:
 		set_running(false)
 		return
 	var travel := 0.5 - 0.5 * cos(TAU * elapsed / cycle)
-	part.position = home.origin + stroke * travel
+	var offset := stroke * travel
+	part.position = home.origin + offset
 	if instrument:
-		instrument.set_instance_shader_parameter(&"drive", Vector2(elapsed, stroke.x * travel))
+		# Instruments read seconds and the signed stroke in metres along the moving axis.
+		var distance := offset.y if stroke.y != 0.0 else offset.x
+		instrument.set_instance_shader_parameter(&"drive", Vector2(elapsed, distance))
 	if not angular_speed.is_zero_approx():
 		part.basis = Basis.from_euler(angular_speed * elapsed) * home.basis
 	if pinion:

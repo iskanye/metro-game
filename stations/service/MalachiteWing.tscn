@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" path="res://stations/service/DrillRoom.glb" id="DrillRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Cavern.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/FeedColumn.glb" id="FeedColumn"]
+[ext_resource type="Shader" path="res://stations/service/depth_scale.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="FeedColumnEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="s0"]
 size = Vector3(0.4, 3.2, 23.65)
@@ -110,10 +115,11 @@ position = Vector3(60, 5.33, 26.5)
 mesh = ExtResource("mesh2")
 material_override = SubResource("s2")
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(60, 0, 26.5)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
+instrument = NodePath("FeedColumn/FeedColumn")
 angular_speed = Vector3(0, 6.28, 0)
 stroke = Vector3(0, -1.1, 0)
 
@@ -227,7 +233,7 @@ distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -10.11)
-light_color = Color(0.933333, 0.564706, 1, 1)
+light_color = Color(0.9341, 0.734, 0.9375, 1)
 light_energy = 3.79
 omni_range = 6.65
 omni_attenuation = 0.79
@@ -237,7 +243,7 @@ distance_fade_length = 14
 
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -1.42)
-light_color = Color(0.513725, 1, 0.792157, 1)
+light_color = Color(0.7117, 0.9647, 0.8273, 1)
 light_energy = 0.69
 omni_range = 4.65
 omni_attenuation = 0.79
@@ -247,7 +253,7 @@ distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(1.43, 3.21, -7.76)
-light_color = Color(0.513725, 1, 0.792157, 1)
+light_color = Color(0.7117, 0.9647, 0.8273, 1)
 light_energy = 0.94
 omni_range = 6.35
 omni_attenuation = 0.79
@@ -257,7 +263,7 @@ distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-1.42, 3.67, -13.168)
-light_color = Color(0.513725, 1, 0.792157, 1)
+light_color = Color(0.7117, 0.9647, 0.8273, 1)
 light_energy = 1.15
 omni_range = 6.38
 omni_attenuation = 0.79
@@ -341,6 +347,14 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard19"]
 shape = SubResource("Guard19")
 
+[node name="FeedColumn" parent="Apparatus" instance=ExtResource("FeedColumn")]
+position = Vector3(-1.58, 0, -11.56)
+
+[node name="FeedColumn" parent="Apparatus/FeedColumn" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("FeedColumnEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("DrillRoom")]
 position = Vector3(0, 0, 0)
 
@@ -351,3 +365,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/FeedColumn"]

@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/FreightRoom.glb" id="FreightRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Flywheel.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/LiftRail.glb" id="LiftRail"]
+[ext_resource type="Shader" path="res://rail/rooms/height_marker.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="LiftRailEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(4.31301, 2.52, 0.146)
@@ -48,9 +53,10 @@ size = Vector3(4.46, 1.74, 3.22)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("LiftRail/LiftRail")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(0, -4.43, 0)
 
@@ -161,7 +167,7 @@ distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -12.77)
-light_color = Color(1, 0.941176, 0.776471, 1)
+light_color = Color(0.9831, 0.937, 0.8, 1)
 light_energy = 3.5
 omni_range = 6.65
 omni_attenuation = 0.79
@@ -171,7 +177,7 @@ distance_fade_length = 14
 
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -4.27)
-light_color = Color(1, 0.823529, 0.658824, 1)
+light_color = Color(0.9831, 0.8499, 0.7129, 1)
 light_energy = 0.5
 omni_range = 4.2
 omni_attenuation = 0.79
@@ -181,7 +187,7 @@ distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-1.28, 3.21, -10.42)
-light_color = Color(1, 0.823529, 0.658824, 1)
+light_color = Color(0.9831, 0.8499, 0.7129, 1)
 light_energy = 0.53
 omni_range = 5.75
 omni_attenuation = 0.79
@@ -191,7 +197,7 @@ distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(1.86, 3.67, -15.828)
-light_color = Color(1, 0.823529, 0.658824, 1)
+light_color = Color(0.9831, 0.8499, 0.7129, 1)
 light_energy = 0.73
 omni_range = 5.95
 omni_attenuation = 0.79
@@ -209,6 +215,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
 shape = SubResource("Guard13")
 
+[node name="LiftRail" parent="Apparatus" instance=ExtResource("LiftRail")]
+position = Vector3(-2.07, 0, -12.77)
+
+[node name="LiftRail" parent="Apparatus/LiftRail" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("LiftRailEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("FreightRoom")]
 position = Vector3(0, 0, 0)
 
@@ -219,3 +233,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/LiftRail"]

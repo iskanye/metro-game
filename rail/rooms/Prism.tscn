@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/PrismRoom.glb" id="PrismRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Cavern.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Spectrometer.glb" id="Spectrometer"]
+[ext_resource type="Shader" path="res://rail/rooms/refraction.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="SpectrometerEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(1.91303, 2.52, 0.146)
@@ -69,9 +74,10 @@ size = Vector3(3.58, 1.74, 3.24)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("Spectrometer/Spectrometer")
 angular_speed = Vector3(0, 1.0472, 0)
 stroke = Vector3(0, 0, 0)
 
@@ -193,7 +199,7 @@ distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -12.77)
-light_color = Color(0.933333, 0.564706, 1, 1)
+light_color = Color(0.9341, 0.734, 0.9375, 1)
 light_energy = 3.48
 omni_range = 6.65
 omni_attenuation = 0.79
@@ -203,7 +209,7 @@ distance_fade_length = 14
 
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -4.27)
-light_color = Color(0.901961, 0.682353, 1, 1)
+light_color = Color(0.9175, 0.7964, 0.9375, 1)
 light_energy = 0.37
 omni_range = 4.2
 omni_attenuation = 0.79
@@ -213,7 +219,7 @@ distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-1.72, 3.21, -10.42)
-light_color = Color(0.901961, 0.682353, 1, 1)
+light_color = Color(0.9175, 0.7964, 0.9375, 1)
 light_energy = 0.45
 omni_range = 5.75
 omni_attenuation = 0.79
@@ -223,7 +229,7 @@ distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-1.04, 3.67, -15.828)
-light_color = Color(0.901961, 0.682353, 1, 1)
+light_color = Color(0.9175, 0.7964, 0.9375, 1)
 light_energy = 0.6
 omni_range = 5.95
 omni_attenuation = 0.79
@@ -233,7 +239,7 @@ distance_fade_length = 14
 
 [node name="Light6" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(3, 1.31, -14.5)
-light_color = Color(0.592157, 0.45098, 1, 1)
+light_color = Color(0.7533, 0.6738, 0.9375, 1)
 light_energy = 1.16
 omni_range = 4.71
 omni_attenuation = 0.79
@@ -318,6 +324,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard20"]
 shape = SubResource("Guard20")
 
+[node name="Spectrometer" parent="Apparatus" instance=ExtResource("Spectrometer")]
+position = Vector3(0, 0, -14.22)
+
+[node name="Spectrometer" parent="Apparatus/Spectrometer" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SpectrometerEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("PrismRoom")]
 position = Vector3(0, 0, 0)
 
@@ -328,3 +342,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/Spectrometer"]

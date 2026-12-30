@@ -12,6 +12,11 @@
 [ext_resource type="PackedScene" path="res://stations/service/FilterRoom.glb" id="FilterRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/SettlingBeds.glb" id="SettlingBeds"]
+[ext_resource type="Shader" path="res://stations/service/filter_water.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="SettlingBedsEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="s0"]
 size = Vector3(0.4, 3.2, 23.65)
@@ -100,10 +105,11 @@ position = Vector3(60, 5.33, 26.5)
 mesh = ExtResource("mesh2")
 material_override = SubResource("s2")
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(60, 0, 26.5)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
+instrument = NodePath("SettlingBeds/SettlingBeds")
 angular_speed = Vector3(0, 0, 1.0472)
 stroke = Vector3(0, 0, 0)
 
@@ -199,7 +205,7 @@ distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 3.42, -10.11)
-light_color = Color(1, 0.941176, 0.776471, 1)
+light_color = Color(0.9831, 0.937, 0.8, 1)
 light_energy = 2.5
 omni_range = 6.65
 omni_attenuation = 0.79
@@ -209,7 +215,7 @@ distance_fade_length = 14
 
 [node name="Light3" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(0, 2.4, -1.42)
-light_color = Color(0.65098, 0.886275, 0.988235, 1)
+light_color = Color(0.7248, 0.8963, 0.9567, 1)
 light_energy = 0.73
 omni_range = 4.65
 omni_attenuation = 0.79
@@ -219,7 +225,7 @@ distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-1.48, 3.21, -7.76)
-light_color = Color(0.65098, 0.886275, 0.988235, 1)
+light_color = Color(0.7248, 0.8963, 0.9567, 1)
 light_energy = 0.65
 omni_range = 6.35
 omni_attenuation = 0.79
@@ -229,7 +235,7 @@ distance_fade_length = 14
 
 [node name="Light5" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(2.04, 3.67, -13.168)
-light_color = Color(0.65098, 0.886275, 0.988235, 1)
+light_color = Color(0.7248, 0.8963, 0.9567, 1)
 light_energy = 0.76
 omni_range = 6.38
 omni_attenuation = 0.79
@@ -252,7 +258,7 @@ position = Vector3(-7.21, 0.981, -6.27)
 
 [node name="Light6" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-6.18, 2.96, -4.18)
-light_color = Color(0.65098, 0.886275, 0.988235, 1)
+light_color = Color(0.7248, 0.8963, 0.9567, 1)
 light_energy = 0.77
 omni_range = 4.71
 omni_attenuation = 0.79
@@ -303,6 +309,14 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard15"]
 shape = SubResource("Guard15")
 
+[node name="SettlingBeds" parent="Apparatus" instance=ExtResource("SettlingBeds")]
+position = Vector3(0, 0, -11.56)
+
+[node name="SettlingBeds" parent="Apparatus/SettlingBeds" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SettlingBedsEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("FilterRoom")]
 position = Vector3(0, 0, 0)
 
@@ -313,3 +327,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/SettlingBeds"]

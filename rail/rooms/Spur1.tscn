@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/SignalShopRoom.glb" id="SignalShopRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Pendulum.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/SignalRelays.glb" id="SignalRelays"]
+[ext_resource type="Shader" path="res://rail/rooms/interlock.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="SignalRelaysEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(3.21302, 2.52, 0.146)
@@ -53,9 +58,10 @@ size = Vector3(6.42, 1.74, 0.82)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("SignalRelays/SignalRelays")
 angular_speed = Vector3(0, 0, -1.0472)
 stroke = Vector3(0, 0, 0)
 
@@ -342,6 +348,14 @@ shape = SubResource("Guard14")
 [node name="Moving" parent="Apparatus" instance=ExtResource("SignalShopDrive")]
 position = Vector3(3.61, 2.48, -17.37)
 
+[node name="SignalRelays" parent="Apparatus" instance=ExtResource("SignalRelays")]
+position = Vector3(0, 0, -15.1)
+
+[node name="SignalRelays" parent="Apparatus/SignalRelays" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SignalRelaysEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("SignalShopRoom")]
 position = Vector3(0, 0, 0)
 
@@ -352,3 +366,5 @@ unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
 max_distance = 23.0
+
+[editable path="Apparatus/SignalRelays"]

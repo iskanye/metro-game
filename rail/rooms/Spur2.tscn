@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/ReservoirRoom.glb" id="ReservoirRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Inlet.glb" id="Inlet"]
+[ext_resource type="Shader" path="res://rail/rooms/inlet_water.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="InletEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(4.61301, 2.52, 0.146)
@@ -65,9 +70,10 @@ size = Vector3(7.82, 1.74, 0.74)
 
 [node name="Section" instance=ExtResource("access")]
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
 script = ExtResource("operator")
+instrument = NodePath("Inlet/Inlet")
 angular_speed = Vector3(0, 0, 0)
 stroke = Vector3(0, 0.891, 0)
 
@@ -275,6 +281,14 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard17"]
 shape = SubResource("Guard17")
 
+[node name="Inlet" parent="Apparatus" instance=ExtResource("Inlet")]
+position = Vector3(0, 0, -14.22)
+
+[node name="Inlet" parent="Apparatus/Inlet" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("InletEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("ReservoirRoom")]
 position = Vector3(0, 0, 0)
 
@@ -287,3 +301,4 @@ max_db = -12.0
 max_distance = 23.0
 
 [editable path="Apparatus/Moving"]
+[editable path="Apparatus/Inlet"]

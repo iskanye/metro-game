@@ -15,6 +15,11 @@
 [ext_resource type="PackedScene" path="res://stations/service/FilmVaultRoom.glb" id="FilmVaultRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Pendulum.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/Lantern.glb" id="Lantern"]
+[ext_resource type="Shader" path="res://stations/service/projection_beam.gdshader" id="effect"]
+
+[sub_resource type="ShaderMaterial" id="LanternEffect"]
+shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="s0"]
 size = Vector3(0.4, 3.2, 23.65)
@@ -108,10 +113,11 @@ position = Vector3(60, 5.33, 26.5)
 mesh = ExtResource("mesh2")
 material_override = SubResource("s2")
 
-[node name="Apparatus" type="Node3D" parent="." groups=["machines"]]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
 position = Vector3(60, 0, 26.5)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
+instrument = NodePath("Lantern/Lantern")
 angular_speed = Vector3(0, 0, 4.19)
 stroke = Vector3(0, 0, 0)
 
@@ -344,6 +350,14 @@ shape = SubResource("Guard15")
 [node name="Moving" parent="Apparatus" instance=ExtResource("FilmVaultDrive")]
 position = Vector3(1.98, 1.65, -6.52)
 
+[node name="Lantern" parent="Apparatus" instance=ExtResource("Lantern")]
+position = Vector3(1.228, 1.271, -6.842)
+
+[node name="Lantern" parent="Apparatus/Lantern" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("LanternEffect")
+
 [node name="Architecture" parent="Apparatus" instance=ExtResource("FilmVaultRoom")]
 position = Vector3(0, 0, 0)
 
@@ -356,3 +370,4 @@ max_db = -12.0
 max_distance = 23.0
 
 [editable path="Apparatus/Projection"]
+[editable path="Apparatus/Lantern"]
