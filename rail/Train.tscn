@@ -1,12 +1,12 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://rail/meshes/TrainPanel1.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/TrainPanel4.res" id="mesh1"]
+[ext_resource type="PackedScene" path="res://rail/stock/Gangway.glb" id="gangway"]
+
 [sub_resource type="StandardMaterial3D" id="s0"]
 albedo_color = Color(0.1255,0.149,0.2,1)
 roughness = 0.77
-
-[sub_resource type="BoxMesh" id="s1"]
-material = SubResource("s0")
-size = Vector3(0.34, 2.17, 0.08)
 
 [sub_resource type="BoxShape3D" id="s2"]
 size = Vector3(0.34, 2.17, 0.08)
@@ -15,15 +15,15 @@ size = Vector3(0.34, 2.17, 0.08)
 albedo_color = Color(0.4471,0.4745,0.5216,1)
 roughness = 0.77
 
-[sub_resource type="BoxMesh" id="s4"]
-material = SubResource("s3")
-size = Vector3(0.34, 0.02, 1.2)
-
 [node name="Train" type="Node3D"]
+
+[node name="WestGangway" parent="." instance=ExtResource("gangway")]
+position = Vector3(-10, 0, 0)
 
 [node name="WestLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-10, 1.09, -0.6)
-mesh = SubResource("s1")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s0")
 
 [node name="WestLeftWall" type="StaticBody3D" parent="."]
 position = Vector3(-10, 1.09, -0.6)
@@ -33,7 +33,8 @@ shape = SubResource("s2")
 
 [node name="WestRight" type="MeshInstance3D" parent="."]
 position = Vector3(-10, 1.09, 0.6)
-mesh = SubResource("s1")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s0")
 
 [node name="WestRightWall" type="StaticBody3D" parent="."]
 position = Vector3(-10, 1.09, 0.6)
@@ -43,11 +44,16 @@ shape = SubResource("s2")
 
 [node name="WestFloor" type="MeshInstance3D" parent="."]
 position = Vector3(-10, 0, 0)
-mesh = SubResource("s4")
+mesh = ExtResource("mesh1")
+material_override = SubResource("s3")
+
+[node name="EastGangway" parent="." instance=ExtResource("gangway")]
+position = Vector3(10, 0, 0)
 
 [node name="EastLeft" type="MeshInstance3D" parent="."]
 position = Vector3(10, 1.09, -0.6)
-mesh = SubResource("s1")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s0")
 
 [node name="EastLeftWall" type="StaticBody3D" parent="."]
 position = Vector3(10, 1.09, -0.6)
@@ -57,7 +63,8 @@ shape = SubResource("s2")
 
 [node name="EastRight" type="MeshInstance3D" parent="."]
 position = Vector3(10, 1.09, 0.6)
-mesh = SubResource("s1")
+mesh = ExtResource("mesh0")
+material_override = SubResource("s0")
 
 [node name="EastRightWall" type="StaticBody3D" parent="."]
 position = Vector3(10, 1.09, 0.6)
@@ -67,4 +74,5 @@ shape = SubResource("s2")
 
 [node name="EastFloor" type="MeshInstance3D" parent="."]
 position = Vector3(10, 0, 0)
-mesh = SubResource("s4")
+mesh = ExtResource("mesh1")
+material_override = SubResource("s3")

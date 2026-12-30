@@ -29,6 +29,7 @@ rotation = Vector3(0, -1.23, 0)
 line = 0
 
 [node name="West" parent="." instance=ExtResource("run")]
+position = Vector3(0, 0, -6.2)
 line = 1
 
 [node name="Tour" instance=ExtResource("tour") parent="."]

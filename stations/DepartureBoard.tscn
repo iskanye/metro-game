@@ -1,29 +1,19 @@
 [gd_scene format=3]
 
-[sub_resource type="StandardMaterial3D" id="Housing"]
-albedo_color = Color(0.0784, 0.1333, 0.1804, 1)
+[ext_resource type="ArrayMesh" path="res://stations/meshes/DepartureBoardEnclosure0.res" id="mesh0"]
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
 roughness = 0.77
 
-[sub_resource type="BoxMesh" id="Board"]
-material = SubResource("Housing")
-size = Vector3(4.38, 0.778, 0.152)
-
-[sub_resource type="StandardMaterial3D" id="Line"]
-albedo_color = Color(0.7255, 0.1922, 0.1882, 1)
+[sub_resource type="StandardMaterial3D" id="Lit"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+roughness = 0.77
 shading_mode = 0
 
-[sub_resource type="BoxMesh" id="Track"]
-material = SubResource("Line")
-size = Vector3(0.41, 0.724, 0.015)
-
 [node name="DepartureBoard" type="Node3D" groups=["departures"]]
-
-[node name="Housing" type="MeshInstance3D" parent="."]
-mesh = SubResource("Board")
-
-[node name="FrontPlate" type="MeshInstance3D" parent="."]
-position = Vector3(-1.938, 0, 0.089)
-mesh = SubResource("Track")
 
 [node name="FrontNumber" type="Label3D" parent="."]
 position = Vector3(-1.938, 0.02, 0.102)
@@ -45,10 +35,6 @@ pixel_size = 0.00345
 font_size = 52
 outline_size = 0
 modulate = Color(1, 0.8157, 0.3294, 1)
-
-[node name="BackPlate" type="MeshInstance3D" parent="."]
-position = Vector3(1.938, 0, -0.089)
-mesh = SubResource("Track")
 
 [node name="BackNumber" type="Label3D" parent="."]
 position = Vector3(1.938, 0.02, -0.102)
@@ -73,3 +59,9 @@ pixel_size = 0.00345
 font_size = 52
 outline_size = 0
 modulate = Color(1, 0.8157, 0.3294, 1)
+
+[node name="Enclosure0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("mesh0")
+surface_material_override/0 = SubResource("Paint")
+surface_material_override/1 = SubResource("Lit")

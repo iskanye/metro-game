@@ -26,9 +26,20 @@ func _ready() -> void:
 				segment.transform = local * piece
 				var sleepers: Node3D = segment.get_node("Sleepers")
 				sleepers.basis.z = piece.basis.inverse() * Vector3(-slope, 0, 1).normalized()
-				if lane == 1 and section.is_in_group("viaduct"):
-					piece.basis.z *= -1.0
-				trim.get_child(segment.get_index()).transform = local * piece
+				var bay: Node3D = trim.get_child(segment.get_index())
+				if section.is_in_group("viaduct"):
+					# Both tracks use the same railing scene. Share one drain between them.
+					var drain: Node3D = bay.get_node("Drain")
+					drain.visible = lane == 0
+					if lane == 0:
+						var west := span(1, at, 10.0)
+						var middle := piece
+						middle.origin = piece.origin.lerp(west.origin, 0.5)
+						middle.basis.x = piece.basis.x.lerp(west.basis.x, 0.5)
+						drain.transform = piece.affine_inverse() * middle
+					else:
+						piece.basis.z *= -1.0
+				bay.transform = local * piece
 	if has_node("Portals"):
 		for portal: Node3D in $Portals.get_children():
 			var x := portal.position.x

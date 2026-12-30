@@ -3,6 +3,7 @@ extends SceneTree
 
 const Route := preload("res://rail/line.gd")
 const Walker := preload("res://player/walker.gd")
+const Geometry := preload("res://tests/track_geometry.gd")
 const STATIONS := 5
 const ISLANDS := [0, 1, 4]
 const SPACING := 2520.0
@@ -24,7 +25,9 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _load_world()
+	_test_models()
 	_test_alignment()
+	_test_platform_edges()
 	_test_lining()
 	_test_lighting()
 	_test_signs()
@@ -64,11 +67,13 @@ func _check(condition: bool, label: String) -> void:
 func _load_world() -> void:
 	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	game = main.instantiate()
+	player = game.get_node("Walker")
+	for stretch in game.get_node("Line/Stretches").get_children():
+		_check(stretch is Marker3D, "editor keeps distant track sections unloaded")
 	album = game.get_node("Tour")
 	album.save_path = save_path
 	root.add_child(game)
 	current_scene = game
-	player = game.walker
 	await _frames(5)
 
 
@@ -165,6 +170,38 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 	await _frames(4)
 
 
+func _test_models() -> void:
+	var line := game.get_node("Line")
+	for mesh: MeshInstance3D in game.find_children("*", "MeshInstance3D", true, false):
+		_check(mesh.mesh is ArrayMesh, "prebuilt mesh")
+	for batch: MultiMeshInstance3D in game.find_children("*", "MultiMeshInstance3D", true, false):
+		_check(batch.multimesh.mesh is ArrayMesh, "prebuilt multimesh")
+	for stretch in line.get_node("Stretches").get_children():
+		_check(stretch.has_node("East") and stretch.has_node("West"), "both tracks loaded")
+	for station in line.get_node("Stations").get_children():
+		for path in ["Building", "View"]:
+			var part := station.get_node(path)
+			_check(
+				part.get_child_count() > 0 and not part.scene_file_path.is_empty(), "station loaded"
+			)
+	for train: Node in game.trains:
+		var hulls := train.find_children("Hull", "Node3D", true, false)
+		_check(hulls.size() == 11, "nine passenger and two service bodies")
+		for hull in hulls:
+			var shell := hull.get_child(0) as MeshInstance3D
+			var bounds := shell.get_aabb()
+			_check(bounds.position.z >= -1.54 and bounds.end.z <= 1.54, "car body width")
+			_check(bounds.size.x > 16.7 and bounds.size.x < 20.0, "car body length")
+		for model in train.fleet:
+			for leaf: Node3D in model.leaves:
+				var panel := leaf.get_child(0) as MeshInstance3D
+				var bounds := leaf.transform * panel.get_aabb()
+				_check(bounds.size.y > 1.95 and bounds.size.x > 0.81, "full door panel")
+				var center := absf(bounds.get_center().z)
+				var half := bounds.size.z * 0.5
+				_check(center - half > 1.36 and center + half < 1.477, "door fits wall pocket")
+
+
 func _test_alignment() -> void:
 	var stations := game.get_node("Line/Stations") as Node3D
 	var sleepers: MultiMesh = stations.get_child(0).get_node("EastBed/Segment0/Sleepers").multimesh
@@ -188,6 +225,12 @@ func _test_alignment() -> void:
 		for lane in 2:
 			var track := stretch.get_node("East" if lane == 0 else "West") as Node3D
 			for section in track.get_children():
+				if section.is_in_group("viaduct"):
+					for bay in section.get_node("Trim").get_children():
+						var drain: MeshInstance3D = bay.get_node("Drain")
+						_check(drain.visible == (lane == 0), "single drain between tracks")
+						if drain.visible:
+							_check(Geometry.drain_fits(drain, 10.0), "continuous viaduct drain")
 				for segment: Node3D in section.get_node("Track").get_children():
 					count += 1
 					var rails: Vector3 = (
@@ -202,21 +245,94 @@ func _test_alignment() -> void:
 	_check(count == 1020, "both tracks including depots")
 
 
+func _test_platform_edges() -> void:
+	var hall := game.get_node("Line/Stations/Malachite/Building")
+	_check(Geometry.coffers_fit(hall), "Malachite lights clear the column capitals")
+	for station: Node3D in game.get_node("Line/Stations").get_children():
+		var index := station.get_index()
+		var west := Route.point(1, station.position.x).z - station.position.z
+		var building: Node3D = station.get_node("Building")
+		var platforms := building.get_node("Platforms")
+		_check(Geometry.passages_fit(platforms, index), "stair openings at %s" % station.name)
+		_check(Geometry.hangers_fit(building), "sign hangers at %s" % station.name)
+		for section: Vector2 in Geometry.CEILINGS[index]:
+			var label := "continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
+			_check(Geometry.ceiling_fits(building, section), label)
+		var edges := [1.54, west - 1.54]
+		if Route.is_island(index):
+			edges = [1.54, -1.54, west + 1.54]
+			var arches := platforms.find_children("Vault*", "MeshInstance3D", true, false)
+			_check(arches.size() == 15, "one continuous arch per column pair")
+			for arch: MeshInstance3D in arches:
+				var bounds := arch.transform * arch.get_aabb()
+				_check(absf(bounds.position.y - 4.79) < 0.001, "arch starts on capitals")
+				_check(absf(bounds.end.y - 7.0) < 0.001, "arch meets ceiling")
+		else:
+			var drain := platforms.get_node("Drain") as MeshInstance3D
+			_check(Geometry.drain_fits(drain, 60.0), "continuous station drain")
+		if index != Route.ORIGIN:
+			for z in [0.0, west]:
+				for side in [-1, 1]:
+					_check(
+						Geometry.portal_fits(building, z, side),
+						"portal at %s, track %s, end %s" % [station.name, z, side]
+					)
+		for z in edges:
+			_check_platform_joints(station, z)
+
+
+func _check_platform_joints(station: Node3D, z: float) -> void:
+	# Check the rendered lip, including the narrower slabs at the stairs.
+	var building := station.get_node("Building")
+	var spans: Array[Vector2] = []
+	for part in building.get_children() + building.get_node("Platforms").get_children():
+		if not part is MeshInstance3D:
+			continue
+		var bounds: AABB = part.transform * part.get_aabb()
+		if bounds.position.y > 0.001 or bounds.end.y < -0.001:
+			continue
+		var faces: PackedVector3Array = part.transform * part.mesh.get_faces()
+		for i in range(0, faces.size(), 3):
+			if maxf(absf(faces[i].y), maxf(absf(faces[i + 1].y), absf(faces[i + 2].y))) > 0.001:
+				continue
+			for j in 3:
+				var a := faces[i + j]
+				var b := faces[i + (j + 1) % 3]
+				# Short edges belong to the end barriers.
+				if absf(a.z - z) < 0.001 and absf(b.z - z) < 0.001 and absf(a.x - b.x) > 1:
+					spans.append(Vector2(minf(a.x, b.x), maxf(a.x, b.x)))
+	spans.sort()
+	var end := -60.0
+	for span in spans:
+		_check(absf(end - span.x) < 0.001, "flush platform joint at %s" % station.name)
+		end = span.y
+	_check(absf(end - 60.0) < 0.001, "continuous 120 m platform at %s" % station.name)
+
+
 func _test_lining() -> void:
 	var stretches := game.get_node("Line/Stretches")
 	var bores := stretches.find_children("Bay*", "MultiMeshInstance3D", true, false)
 	_check(bores.size() == 94 * 5 + 12 * 4, "round bores including service approaches")
+	var inspected := {}
 	for bay: MultiMeshInstance3D in bores:
-		var wall := bay.multimesh.mesh as CylinderMesh
-		_check(wall != null and not wall.cap_top and not wall.cap_bottom, "open bore")
-		if wall == null:
-			continue
+		var wall := bay.multimesh.mesh
+		var bounds := wall.get_aabb()
+		if not inspected.has(wall):
+			inspected[wall] = true
+			_check(bounds.position.y <= -10 and bounds.end.y >= 10, "full bore length")
+			var faces := wall.get_faces()
+			_check(not faces.is_empty(), "lining has geometry")
+			for i in range(0, faces.size(), 3):
+				for j in 3:
+					var a := faces[i + j].slide(Vector3.UP)
+					var b := faces[i + (j + 1) % 3].slide(Vector3.UP)
+					var edge := Geometry3D.get_closest_point_to_segment(Vector3.ZERO, a, b)
+					_check(edge.length() >= 3, "open bore and train clearance")
 		# The headless renderer returns identity from get_instance_transform().
 		# Read the three rows of the stored transform, including the bore center.
 		var rows := bay.multimesh.buffer
 		var offset := Vector3(rows[3], rows[7], rows[11])
-		_check(absf(rows[1]) == 1 and wall.height >= 20, "lining along track")
-		_check(wall.top_radius == wall.bottom_radius and wall.top_radius >= 3, "train clearance")
+		_check(absf(rows[1]) == 1, "lining along track")
 		var x := bay.global_position.x
 		var lane := 0 if bay.global_position.z > Route.point(0, x).z - 3.0 else 1
 		for end in [-10, 10]:
@@ -224,7 +340,7 @@ func _test_lining() -> void:
 			var rail := Route.point(lane, center.x)
 			_check(center.distance_to(rail + Vector3.UP * 0.9) < 0.001, "bore centered on rails")
 			var spacing := absf(rail.z - Route.point(1 - lane, center.x).z)
-			var radius := wall.top_radius * absf(bay.global_basis.z.z)
+			var radius := bounds.size.z * 0.5 * absf(bay.global_basis.z.z)
 			_check(2.0 * radius < spacing, "separate parallel tunnels")
 	for entrances in stretches.find_children("Portals", "Node3D", true, false):
 		for portal: Node3D in entrances.get_children():
@@ -284,7 +400,10 @@ func _test_signs() -> void:
 			_check(
 				front.visible and front.text == destinations[train.line], "front cab destination"
 			)
+			for car: Node3D in model.cars:
+				_check(Geometry.maps_fit(car), "two maps per side between windows and ceiling")
 			for label: Label3D in model.find_children("*", "Label3D", true, false):
+				_check(not label.text.contains("ПРИСЛОН"), "no warning above doors")
 				if label.visible and label != front:
 					_check(label.text not in destinations, "destination only on front cab")
 					_check(label.text != "ВЕЧЕРНЯЯ ЛИНИЯ", "no line name on cars")
@@ -294,11 +413,16 @@ func _test_fleet() -> void:
 	var numbers := {}
 	for train in game.trains:
 		var designs := {}
+		for i in 2:
+			var car: Node3D = train.get_node("Service/Inspection%d" % i)
+			_check(Geometry.survey_fits(car), "separate consoles and vents inside survey car")
 		for model in train.fleet:
 			var design: String = model.cars[1].scene_file_path
 			designs[design] = true
+			_check(Geometry.gangways_fit(model), "covered, unobstructed gangways in " + design)
 			_check(model.gates.size() == 18 and model.leaves.size() == 36, "six doors per car")
 			for car: Node3D in model.cars:
+				_check(Geometry.seats_fit(car), "seat rows clear the grab poles in " + design)
 				_check(car.scene_file_path == design, "same interior and body throughout train")
 				var labels := car.find_children("Number*", "Label3D", true, false)
 				_check(labels.size() >= 2, "carriage numbers on both sides")

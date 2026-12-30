@@ -1,27 +1,24 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://collection/meshes/ControlsGuidePage.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://collection/meshes/ControlsGuideBand.res" id="mesh1"]
+
 [sub_resource type="StandardMaterial3D" id="Paper"]
 shading_mode = 0
 albedo_color = Color(0.973, 0.961, 0.922, 1)
-
-[sub_resource type="QuadMesh" id="Page"]
-material = SubResource("Paper")
-size = Vector2(1.773, 1.845)
 
 [sub_resource type="StandardMaterial3D" id="Ink"]
 shading_mode = 0
 albedo_color = Color(0.067, 0.153, 0.224, 1)
 
-[sub_resource type="QuadMesh" id="Band"]
-material = SubResource("Ink")
-size = Vector2(1.773, 0.23)
-
 [node name="ControlsGuide" type="MeshInstance3D"]
-mesh = SubResource("Page")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Paper")
 
 [node name="Band" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.807, 0.002)
-mesh = SubResource("Band")
+mesh = ExtResource("mesh1")
+material_override = SubResource("Ink")
 
 [node name="Title" type="Label3D" parent="."]
 position = Vector3(-0.8, 0.807, 0.004)

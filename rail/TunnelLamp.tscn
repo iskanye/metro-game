@@ -1,19 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="ArrayMesh" path="res://rail/meshes/TunnelLampLampMesh.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/meshes/TunnelLampHousing.res" id="mesh1"]
+
 [sub_resource type="StandardMaterial3D" id="Warm"]
 albedo_color = Color(1.0, 0.9412, 0.7373, 1)
 shading_mode = 0
 
-[sub_resource type="BoxMesh" id="LampMesh"]
-material = SubResource("Warm")
-size = Vector3(1.22, 0.145, 0.12)
-
 [sub_resource type="StandardMaterial3D" id="Iron"]
 albedo_color = Color(0.2, 0.25, 0.28, 1)
-
-[sub_resource type="BoxMesh" id="Housing"]
-material = SubResource("Iron")
-size = Vector3(1.36, 0.24, 0.2)
 
 [node name="Lamp" type="OmniLight3D"]
 light_energy = 2.6
@@ -26,9 +21,11 @@ distance_fade_length = 22.0
 [node name="Fixture" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.12, -0.24)
 rotation = Vector3(0.407, 0, 0)
-mesh = SubResource("LampMesh")
+mesh = ExtResource("mesh0")
+material_override = SubResource("Warm")
 
 [node name="Housing" type="MeshInstance3D" parent="Fixture"]
 position = Vector3(0, 0, -0.135)
-mesh = SubResource("Housing")
+mesh = ExtResource("mesh1")
 visibility_range_end = 70.0
+material_override = SubResource("Iron")
