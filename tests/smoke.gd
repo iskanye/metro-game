@@ -18,6 +18,7 @@ func _run() -> void:
 		await process_frame
 	var running: bool = current_scene == game and game.clock > 0.0
 	var controls := _check_controls(game)
+	var timing := await _check_fast_forward(game)
 	unload_current_scene()
 	# Let the dummy audio driver finish mixing before the engine stops.
 	await create_timer(0.3).timeout
@@ -27,6 +28,10 @@ func _run() -> void:
 		return
 	if not controls:
 		push_error("The packed game did not show the gamepad guide, pause and resume")
+		quit(1)
+		return
+	if not timing:
+		push_error("The packed game did not switch between normal and tenfold speed")
 		quit(1)
 		return
 	print("PCK smoke test passed")
@@ -47,3 +52,24 @@ func _check_controls(game: Node) -> bool:
 		tap.pressed = pressed
 		root.push_input(tap, true)
 	return ready and not paused
+
+
+func _check_fast_forward(game: Node) -> bool:
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_SPACE
+	var button := InputEventJoypadButton.new()
+	button.device = 5
+	button.button_index = JOY_BUTTON_RIGHT_SHOULDER
+	var touch := InputEventScreenTouch.new()
+	touch.position = root.get_visible_rect().size * Vector2(0.5, 0.1)
+	await physics_frame
+	for event in [key, button, touch]:
+		for pressed in [true, false]:
+			event.pressed = pressed
+			root.push_input(event, true)
+			var before: float = game.clock
+			await physics_frame
+			var rate: float = (game.clock - before) * Engine.physics_ticks_per_second
+			if not is_equal_approx(rate, 10.0 if pressed else 1.0):
+				return false
+	return true

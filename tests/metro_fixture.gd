@@ -139,6 +139,79 @@ func _touch_tap(point: Vector2) -> void:
 	_touch(0, point, false)
 
 
+func _check_rate(rate: int, label: String, frames := 6) -> void:
+	var before: float = game.clock
+	await _frames(frames)
+	_check(is_equal_approx(game.clock - before, rate * float(frames) / TEST_HZ), label)
+
+
+func _test_fast_forward() -> void:
+	await _place(0, 4)
+	await _check_rate(1, "normal speed")
+	_key(KEY_SPACE, true)
+	_key(KEY_D, true)
+	await _check_rate(10, "space advances the line ten seconds", TEST_HZ)
+	_key(KEY_D, false)
+	_check(is_equal_approx(player.position.x, Walker.PACE), "normal walking pace")
+	_check(not game.get_node("Audio/Arrival").playing, "no lingering approach recording")
+	_button(JOY_BUTTON_RIGHT_SHOULDER, true)
+	await _check_rate(10, "simultaneous holds do not stack")
+	_key(KEY_SPACE, false)
+	await _check_rate(10, "shoulder still held")
+	Input.joy_connection_changed.emit(PAD, false)
+	await _check_rate(1, "unplug cancels fast forward")
+	_button(JOY_BUTTON_RIGHT_SHOULDER, false)
+
+	_key(KEY_SPACE, true)
+	_tap(KEY_ESCAPE)
+	var torch := player.get_node("Eyes/Torch")
+	_tap(KEY_L)
+	_check(not torch.visible, "flashlight disabled on pause")
+	await _check_rate(0, "paused during acceleration", 20)
+	_tap(KEY_ESCAPE)
+	await _check_rate(1, "resume requires a fresh press")
+	_key(KEY_SPACE, false)
+	_tap(KEY_L)
+	_check(torch.visible, "flashlight after pause")
+	_tap(KEY_L)
+	_key(KEY_SPACE, true)
+	_button(JOY_BUTTON_RIGHT_SHOULDER, true)
+	player.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	player.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	await _check_rate(1, "focus loss cancels held keys and buttons")
+	_key(KEY_SPACE, false)
+	_button(JOY_BUTTON_RIGHT_SHOULDER, false)
+	Input.joy_connection_changed.emit(PAD, false)
+	await _test_touch_fast_forward()
+
+
+func _test_touch_fast_forward() -> void:
+	# The westbound service run arrives at 383 s. Its warning starts eight seconds earlier.
+	await _place(0, 4, 374.0)
+	var top := Vector2(0.5, 0.1)
+	var west = game.trains[1]
+	game.audio.announce(1)
+	_touch(2, top, true)
+	_drag(2, Vector2(0.23, 0.6))
+	await _check_rate(10, "touch stays assigned across the screen", TEST_HZ)
+	_check(west.service and not west.boarding and west.board_event == "Посадки нет", "service")
+	_check(game.get_node("Audio/Voice").playing, "service warning at tenfold speed")
+	_check(not game.get_node("Audio/Next1").playing, "only one announcement")
+	_check(player.rotation.y == 0 and player.eyes.fov == 73, "no look or zoom")
+	_touch(2, top, false, true)
+	await _check_rate(1, "canceled acceleration touch")
+	_touch(2, top, true)
+	_touch(0, Vector2(0.25, 0.6), true)
+	_drag(0, Vector2(0.25, 0.3))
+	_touch(1, Vector2(0.75, 0.6), true)
+	await _check_rate(10, "three simultaneous touches")
+	_check(player.velocity.z < 0 and player.eyes.fov == 73, "zoom delay uses real time")
+	_touch(2, top, false)
+	await _check_rate(1, "touch release restores normal speed")
+	_check(player.velocity.z < 0, "release preserves the walking finger")
+	player.touch.reset()
+
+
 func _walk(code: Key, frames: int) -> void:
 	_key(code, true)
 	await _frames(frames)

@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://art/manual.png" id="e0"]
 [ext_resource type="PackedScene" path="res://collection/ControlsGuide.tscn" id="controls"]
 [ext_resource type="Texture2D" path="res://art/Berezhsk.svg" id="e1"]
 [ext_resource type="Texture2D" path="res://collection/pin00.svg" id="e2"]
@@ -20,7 +19,6 @@
 [ext_resource type="Texture2D" path="res://collection/pin14.svg" id="e16"]
 [ext_resource type="Texture2D" path="res://art/goldpass.png" id="e17"]
 [ext_resource type="ArrayMesh" path="res://collection/meshes/InformationFacade1.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://collection/meshes/ControlsGuidePage.res" id="mesh1"]
 [ext_resource type="ArrayMesh" path="res://collection/meshes/InformationSign25.res" id="mesh2"]
 [ext_resource type="ArrayMesh" path="res://collection/meshes/InformationDisplay0.res" id="mesh3"]
 
@@ -30,12 +28,6 @@ roughness = 0.77
 
 [sub_resource type="BoxShape3D" id="s2"]
 size = Vector3(8.56, 2.8, 0.42)
-
-[sub_resource type="StandardMaterial3D" id="s10"]
-albedo_color = Color(1.0,1.0,1.0,1)
-roughness = 0.77
-albedo_texture = ExtResource("e0")
-shading_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="s12"]
 albedo_color = Color(1.0,1.0,1.0,1)
@@ -111,13 +103,7 @@ outline_size = 0
 modulate = Color(0.9686,0.8941,0.7882,1)
 text = "З А Р Е Ч Ь Е      /      С П Р А В О Ч Н А Я       •       И Н Ф О Р М А Ц И Я"
 
-[node name="KeyboardGuide" type="MeshInstance3D" parent="."]
-position = Vector3(-3.31, 1.474, 0.121)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s10")
-
 [node name="ControlsGuide" parent="." instance=ExtResource("controls")]
-visible = false
 position = Vector3(-3.31, 1.474, 0.121)
 
 [node name="Title" type="Label3D" parent="."]

@@ -5,6 +5,8 @@ const Walker := preload("res://player/walker.gd")
 const Train := preload("res://rail/schedule.gd")
 const RECORDED_STOP := 23.0
 
+var announcement: AudioStreamPlayer
+
 @onready var platforms: Array[AudioStreamPlayer] = [
 	$Platform0, $Platform1, $Platform2, $Platform3, $Platform4
 ]
@@ -28,15 +30,24 @@ func arrival() -> void:
 
 func service_warning() -> void:
 	if not $Voice.playing:
-		$Voice.play()
+		_play_announcement($Voice)
 
 
 func announce(i: int) -> void:
-	$Voice.stop()
-	get_node("Next%d" % i).play()
+	_play_announcement(get_node("Next%d" % i))
+
+
+func _play_announcement(voice: AudioStreamPlayer) -> void:
+	if announcement:
+		announcement.stop()
+	announcement = voice
+	announcement.play()
 
 
 func update_mix(dt: float, walker: Walker) -> void:
+	# The 18-second field recording would outlast the stop. Keep the train's own sounds.
+	if walker.fast_forward() and $Arrival.playing:
+		$Arrival.stop()
 	$Air.volume_db = -30 if walker.riding else (-21 if walker.track >= 0 else -24)
 	$Air.pitch_scale = AIR_PITCH[walker.station]
 	var moving := walker.on_moving_train()

@@ -11,6 +11,7 @@ const TURN_SPEED := Vector2(2.8, 2.0)
 
 var device := -1
 var focused := true
+var fast_forward := false
 
 
 func _ready() -> void:
@@ -30,7 +31,7 @@ func _connection_changed(id: int, connected: bool) -> void:
 
 func _select(id: int) -> void:
 	if device != id:
-		cancel_exit()
+		reset()
 		device = id
 		active_changed.emit(device >= 0)
 
@@ -45,7 +46,7 @@ func _notification(what: int) -> void:
 		]
 	):
 		focused = false
-		cancel_exit()
+		reset()
 	elif (
 		what
 		in [
@@ -65,8 +66,12 @@ func _input(event: InputEvent) -> void:
 	if not event is InputEventJoypadButton:
 		return
 	if not event.pressed:
-		if event.device == device and event.button_index == JOY_BUTTON_B:
-			cancel_exit()
+		if event.device == device:
+			match event.button_index:
+				JOY_BUTTON_B:
+					$ExitHold.stop()
+				JOY_BUTTON_RIGHT_SHOULDER:
+					fast_forward = false
 		return
 	_select(event.device)
 	if event.button_index == JOY_BUTTON_START:
@@ -82,9 +87,12 @@ func _input(event: InputEvent) -> void:
 				sit.emit()
 			JOY_BUTTON_Y:
 				torch.emit()
+			JOY_BUTTON_RIGHT_SHOULDER:
+				fast_forward = true
 
 
-func cancel_exit() -> void:
+func reset() -> void:
+	fast_forward = false
 	$ExitHold.stop()
 
 

@@ -10,11 +10,13 @@ signal pause_requested
 const SLOP := 0.02
 const FULL_SPEED := 0.18
 const HOLD := 0.35
+const FAST_FORWARD_AREA := Rect2(0.35, 0.0, 0.3, 0.2)
 
 var left := Finger.new()
 var right := Finger.new()
 var movement := Vector2.ZERO
 var zoom := false
+var fast_forward_index := -1
 
 
 class Finger:
@@ -39,6 +41,7 @@ func _ready() -> void:
 func reset() -> void:
 	left.index = -1
 	right.index = -1
+	fast_forward_index = -1
 	movement = Vector2.ZERO
 	zoom = false
 
@@ -64,15 +67,27 @@ func _physics_process(dt: float) -> void:
 			zoom = true
 
 
+func _press(event: InputEventScreenTouch, size: Vector2) -> void:
+	if FAST_FORWARD_AREA.has_point(event.position / size):
+		if fast_forward_index < 0 and not get_tree().paused:
+			fast_forward_index = event.index
+		return
+	var finger := left if event.position.x < size.x * 0.5 else right
+	if finger.index < 0:
+		finger.press(event)
+
+
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
 	var size := get_viewport().get_visible_rect().size
 	var scale := minf(size.x, size.y)
 	if event is InputEventScreenTouch and event.pressed and not event.canceled:
-		var finger := left if event.position.x < size.x * 0.5 else right
-		if finger.index < 0:
-			finger.press(event)
+		_press(event, size)
+		return
+	if event.index == fast_forward_index:
+		if event is InputEventScreenTouch:
+			fast_forward_index = -1
 		return
 
 	# Keep the original role even after crossing the centre of the screen.

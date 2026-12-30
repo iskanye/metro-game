@@ -20,6 +20,8 @@ const FAST_PACE := 4.8
 
 var station := Route.ORIGIN
 var seated := false
+var space_held := false
+var sway_time := 0.0
 var stride := 0.0
 var foot := 0.0
 var riding: Train
@@ -48,12 +50,29 @@ func _ready() -> void:
 	gamepad.active_changed.connect(gamepad_changed.emit)
 
 
+func _notification(what: int) -> void:
+	if (
+		what
+		in [
+			NOTIFICATION_PAUSED,
+			NOTIFICATION_APPLICATION_FOCUS_OUT,
+			NOTIFICATION_WM_WINDOW_FOCUS_OUT,
+			NOTIFICATION_APPLICATION_PAUSED,
+		]
+	):
+		space_held = false
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		look(event.relative * 0.0024)
 	if event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if event is InputEventKey and event.pressed and not event.echo:
+	if event is InputEventKey and not event.echo:
+		if event.physical_keycode == KEY_SPACE:
+			space_held = event.pressed
+		if not event.pressed:
+			return
 		match event.physical_keycode:
 			KEY_F:
 				sit()
@@ -291,7 +310,11 @@ func on_moving_train() -> bool:
 	return riding != null and riding.speed > 0.001
 
 
-func advance(dt: float, clock: float, trains: Array[Train]) -> void:
+func fast_forward() -> bool:
+	return space_held or gamepad.fast_forward or touch.fast_forward_index >= 0
+
+
+func advance(dt: float, trains: Array[Train]) -> void:
 	var zoom := touch.zoom or gamepad.zoom() or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 	eyes.fov = move_toward(eyes.fov, 32.0 if zoom else 73.0, 179.0 * dt)
 	var turn := gamepad.turn()
@@ -300,7 +323,8 @@ func advance(dt: float, clock: float, trains: Array[Train]) -> void:
 	eyes.position.y = lerpf(eyes.position.y, 1.15 if seated else 1.61, minf(dt * 8, 1))
 	if not seated:
 		walk(trains, dt)
-	eyes.rotation.z = 0.0028 * sin(clock * 3.0) * riding.speed if on_moving_train() else 0.0
+	sway_time += dt
+	eyes.rotation.z = 0.0028 * sin(sway_time * 3.0) * riding.speed if on_moving_train() else 0.0
 
 
 func walk_input() -> Vector2:

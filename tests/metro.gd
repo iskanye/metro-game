@@ -25,7 +25,9 @@ func _run() -> void:
 	await _test_touch_actions()
 	await _test_gamepad_walk()
 	await _test_gamepad_actions()
+	await _test_fast_forward()
 	await _test_trip()
+	await _test_trip(true)
 	await _test_bridge()
 	await _test_clearance()
 	await _test_service()
@@ -617,7 +619,7 @@ func _test_gamepad_actions() -> void:
 	Input.joy_connection_changed.emit(PAD, false)
 
 
-func _test_trip() -> void:
+func _test_trip(accelerated := false) -> void:
 	await _place(0, 4)
 	var east = game.trains[0]
 	var west = game.trains[1]
@@ -628,31 +630,27 @@ func _test_trip() -> void:
 	for code in [KEY_R, KEY_T, KEY_E, KEY_G, KEY_TAB]:
 		_tap(code)
 	_check(east.direction == 1 and west.direction == -1 and game.clock < 1, "no train controls")
-	_tap(KEY_ESCAPE)
-	var frozen: float = game.clock
-	var torch := player.get_node("Eyes/Torch")
-	_tap(KEY_L)
-	_check(not torch.visible, "flashlight disabled on pause")
-	await _frames(20)
-	_check(game.clock == frozen, "pause")
-	_tap(KEY_ESCAPE)
-	_tap(KEY_L)
-	_check(torch.visible, "flashlight after pause")
-	_tap(KEY_L)
 	await _walk(KEY_W, 113)
 	_check(player.riding == east, "boarding")
 	await _walk(KEY_D, 93)
 	_tap(KEY_F)
 	_check(player.seated, "seat")
 	game.clock = 22.3
-	await _frames(246)
+	var second := TEST_HZ / 10 if accelerated else TEST_HZ
+	if accelerated:
+		_key(KEY_SPACE, true)
+	await _frames(4 * second)
 	_check(not east.boarding and player.riding == east, "departure")
 	_check(game.get_node("Audio/Next3").playing, "Basseyn announcement")
-	await _frames(34 * TEST_HZ)
+	await _frames(34 * second)
 	_check(player.position.x > 400 and player.riding == east, "travelling")
-	await _frames(43 * TEST_HZ)
+	await _frames(43 * second)
 	_check(player.station == 3 and player.riding == east, "past midpoint")
-	await _frames(72 * TEST_HZ)
+	await _frames(70 * second)
+	if accelerated:
+		_key(KEY_SPACE, false)
+	_check(player.seated and east.phase < 0 and east.phase > -1, "approach in the same seat")
+	await _frames(3 * TEST_HZ)
 	_check(player.station == 3 and east.boarding, "arrival at Basseyn")
 	_check(not game.sun.visible, "sun off at covered station")
 	_tap(KEY_F)
