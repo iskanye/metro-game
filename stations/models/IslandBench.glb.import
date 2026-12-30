@@ -43,8 +43,13 @@ _subresources={
 "materials": {
 "Enamel": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://rail/stock/oak.tres",
-"use_external/path": "res://rail/stock/oak.tres"
+"use_external/fallback_path": "res://rail/stock/steel.tres",
+"use_external/path": "res://rail/stock/steel.tres"
+},
+"Slats": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/plywood.tres",
+"use_external/path": "res://surfaces/plywood.tres"
 }
 }
 }
