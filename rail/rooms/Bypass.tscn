@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/OffsetMain.glb" id="OffsetMain"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
 [ext_resource type="PackedScene" path="res://rail/rooms/controls/ValveBlock.glb" id="ValveBlock"]
 [ext_resource type="PackedScene" path="res://rail/rooms/BypassDrive.glb" id="BypassDrive"]
@@ -7,6 +8,9 @@
 [ext_resource type="PackedScene" path="res://rail/rooms/BypassRoom.glb" id="BypassRoom"]
 [ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
+
+[sub_resource type="BoxShape3D" id="OffsetMain1"]
+size = Vector3(2.512, 2.512, 1.162)
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(3.01302, 2.52, 0.146)
@@ -147,6 +151,17 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
+[node name="OffsetMain" parent="Apparatus" instance=ExtResource("OffsetMain")]
+position = Vector3(0, 0, -10.943)
+
+[node name="OffsetMainBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0, -10.943)
+collision_layer = 2
+
+[node name="OffsetMain1" type="CollisionShape3D" parent="Apparatus/OffsetMainBounds"]
+position = Vector3(-1.279, 1.256, 0)
+shape = SubResource("OffsetMain1")
+
 [node name="ValveBlock" parent="Apparatus" instance=ExtResource("ValveBlock")]
 position = Vector3(2.152, 1.321, -13.92)
 
@@ -181,7 +196,7 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.26, 3.21, -10.42)
+position = Vector3(1.532, 2.671, -9.394)
 light_color = Color(0.6, 0.929412, 0.890196, 1)
 light_energy = 0.29
 omni_range = 5.75

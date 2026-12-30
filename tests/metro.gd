@@ -9,6 +9,7 @@ func _run() -> void:
 	await _load_world()
 	_test_models()
 	_test_alignment()
+	_test_city_ground()
 	_test_curves()
 	_test_platform_edges()
 	for steps: Walker.ServiceSteps in player.stairways:

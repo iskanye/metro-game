@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/CoreMagazine.glb" id="CoreMagazine"]
 [ext_resource type="PackedScene" path="res://stations/service/CoreSteps.tscn" id="CoreSteps"]
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
@@ -12,6 +13,9 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Cavern.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://stations/service/FeedColumn.glb" id="FeedColumn"]
 [ext_resource type="Shader" path="res://stations/service/depth_scale.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="CoreMagazine1"]
+size = Vector3(4.145, 1.855, 0.864)
 
 [sub_resource type="ShaderMaterial" id="FeedColumnEffect"]
 shader = ExtResource("effect")
@@ -253,6 +257,17 @@ collision_layer = 1
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
+
+[node name="CoreMagazine" parent="Apparatus" instance=ExtResource("CoreMagazine")]
+position = Vector3(1.29, 0, -8.387)
+
+[node name="CoreMagazineBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(1.29, 0, -8.387)
+collision_layer = 1
+
+[node name="CoreMagazine1" type="CollisionShape3D" parent="Apparatus/CoreMagazineBounds"]
+position = Vector3(0.38, 0.9275, 0)
+shape = SubResource("CoreMagazine1")
 
 [node name="FeedMotor" parent="Apparatus" instance=ExtResource("FeedMotor")]
 position = Vector3(-1.6, 1.288, -11.02)

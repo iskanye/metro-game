@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/SamplingHatch.glb" id="SamplingHatch"]
 [ext_resource type="PackedScene" path="res://stations/service/PumpSteps.tscn" id="PumpSteps"]
 [ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
@@ -14,6 +15,12 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://stations/service/SettlingBeds.glb" id="SettlingBeds"]
 [ext_resource type="Shader" path="res://stations/service/filter_water.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="SamplingHatch1"]
+size = Vector3(0.193, 2.48, 2.768)
+
+[sub_resource type="BoxShape3D" id="SamplingHatch2"]
+size = Vector3(0.799, 1.12, 2.215)
 
 [sub_resource type="ShaderMaterial" id="SettlingBedsEffect"]
 shader = ExtResource("effect")
@@ -225,11 +232,27 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
 shape = SubResource("Guard9")
 
+[node name="SamplingHatch" parent="Apparatus" instance=ExtResource("SamplingHatch")]
+position = Vector3(-4.37, 0, -3.836)
+
+[node name="SamplingHatchBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-4.37, 0, -3.836)
+collision_layer = 1
+
+[node name="SamplingHatch1" type="CollisionShape3D" parent="Apparatus/SamplingHatchBounds"]
+position = Vector3(0, 1.24, 0)
+shape = SubResource("SamplingHatch1")
+
+[node name="SamplingHatch2" type="CollisionShape3D" parent="Apparatus/SamplingHatchBounds"]
+position = Vector3(0.476, 0.56, 0.031)
+shape = SubResource("SamplingHatch2")
+
 [node name="SamplePump" parent="Apparatus" instance=ExtResource("SamplePump")]
-position = Vector3(-6.49, 1.045, -5.639)
+position = Vector3(-7.511, 1.045, -5.456)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-6.49, 1.07, -5.524)
+position = Vector3(-7.396, 1.07, -5.456)
 light_color = Color(0.411765, 1, 0.74902, 1)
 light_energy = 0.31
 omni_range = 0.91
@@ -259,7 +282,7 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Light4" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.48, 3.21, -7.76)
+position = Vector3(-4.824, 2.911, -5.447)
 light_color = Color(0.7248, 0.8963, 0.9567, 1)
 light_energy = 0.65
 omni_range = 6.35
@@ -279,17 +302,20 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="TestBench" parent="Apparatus" instance=ExtResource("Desk")]
-position = Vector3(-7.21, 0, -6.27)
+position = Vector3(-8.142, 0, -4.736)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Guard11" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-7.21, 0.69, -6.27)
+position = Vector3(-8.142, 0.69, -4.736)
+rotation = Vector3(0, 1.5708, 0)
 collision_layer = 1
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
 [node name="Scope" parent="Apparatus" instance=ExtResource("Scope")]
-position = Vector3(-7.21, 0.981, -6.27)
+position = Vector3(-8.142, 0.981, -4.736)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="Light6" type="OmniLight3D" parent="Apparatus"]
 position = Vector3(-6.18, 2.96, -4.18)

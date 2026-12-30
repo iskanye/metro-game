@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ambience/outskirts/MillYard.glb" id="land"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Thicket.glb" id="Thicket"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Lofts.glb" id="Lofts"]
 [ext_resource type="PackedScene" path="res://ambience/outskirts/Baffle.glb" id="Baffle"]
@@ -435,6 +436,8 @@ mesh = ExtResource("District")
 material_override = SubResource("Lit")
 
 [node name="Roadside" type="Node3D" parent="." groups=["sunlit"]]
+
+[node name="Ground" parent="Roadside" instance=ExtResource("land")]
 
 [node name="South" parent="Roadside" instance=ExtResource("Baffle")]
 position = Vector3(0, 0, 7.32)

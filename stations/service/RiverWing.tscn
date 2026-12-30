@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/Plotter.glb" id="Plotter"]
 [ext_resource type="PackedScene" path="res://stations/service/QuayApproach.glb" id="QuayApproach"]
 [ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
 [ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
@@ -13,6 +14,15 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Boulevard.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://stations/service/SweepGlass.glb" id="SweepGlass"]
 [ext_resource type="Shader" path="res://stations/service/radar_trace.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="Plotter1"]
+size = Vector3(1.125, 1.075, 0.85)
+
+[sub_resource type="BoxShape3D" id="Plotter2"]
+size = Vector3(1.005, 1.075, 0.838)
+
+[sub_resource type="BoxShape3D" id="Plotter3"]
+size = Vector3(1.023, 1.075, 0.905)
 
 [sub_resource type="ShaderMaterial" id="SweepGlassEffect"]
 shader = ExtResource("effect")
@@ -242,12 +252,34 @@ collision_layer = 1
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
+[node name="Plotter" parent="Apparatus" instance=ExtResource("Plotter")]
+position = Vector3(0, 0, -8.672)
+
+[node name="PlotterBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0, -8.672)
+collision_layer = 1
+
+[node name="Plotter1" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(-0.013, 0.5375, 0.544)
+rotation = Vector3(0, 0.382, 0)
+shape = SubResource("Plotter1")
+
+[node name="Plotter2" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(0.855, 0.5375, 0.012)
+rotation = Vector3(0, 0.723, 0)
+shape = SubResource("Plotter2")
+
+[node name="Plotter3" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(1.485, 0.5375, -0.737)
+rotation = Vector3(0, 1.005, 0)
+shape = SubResource("Plotter3")
+
 [node name="SweepTrim" parent="Apparatus" instance=ExtResource("SweepTrim")]
-position = Vector3(1.14, 1.119, -9.737)
-rotation = Vector3(0, 0.544, 0)
+position = Vector3(2.14997, 1.119, -11.58376)
+rotation = Vector3(0, 1.567, 0)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(1.19952, 1.144, -9.6386)
+position = Vector3(2.26497, 1.144, -11.58332)
 light_color = Color(0.411765, 1, 0.74902, 1)
 light_energy = 0.31
 omni_range = 0.91
@@ -345,30 +377,32 @@ collision_layer = 1
 shape = SubResource("Guard15")
 
 [node name="Desk-1" parent="Apparatus" instance=ExtResource("Desk")]
-position = Vector3(-3.13, 0, -13.16)
-rotation = Vector3(0, 0.46, 0)
+position = Vector3(-3.675, 0, -11.92)
+rotation = Vector3(0, 1.289, 0)
 
 [node name="Scope-1" parent="Apparatus" instance=ExtResource("Scope")]
-position = Vector3(-3.13, 1, -13.16)
-rotation = Vector3(0, 0.46, 0)
+position = Vector3(-3.675, 1, -11.92)
+rotation = Vector3(0, 1.289, 0)
 
 [node name="Guard16" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-3.13, 0.87, -13.16)
+position = Vector3(-3.675, 0.87, -11.92)
+rotation = Vector3(0, 1.289, 0)
 collision_layer = 1
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard16"]
 shape = SubResource("Guard16")
 
 [node name="Desk1" parent="Apparatus" instance=ExtResource("Desk")]
-position = Vector3(3.13, 0, -13.16)
-rotation = Vector3(0, -0.46, 0)
+position = Vector3(-1.812, 0, -8.812)
+rotation = Vector3(0, 0.257, 0)
 
 [node name="Scope1" parent="Apparatus" instance=ExtResource("Scope")]
-position = Vector3(3.13, 1, -13.16)
-rotation = Vector3(0, -0.46, 0)
+position = Vector3(-1.812, 1, -8.812)
+rotation = Vector3(0, 0.257, 0)
 
 [node name="Guard17" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(3.13, 0.87, -13.16)
+position = Vector3(-1.812, 0.87, -8.812)
+rotation = Vector3(0, 0.257, 0)
 collision_layer = 1
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard17"]

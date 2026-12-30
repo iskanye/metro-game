@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/SoundLock.glb" id="SoundLock"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
 [ext_resource type="PackedScene" path="res://rail/rooms/controls/WaveBand.glb" id="WaveBand"]
 [ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="Desk"]
@@ -10,6 +11,12 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Cavern.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Tuner.glb" id="Tuner"]
 [ext_resource type="Shader" path="res://rail/rooms/oscilloscope.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="SoundLock1"]
+size = Vector3(0.759, 2.562, 3.923)
+
+[sub_resource type="BoxShape3D" id="WestRelays"]
+size = Vector3(1.005, 2.51, 2.767)
 
 [sub_resource type="ShaderMaterial" id="TunerEffect"]
 shader = ExtResource("effect")
@@ -48,7 +55,7 @@ size = Vector3(6.21301, 2.52, 0.146)
 size = Vector3(2.65, 1.438, 0.94)
 
 [sub_resource type="BoxShape3D" id="Guard13"]
-size = Vector3(7.06, 1.74, 0.91)
+size = Vector3(4.263, 1.74, 0.937)
 
 [sub_resource type="BoxShape3D" id="Guard14"]
 size = Vector3(3.58, 1.74, 3.58)
@@ -141,11 +148,27 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard10"]
 shape = SubResource("Guard10")
 
+[node name="SoundLock" parent="Apparatus" instance=ExtResource("SoundLock")]
+position = Vector3(3.167, 0, -7.049)
+
+[node name="SoundLockBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(3.167, 0, -7.049)
+collision_layer = 2
+
+[node name="SoundLock1" type="CollisionShape3D" parent="Apparatus/SoundLockBounds"]
+position = Vector3(0.173, 1.281, 0)
+shape = SubResource("SoundLock1")
+
+[node name="WestRelays" type="CollisionShape3D" parent="Apparatus/SoundLockBounds"]
+position = Vector3(-8.582, 1.255, -6.799)
+shape = SubResource("WestRelays")
+
 [node name="WaveBand" parent="Apparatus" instance=ExtResource("WaveBand")]
-position = Vector3(5.739, 1.258, -9.424)
+position = Vector3(6.549, 1.258, -7.948)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(5.739, 1.283, -9.309)
+position = Vector3(6.434, 1.283, -7.948)
 light_color = Color(0.411765, 1, 0.74902, 1)
 light_energy = 0.31
 omni_range = 0.91
@@ -195,10 +218,12 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="Receivers" parent="Apparatus" instance=ExtResource("Desk")]
-position = Vector3(5.87, 0, -9.957)
+position = Vector3(7.082, 0, -7.817)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="Guard12" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(5.87, 0.72, -9.957)
+position = Vector3(7.082, 0.72, -7.817)
+rotation = Vector3(0, -1.5708, 0)
 collision_layer = 2
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
@@ -215,10 +240,12 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="RelayCase0" parent="Apparatus" instance=ExtResource("RelayCase")]
-position = Vector3(-4.2, 0, -16.88)
+position = Vector3(-5.415, 0, -13.139)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="RelayCase1" parent="Apparatus" instance=ExtResource("RelayCase")]
-position = Vector3(-2.79, 0, -16.88)
+position = Vector3(-5.415, 0, -14.553)
+rotation = Vector3(0, 1.5708, 0)
 
 [node name="RelayCase2" parent="Apparatus" instance=ExtResource("RelayCase")]
 position = Vector3(-1.38, 0, -16.88)
@@ -230,7 +257,7 @@ position = Vector3(0.03, 0, -16.88)
 position = Vector3(1.44, 0, -16.88)
 
 [node name="Guard13" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(-1.32, 0.87, -16.88)
+position = Vector3(0.03, 0.87, -16.98)
 collision_layer = 2
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
@@ -247,7 +274,8 @@ collision_layer = 2
 shape = SubResource("Guard14")
 
 [node name="Tuner" parent="Apparatus" instance=ExtResource("Tuner")]
-position = Vector3(5.87, 0.769, -9.957)
+position = Vector3(7.082, 0.769, -7.817)
+rotation = Vector3(0, -1.5708, 0)
 
 [node name="Tuner" parent="Apparatus/Tuner" index="0"]
 cast_shadow = 0

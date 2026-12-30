@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Poplar.glb" id="Poplar"]
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Birch.glb" id="Birch"]
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Linden.glb" id="Linden"]
+[ext_resource type="PackedScene" path="res://ambience/outskirts/StationBanks.glb" id="land"]
 [ext_resource type="PackedScene" path="res://stations/models/DrainBrace.glb" id="DrainBrace"]
 [ext_resource type="PackedScene" path="res://stations/models/QuayGuard.glb" id="QuayGuard"]
 [ext_resource type="PackedScene" path="res://stations/models/QuayLintel.glb" id="QuayLintel"]
@@ -270,6 +274,8 @@ size = Vector3(120, 2.4, 0.136)
 size = Vector3(0.16, 2.4, 13.42)
 
 [node name="River" type="Node3D"]
+
+[node name="Ground" parent="." groups=["sunlit"] instance=ExtResource("land")]
 
 [node name="Part2" type="MeshInstance3D" parent="."]
 position = Vector3(-56, -0.58, 8.27)
@@ -1106,82 +1112,82 @@ position = Vector3(72, 7.26, -59)
 mesh = ExtResource("mesh12")
 material_override = SubResource("s21")
 
-[node name="Part366" instance=ExtResource("e12") parent="."]
+[node name="Part366" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-81, -4.74, -36)
 rotation = Vector3(0, 0.693376, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="Part367" instance=ExtResource("e12") parent="."]
+[node name="Part367" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-70, -4.74, -32)
 rotation = Vector3(0, -2.53244, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
-[node name="Part368" instance=ExtResource("e12") parent="."]
+[node name="Part368" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-59, -4.74, -36)
 rotation = Vector3(0, -1.95662, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part369" instance=ExtResource("e12") parent="."]
+[node name="Part369" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-48, -4.74, -35)
 rotation = Vector3(0, 2.52348, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part370" instance=ExtResource("e13") parent="."]
+[node name="Part370" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(-37, -4.74, -34)
 rotation = Vector3(0, 0.38302, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
-[node name="Part371" instance=ExtResource("e12") parent="."]
+[node name="Part371" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-26, -4.74, -34)
 rotation = Vector3(0, 1.91165, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part372" instance=ExtResource("e13") parent="."]
+[node name="Part372" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(-15, -4.74, -36)
 rotation = Vector3(0, 1.93347, 0)
 scale = Vector3(1.3, 1.3, 1.3)
 
-[node name="Part373" instance=ExtResource("e12") parent="."]
+[node name="Part373" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-4, -4.74, -30)
 rotation = Vector3(0, 0.58956, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part374" instance=ExtResource("e13") parent="."]
+[node name="Part374" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(7, -4.74, -34)
 rotation = Vector3(0, 1.68733, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part375" instance=ExtResource("e13") parent="."]
+[node name="Part375" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(18, -4.74, -34)
 rotation = Vector3(0, -1.15854, 0)
 scale = Vector3(1.5, 1.5, 1.5)
 
-[node name="Part376" instance=ExtResource("e13") parent="."]
+[node name="Part376" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(29, -4.74, -34)
 rotation = Vector3(0, -2.10749, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
-[node name="Part377" instance=ExtResource("e11") parent="."]
+[node name="Part377" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(40, -4.74, -35)
 rotation = Vector3(0, -2.99511, 0)
 scale = Vector3(1.3, 1.3, 1.3)
 
-[node name="Part378" instance=ExtResource("e11") parent="."]
+[node name="Part378" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(51, -4.74, -35)
 rotation = Vector3(0, -1.47009, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part379" instance=ExtResource("e12") parent="."]
+[node name="Part379" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(62, -4.74, -37)
 rotation = Vector3(0, -0.850095, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part380" instance=ExtResource("e12") parent="."]
+[node name="Part380" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(73, -4.74, -33)
 rotation = Vector3(0, -0.59906, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part381" instance=ExtResource("e13") parent="."]
+[node name="Part381" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(84, -4.74, -35)
 rotation = Vector3(0, 1.3016, 0)
 scale = Vector3(1.3, 1.3, 1.3)
@@ -2604,102 +2610,102 @@ position = Vector3(72, 8.75, 82)
 mesh = ExtResource("mesh12")
 material_override = SubResource("s21")
 
-[node name="Part1322" instance=ExtResource("e12") parent="."]
+[node name="Part1322" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-81, -3.25, 65)
 rotation = Vector3(0, -0.302186, 0)
 scale = Vector3(0.7, 0.7, 0.7)
 
-[node name="Part1323" instance=ExtResource("e12") parent="."]
+[node name="Part1323" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-70, -3.25, 62)
 rotation = Vector3(0, -1.78519, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part1324" instance=ExtResource("e12") parent="."]
+[node name="Part1324" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-59, -3.25, 61)
 rotation = Vector3(0, -1.72547, 0)
 scale = Vector3(1.5, 1.5, 1.5)
 
-[node name="Part1325" instance=ExtResource("e11") parent="."]
+[node name="Part1325" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(-48, -3.25, 67)
 rotation = Vector3(0, 3.1216, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part1326" instance=ExtResource("e12") parent="."]
+[node name="Part1326" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-37, -3.25, 60)
 rotation = Vector3(0, -2.72037, 0)
 scale = Vector3(0.9, 0.9, 0.9)
 
-[node name="Part1327" instance=ExtResource("e12") parent="."]
+[node name="Part1327" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(-26, -3.25, 61)
 rotation = Vector3(0, -1.21179, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part1328" instance=ExtResource("e13") parent="."]
+[node name="Part1328" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(-15, -3.25, 60)
 rotation = Vector3(0, 0.469199, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="Part1329" instance=ExtResource("e11") parent="."]
+[node name="Part1329" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(-4, -3.25, 64)
 rotation = Vector3(0, 1.29374, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part1330" instance=ExtResource("e11") parent="."]
+[node name="Part1330" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(7, -3.25, 61)
 rotation = Vector3(0, -3.01486, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
-[node name="Part1331" instance=ExtResource("e11") parent="."]
+[node name="Part1331" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(18, -3.25, 63)
 rotation = Vector3(0, -3.01768, 0)
 scale = Vector3(1.5, 1.5, 1.5)
 
-[node name="Part1332" instance=ExtResource("e12") parent="."]
+[node name="Part1332" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(29, -3.25, 66)
 rotation = Vector3(0, 0.706297, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part1333" instance=ExtResource("e12") parent="."]
+[node name="Part1333" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(40, -3.25, 63)
 rotation = Vector3(0, -1.77557, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part1334" instance=ExtResource("e11") parent="."]
+[node name="Part1334" instance=ExtResource("Linden") parent="." groups=["sunlit"]]
 position = Vector3(51, -3.25, 65)
 rotation = Vector3(0, 2.55866, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part1335" instance=ExtResource("e12") parent="."]
+[node name="Part1335" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(62, -3.25, 63)
 rotation = Vector3(0, -2.02183, 0)
 scale = Vector3(1.4, 1.4, 1.4)
 
-[node name="Part1336" instance=ExtResource("e12") parent="."]
+[node name="Part1336" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(73, -3.25, 62)
 rotation = Vector3(0, 1.8031, 0)
 scale = Vector3(1.1, 1.1, 1.1)
 
-[node name="Part1337" instance=ExtResource("e12") parent="."]
+[node name="Part1337" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(84, -3.25, 62)
 rotation = Vector3(0, 1.61897, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part1338" instance=ExtResource("e13") parent="."]
+[node name="Part1338" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(-69, -3.25, 40.54)
 rotation = Vector3(0, 1.9399, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part1339" instance=ExtResource("e13") parent="."]
+[node name="Part1339" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(-35, -3.25, 40.54)
 rotation = Vector3(0, 1.91037, 0)
 scale = Vector3(0.8, 0.8, 0.8)
 
-[node name="Part1340" instance=ExtResource("e12") parent="."]
+[node name="Part1340" instance=ExtResource("Birch") parent="." groups=["sunlit"]]
 position = Vector3(7, -3.25, 40.54)
 rotation = Vector3(0, 2.35197, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Part1341" instance=ExtResource("e13") parent="."]
+[node name="Part1341" instance=ExtResource("Poplar") parent="." groups=["sunlit"]]
 position = Vector3(48, -3.25, 40.54)
 rotation = Vector3(0, -0.893224, 0)
 scale = Vector3(0.8, 0.8, 0.8)

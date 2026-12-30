@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Towpath.glb" id="land"]
 [ext_resource type="ArrayMesh" path="res://ambience/meshes/DistantBanks.res" id="Horizon"]
 [ext_resource type="Texture2D" path="res://art/dusk.jpg" id="sky"]
 [ext_resource type="Shader" path="res://rail/river.gdshader" id="water"]
@@ -245,6 +246,8 @@ material_override = SubResource("Rock")
 [node name="Banks" type="Node3D" parent="."]
 position = Vector3(0, 0, -66.2)
 rotation = Vector3(0, -0.278, 0)
+
+[node name="Ground" parent="Banks" groups=["sunlit"] instance=ExtResource("land")]
 
 [node name="HighBank" type="Node3D" parent="Banks"]
 

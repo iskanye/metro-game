@@ -13,19 +13,25 @@ const PAD := 5
 # Local floor coordinates from the threshold to the working side of each machine.
 const APPROACHES := {
 	"OverhaulRoom": [Vector2(2, -7.65), Vector2(4.16, -8.48)],
-	"DrillRoom": [Vector2(-1.64, -8.83)],
-	"RadarRoom": [Vector2(1.42, -8.431)],
-	"FilterRoom": [Vector2(0, -4.35), Vector2(-6.48, -4.35)],
+	"DrillRoom": [Vector2(-0.771, -7.47), Vector2(-2.418, -8.079), Vector2(-1.631, -9.102)],
+	"RadarRoom": [Vector2(2.37, -7.633), Vector2(3.29, -9.26), Vector2(3.453, -11.551)],
+	"FilterRoom": [Vector2(-2.85, -6.171), Vector2(-5.66, -6.122), Vector2(-6.326, -5.538)],
 	"FilmVaultRoom": [Vector2(0.17, -4.71), Vector2(1.61, -4.71)],
 	"BlowerRoom": [Vector2(2.82, -10.19), Vector2(3.55, -14.87)],
 	"SignalShopRoom": [Vector2(-2.39, -12.25)],
-	"TurntableRoom": [Vector2(3.09, -10.14), Vector2(3.05, -11.34)],
-	"ReceiverRoom": [Vector2(0.1, -8.12), Vector2(5.94, -8.12)],
-	"ReservoirRoom": [Vector2(-2.88, -10.706)],
+	"TurntableRoom": [Vector2(3.424, -10.168), Vector2(3.412, -16.726), Vector2(2.67, -17.432)],
+	"ReceiverRoom": [Vector2(2.173, -9.974), Vector2(4.267, -10.113), Vector2(5.075, -7.738)],
+	"ReservoirRoom":
+	[
+		Vector2(-0.436, -9.639),
+		Vector2(-0.436, -10.757),
+		Vector2(3.894, -10.768),
+		Vector2(4.421, -12.969)
+	],
 	"CinemaRoom": [Vector2(-1.663, -12.17)],
 	"ArmatureRoom": [Vector2(-4.37, -9.697), Vector2(-4.3, -14.018)],
 	"PostRoom": [Vector2(2.43, -10.216), Vector2(3.7, -12.039)],
-	"BypassRoom": [Vector2(1.56, -10.34), Vector2(2.035, -12.595)],
+	"BypassRoom": [Vector2(1.27, -10.09), Vector2(1.381, -11.756), Vector2(2.105, -12.677)],
 	"PrismRoom": [Vector2(2.68, -10.11), Vector2(1.46, -11.695)],
 	"GearworksRoom": [Vector2(-1.84, -10), Vector2(-3.17, -11.615)],
 	"FreightRoom": [Vector2(-1.974, -11.034)],
@@ -381,3 +387,38 @@ func _test_curves() -> void:
 					direction = signf(angle)
 				heading = next
 			_check(turns >= 4, "reverse curves between stations")
+
+
+func _test_city_ground() -> void:
+	var streets := 0
+	for section in get_nodes_in_group("line_sections"):
+		if not section.has_node("Roadside"):
+			continue
+		streets += 1
+		var land := section.get_node("Roadside/Ground")
+		var district := _ground_mesh(land)
+		# Sample the joints and the far row of houses on both sides of the line.
+		for x in [-49.95, 0.25, 49.95]:
+			for z in [-122, -72, -28, 0, 28, 72, 122]:
+				_check_base(district, Vector3(x, -6.86, z), section.name)
+		if land.scene_file_path.get_file() in ["ServiceRoad.glb", "Boulevard.glb"]:
+			for z in [-27, 27]:
+				_check_base(district, Vector3(0, -5.93, z), "raised road")
+	_check(streets == 20, "all open street sections")
+	var river := _ground_mesh(game.get_node("Line/Stations/River/Building/Ground"))
+	_check_base(river, Vector3(0, -4.83, -48), "station north")
+	_check_base(river, Vector3(0, -3.34, 82), "station south")
+	var banks := _ground_mesh(game.get_node("Line/Bridge/Banks/Ground"))
+	_check_base(banks, Vector3(-159, -0.1, -139), "high bank")
+	_check_base(banks, Vector3(125, -6.4, 80), "low bank")
+	_check_base(banks, Vector3(0, -9.4, 160), "distant bank")
+
+
+func _ground_mesh(land: Node3D) -> TriangleMesh:
+	var surface: MeshInstance3D = land.get_child(0)
+	return surface.mesh.generate_triangle_mesh()
+
+
+func _check_base(terrain: TriangleMesh, base: Vector3, label: String) -> void:
+	var hit = terrain.intersect_segment(Vector3(base.x, 1, base.z), base)
+	_check(hit != null, "ground below %s at %s" % [label, base])

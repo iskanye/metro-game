@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/Apron.glb" id="Apron"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
 [ext_resource type="PackedScene" path="res://rail/rooms/controls/SlewMotor.glb" id="SlewMotor"]
 [ext_resource type="PackedScene" path="res://rail/rooms/TurntableDrive.glb" id="TurntableDrive"]
@@ -8,6 +9,24 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Flywheel.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Shunter.glb" id="Shunter"]
 [ext_resource type="Shader" path="res://rail/rooms/beacon.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="Apron1"]
+size = Vector3(1.121, 1.071, 0.124)
+
+[sub_resource type="BoxShape3D" id="Apron2"]
+size = Vector3(1.121, 1.071, 0.124)
+
+[sub_resource type="BoxShape3D" id="Apron3"]
+size = Vector3(1.121, 1.071, 0.124)
+
+[sub_resource type="BoxShape3D" id="Apron4"]
+size = Vector3(1.121, 1.071, 0.124)
+
+[sub_resource type="BoxShape3D" id="Apron5"]
+size = Vector3(1.121, 1.071, 0.124)
+
+[sub_resource type="BoxShape3D" id="Apron6"]
+size = Vector3(1.121, 1.071, 0.124)
 
 [sub_resource type="ShaderMaterial" id="ShunterEffect"]
 shader = ExtResource("effect")
@@ -187,18 +206,57 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
 shape = SubResource("Guard13")
 
+[node name="Apron" parent="Apparatus" instance=ExtResource("Apron")]
+position = Vector3(0, 0, -14.22)
+
+[node name="ApronBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0, -14.22)
+collision_layer = 2
+
+[node name="Apron1" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(-2.35342, 0.5355, 2.12226)
+rotation = Vector3(0, -0.837, 0)
+shape = SubResource("Apron1")
+
+[node name="Apron2" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(-1.53465, 0.5355, 2.76628)
+rotation = Vector3(0, -0.5065, 0)
+shape = SubResource("Apron2")
+
+[node name="Apron3" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(-0.52919, 0.5355, 3.12025)
+rotation = Vector3(0, -0.168, 0)
+shape = SubResource("Apron3")
+
+[node name="Apron4" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(0.52919, 0.5355, 3.12025)
+rotation = Vector3(0, 0.168, 0)
+shape = SubResource("Apron4")
+
+[node name="Apron5" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(1.53465, 0.5355, 2.76628)
+rotation = Vector3(0, 0.5065, 0)
+shape = SubResource("Apron5")
+
+[node name="Apron6" type="CollisionShape3D" parent="Apparatus/ApronBounds"]
+position = Vector3(2.35342, 0.5355, 2.12226)
+rotation = Vector3(0, 0.837, 0)
+shape = SubResource("Apron6")
+
 [node name="SlewMotor" parent="Apparatus" instance=ExtResource("SlewMotor")]
-position = Vector3(2.543, 1.043, -12.414)
+position = Vector3(1.56688, 1.043, -16.91692)
+rotation = Vector3(0, 1.662, 0)
 
 [node name="SlewMotorGuard" type="StaticBody3D" parent="Apparatus"]
-position = Vector3(2.42, 0.675, -13.07)
+position = Vector3(0.92481, 0.675, -16.73468)
+rotation = Vector3(0, 1.662, 0)
 collision_layer = 2
 
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/SlewMotorGuard"]
 shape = SubResource("SlewMotorGuard")
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(2.543, 1.068, -12.299)
+position = Vector3(1.68141, 1.068, -16.92739)
 light_color = Color(0.411765, 1, 0.74902, 1)
 light_energy = 0.31
 omni_range = 0.91
@@ -208,7 +266,7 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0, 3.42, -12.77)
+position = Vector3(1.366, 3.54, -16.083)
 light_color = Color(0.9831, 0.937, 0.8, 1)
 light_energy = 3.4
 omni_range = 6.65

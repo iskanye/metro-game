@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/SumpBridge.glb" id="SumpBridge"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
 [ext_resource type="PackedScene" path="res://rail/rooms/controls/Intake.glb" id="Intake"]
 [ext_resource type="PackedScene" path="res://rail/rooms/ReservoirDrive.glb" id="ReservoirDrive"]
@@ -10,6 +11,12 @@
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Inlet.glb" id="Inlet"]
 [ext_resource type="Shader" path="res://rail/rooms/inlet_water.gdshader" id="effect"]
+
+[sub_resource type="BoxShape3D" id="SumpBridge1"]
+size = Vector3(3.11, 0.995, 1.103)
+
+[sub_resource type="BoxShape3D" id="SumpBridge2"]
+size = Vector3(3.979, 0.995, 1.103)
 
 [sub_resource type="ShaderMaterial" id="InletEffect"]
 shader = ExtResource("effect")
@@ -163,12 +170,27 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
 shape = SubResource("Guard11")
 
+[node name="SumpBridge" parent="Apparatus" instance=ExtResource("SumpBridge")]
+position = Vector3(0, 0, -9.575)
+
+[node name="SumpBridgeBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0, -9.575)
+collision_layer = 2
+
+[node name="SumpBridge1" type="CollisionShape3D" parent="Apparatus/SumpBridgeBounds"]
+position = Vector3(-2.91, 0.4975, 0)
+shape = SubResource("SumpBridge1")
+
+[node name="SumpBridge2" type="CollisionShape3D" parent="Apparatus/SumpBridgeBounds"]
+position = Vector3(2.466, 0.4975, 0)
+shape = SubResource("SumpBridge2")
+
 [node name="Intake" parent="Apparatus" instance=ExtResource("Intake")]
-position = Vector3(-1.889, 1.026, -11.662)
-rotation = Vector3(0, -0.695, 0)
+position = Vector3(3.06732, 1.026, -13.3814)
+rotation = Vector3(0, 1.245, 0)
 
 [node name="Pilot" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(-1.96264, 1.051, -11.57367)
+position = Vector3(3.17627, 1.051, -13.3446)
 light_color = Color(0.411765, 1, 0.74902, 1)
 light_energy = 0.31
 omni_range = 0.91
@@ -178,7 +200,7 @@ distance_fade_begin = 36
 distance_fade_length = 14
 
 [node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
-position = Vector3(0, 3.42, -12.77)
+position = Vector3(2.504, 3.295, -12.328)
 light_color = Color(1, 0.941176, 0.776471, 1)
 light_energy = 3.14
 omni_range = 6.65
