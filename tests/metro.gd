@@ -1,22 +1,4 @@
-extends SceneTree
-## Runs against the real main scene at 60 physics ticks per second.
-
-const Route := preload("res://rail/line.gd")
-const Walker := preload("res://player/walker.gd")
-const Geometry := preload("res://tests/track_geometry.gd")
-const STATIONS := 5
-const ISLANDS := [0, 1, 4]
-const SPACING := 2520.0
-const STATION_CYCLE := 178.0
-const TEST_HZ := 60
-const PAD := 5
-
-var game: Node
-var player: Walker
-var album: Node
-var checks := 0
-var failures := 0
-var save_path := "user://test_metro_%d_%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
+extends "res://tests/metro_fixture.gd"
 
 
 func _initialize() -> void:
@@ -27,7 +9,11 @@ func _run() -> void:
 	await _load_world()
 	_test_models()
 	_test_alignment()
+	_test_city_ground()
+	_test_curves()
 	_test_platform_edges()
+	for steps: Walker.ServiceSteps in player.stairways:
+		_check(Geometry.stair_clearance(steps, steps.landings), "clear stairs and landings")
 	_test_lining()
 	_test_lighting()
 	_test_signs()
@@ -47,6 +33,32 @@ func _run() -> void:
 		await _test_station(station)
 		for lane in 2:
 			await _test_platform(station, lane)
+	await _test_upper_halls()
+	await _test_escalators()
+	var rooms := {}
+	var effects := {}
+	for machine in get_nodes_in_group("machines"):
+		rooms[machine.get_node("Architecture").scene_file_path] = true
+		_check(Geometry.textured(machine), "room surfaces have UVs and relief")
+		var instrument: MeshInstance3D = machine.instrument
+		_check(instrument != null, "each workshop has an instrument")
+		if not instrument:
+			continue
+		var shaders := []
+		for i in instrument.mesh.get_surface_count():
+			var material := instrument.get_active_material(i) as ShaderMaterial
+			if material:
+				shaders.append(material.shader.resource_path.get_file())
+				effects[material.shader.resource_path] = true
+		if instrument.name == &"BypassRoom":
+			_check("dial.gdshader" in shaders and "sight.gdshader" in shaders, "water flow")
+		elif instrument.name == &"PostRoom":
+			_check("belt.gdshader" in shaders, "conveyor belt")
+		else:
+			_check(instrument.mesh.get_surface_count() == 2, "one housing and one effect")
+			_check(shaders.size() == 1, "one active surface per instrument")
+	_check(rooms.size() == 20, "unique layouts for workshops and track branches")
+	_check(effects.size() == 21, "distinct instrument effects across 20 rooms")
 	await _test_tunnels()
 	await _test_album()
 	await _unload_world()
@@ -54,120 +66,6 @@ func _run() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 	print("Metro tests: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
-
-
-func _check(condition: bool, label: String) -> void:
-	checks += 1
-	if not condition:
-		failures += 1
-		if failures <= 20:
-			printerr("FAIL %s at %s, time %.2f" % [label, player.position, game.clock])
-
-
-func _load_world() -> void:
-	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
-	game = main.instantiate()
-	player = game.get_node("Walker")
-	for stretch in game.get_node("Line/Stretches").get_children():
-		_check(stretch is Marker3D, "editor keeps distant track sections unloaded")
-	album = game.get_node("Tour")
-	album.save_path = save_path
-	root.add_child(game)
-	current_scene = game
-	await _frames(5)
-
-
-func _unload_world() -> void:
-	for node in game.find_children("*", "", true, false):
-		if node is AudioStreamPlayer or node is AudioStreamPlayer3D:
-			node.stop()
-	game.queue_free()
-	await _frames(5)
-	# Allow the dummy audio driver to release its last buffer.
-	OS.delay_msec(270)
-	await _frames(14)
-
-
-func _frames(count: int) -> void:
-	for frame in count:
-		await physics_frame
-
-
-func _key(code: Key, pressed: bool) -> void:
-	var event := InputEventKey.new()
-	event.physical_keycode = code
-	event.pressed = pressed
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
-func _tap(code: Key) -> void:
-	_key(code, true)
-	_key(code, false)
-
-
-func _axis(axis: JoyAxis, value: float) -> void:
-	var event := InputEventJoypadMotion.new()
-	event.device = PAD
-	event.axis = axis
-	event.axis_value = value
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
-func _button(button: JoyButton, pressed: bool) -> void:
-	var event := InputEventJoypadButton.new()
-	event.device = PAD
-	event.button_index = button
-	event.pressed = pressed
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
-func _press(button: JoyButton) -> void:
-	_button(button, true)
-	_button(button, false)
-
-
-func _touch(index: int, point: Vector2, pressed: bool, canceled := false) -> void:
-	var event := InputEventScreenTouch.new()
-	event.index = index
-	event.position = point * root.get_visible_rect().size
-	event.pressed = pressed
-	event.canceled = canceled
-	root.push_input(event, true)
-
-
-func _drag(index: int, point: Vector2) -> void:
-	var event := InputEventScreenDrag.new()
-	event.index = index
-	event.position = point * root.get_visible_rect().size
-	root.push_input(event, true)
-
-
-func _touch_tap(point: Vector2) -> void:
-	_touch(0, point, true)
-	_touch(0, point, false)
-
-
-func _walk(code: Key, frames: int) -> void:
-	_key(code, true)
-	await _frames(frames)
-	_key(code, false)
-	await _frames(2)
-
-
-func _place(x: float, z: float, time := 0.0, track := -1) -> void:
-	player.riding = null
-	player.seated = false
-	player.stair = 0.0
-	player.track = track
-	game.clock = time
-	game.update_timer = 0.0
-	player.collision_mask = 2 if track >= 0 else 1
-	player.rotation = Vector3.ZERO
-	player.position = Route.point(0, x) + Vector3(0, -1.08 if track >= 0 else 0.0, z)
-	await _frames(4)
 
 
 func _test_models() -> void:
@@ -224,8 +122,13 @@ func _test_alignment() -> void:
 	for stretch in game.get_node("Line/Stretches").get_children():
 		for lane in 2:
 			var track := stretch.get_node("East" if lane == 0 else "West") as Node3D
-			for section in track.get_children():
-				if section.is_in_group("viaduct"):
+			for section: Node3D in track.get_children():
+				var open := (
+					Route.WEST_PORTAL < section.position.x
+					and section.position.x < Route.EAST_PORTAL
+				)
+				_check(section.is_in_group("viaduct") == open, "continuous open approaches")
+				if open:
 					for bay in section.get_node("Trim").get_children():
 						var drain: MeshInstance3D = bay.get_node("Drain")
 						_check(drain.visible == (lane == 0), "single drain between tracks")
@@ -246,31 +149,30 @@ func _test_alignment() -> void:
 
 
 func _test_platform_edges() -> void:
-	var hall := game.get_node("Line/Stations/Malachite/Building")
-	_check(Geometry.coffers_fit(hall), "Malachite lights clear the column capitals")
 	for station: Node3D in game.get_node("Line/Stations").get_children():
 		var index := station.get_index()
 		var west := Route.point(1, station.position.x).z - station.position.z
 		var building: Node3D = station.get_node("Building")
 		var platforms := building.get_node("Platforms")
-		_check(Geometry.passages_fit(platforms, index), "stair openings at %s" % station.name)
+		_check(Geometry.passages_fit(building, index), "stair openings at %s" % station.name)
+		_check(Geometry.catwalk_fits(building, index), "open trackside deck at %s" % station.name)
+		_check(Geometry.benches_fit(building), "usable bench pairs at %s" % station.name)
 		_check(Geometry.hangers_fit(building), "sign hangers at %s" % station.name)
 		for section: Vector2 in Geometry.CEILINGS[index]:
 			var label := "continuous ceiling at %s on %s" % [section, Route.NAMES[index]]
 			_check(Geometry.ceiling_fits(building, section), label)
 		var edges := [1.54, west - 1.54]
 		if Route.is_island(index):
-			edges = [1.54, -1.54, west + 1.54]
-			var arches := platforms.find_children("Vault*", "MeshInstance3D", true, false)
-			_check(arches.size() == 15, "one continuous arch per column pair")
-			for arch: MeshInstance3D in arches:
-				var bounds := arch.transform * arch.get_aabb()
-				_check(absf(bounds.position.y - 4.79) < 0.001, "arch starts on capitals")
-				_check(absf(bounds.end.y - 7.0) < 0.001, "arch meets ceiling")
+			edges = [-1.54, west + 1.54]
+			_check(Geometry.supports_fit(platforms, index), "roof supports at %s" % station.name)
 		else:
 			var drain := platforms.get_node("Drain") as MeshInstance3D
 			_check(Geometry.drain_fits(drain, 60.0), "continuous station drain")
 		if index != Route.ORIGIN:
+			_check(
+				Geometry.enclosed(building, Route.is_island(index)),
+				"underground hall at %s" % station.name
+			)
 			for z in [0.0, west]:
 				for side in [-1, 1]:
 					_check(
@@ -278,41 +180,17 @@ func _test_platform_edges() -> void:
 						"portal at %s, track %s, end %s" % [station.name, z, side]
 					)
 		for z in edges:
-			_check_platform_joints(station, z)
-
-
-func _check_platform_joints(station: Node3D, z: float) -> void:
-	# Check the rendered lip, including the narrower slabs at the stairs.
-	var building := station.get_node("Building")
-	var spans: Array[Vector2] = []
-	for part in building.get_children() + building.get_node("Platforms").get_children():
-		if not part is MeshInstance3D:
-			continue
-		var bounds: AABB = part.transform * part.get_aabb()
-		if bounds.position.y > 0.001 or bounds.end.y < -0.001:
-			continue
-		var faces: PackedVector3Array = part.transform * part.mesh.get_faces()
-		for i in range(0, faces.size(), 3):
-			if maxf(absf(faces[i].y), maxf(absf(faces[i + 1].y), absf(faces[i + 2].y))) > 0.001:
-				continue
-			for j in 3:
-				var a := faces[i + j]
-				var b := faces[i + (j + 1) % 3]
-				# Short edges belong to the end barriers.
-				if absf(a.z - z) < 0.001 and absf(b.z - z) < 0.001 and absf(a.x - b.x) > 1:
-					spans.append(Vector2(minf(a.x, b.x), maxf(a.x, b.x)))
-	spans.sort()
-	var end := -60.0
-	for span in spans:
-		_check(absf(end - span.x) < 0.001, "flush platform joint at %s" % station.name)
-		end = span.y
-	_check(absf(end - 60.0) < 0.001, "continuous 120 m platform at %s" % station.name)
+			var end := -60.0
+			for span in Geometry.platform_spans(station, z):
+				_check(absf(end - span.x) < 0.001, "flush joint at %s" % station.name)
+				end = span.y
+			_check(absf(end - 60.0) < 0.001, "continuous 120 m platform at %s" % station.name)
 
 
 func _test_lining() -> void:
 	var stretches := game.get_node("Line/Stretches")
 	var bores := stretches.find_children("Bay*", "MultiMeshInstance3D", true, false)
-	_check(bores.size() == 94 * 5 + 12 * 4, "round bores including service approaches")
+	_check(bores.size() == 144 * 5 + 12 * 4, "round bores including service approaches")
 	var inspected := {}
 	for bay: MultiMeshInstance3D in bores:
 		var wall := bay.multimesh.mesh
@@ -320,14 +198,7 @@ func _test_lining() -> void:
 		if not inspected.has(wall):
 			inspected[wall] = true
 			_check(bounds.position.y <= -10 and bounds.end.y >= 10, "full bore length")
-			var faces := wall.get_faces()
-			_check(not faces.is_empty(), "lining has geometry")
-			for i in range(0, faces.size(), 3):
-				for j in 3:
-					var a := faces[i + j].slide(Vector3.UP)
-					var b := faces[i + (j + 1) % 3].slide(Vector3.UP)
-					var edge := Geometry3D.get_closest_point_to_segment(Vector3.ZERO, a, b)
-					_check(edge.length() >= 3, "open bore and train clearance")
+			_check(Geometry.bore_fits(wall), "open bore and train clearance")
 		# The headless renderer returns identity from get_instance_transform().
 		# Read the three rows of the stored transform, including the bore center.
 		var rows := bay.multimesh.buffer
@@ -342,11 +213,16 @@ func _test_lining() -> void:
 			var spacing := absf(rail.z - Route.point(1 - lane, center.x).z)
 			var radius := bounds.size.z * 0.5 * absf(bay.global_basis.z.z)
 			_check(2.0 * radius < spacing, "separate parallel tunnels")
+	var mouths: Array[float] = []
 	for entrances in stretches.find_children("Portals", "Node3D", true, false):
 		for portal: Node3D in entrances.get_children():
 			var x := portal.global_position.x
+			mouths.append(x)
 			var middle := Route.point(0, x).lerp(Route.point(1, x), 0.5)
 			_check(portal.global_position.distance_to(middle) < 0.001, "portal between tracks")
+	_check(mouths == [Route.WEST_PORTAL, Route.EAST_PORTAL], "only two outdoor portals")
+	for chamber in stretches.find_children("Chamber", "Node3D", true, false):
+		_check(Geometry.chamber_fits(chamber), "no daylight at bore joint")
 
 
 func _test_lighting() -> void:
@@ -376,16 +252,17 @@ func _test_lighting() -> void:
 func _test_signs() -> void:
 	for station in game.get_node("Line/Stations").get_children():
 		var platform := station.get_node("Building/Platforms")
-		var arrows := 0
+		var stairs := {}
 		for label: Label3D in platform.find_children("*", "Label3D", true, false):
-			if not label.text.contains("Переход"):
-				continue
-			var sign_node := label.get_parent() as Node3D
-			var right := sign_node.basis.x.x
-			var arrow := right if label.text.ends_with("→") else -right
-			_check(arrow * sign_node.position.x < 0, "arrow points back to stairs")
-			arrows += 1
-		_check(arrows == 4, "crossing signs at both ends")
+			_check("Переход" not in label.text, "directions only at stairs")
+			if station.get_index() == Route.POOL:
+				if label.text == "↑   Выход":
+					stairs[label.position.z] = true
+			elif label.text.begins_with("↓"):
+				var sign_node := label.get_parent() as Node3D
+				_check(absf(sign_node.position.x) == 36, "directions at stair opening")
+				stairs[sign_node.position] = true
+		_check(stairs.size() == [0, 0, 4, 2, 0][station.get_index()], "stair signs")
 	var destinations := [Route.NAMES[-1].to_upper(), Route.NAMES[0].to_upper()]
 	for train in game.trains:
 		for cab: Node3D in train.find_children("Cab", "Node3D", true, false):
@@ -845,7 +722,7 @@ func _test_service() -> void:
 func _test_station(station: int) -> void:
 	var x := (station - 2) * SPACING
 	var island := station in ISLANDS
-	await _place(x + 4, -10.2 if island else -14.8)
+	await _place(x + 4, -10.2 if island else -13.6)
 	var before := player.position
 	_tap(KEY_F)
 	var forward := -player.global_basis.z
@@ -858,16 +735,25 @@ func _test_station(station: int) -> void:
 	_check(space.intersect_ray(view).is_empty(), "clear view between columns")
 	_tap(KEY_F)
 	_check(player.position.is_equal_approx(before), "stand in front of bench")
-	await _place(x + 72, 30.9)
+	await _place(x + 4, -8.1 if island else -15.75)
 	_tap(KEY_F)
-	_check(player.seated and player.global_basis.z.z > 0.99, "seat faces service room")
+	_check(
+		player.seated and player.global_basis.z.z * (-1 if island else 1) > 0.99, "opposite seat"
+	)
 	_tap(KEY_F)
+	await _test_catwalk(station)
+	if island:
+		return
 	for side in [-1, 1]:
 		await _place(x + 36 * side, 13.07)
 		_key(KEY_SHIFT, true)
 		await _walk(KEY_W, 142)
+		if station == Route.POOL:
+			_check(player.stair == 0 and player.local_z() < 3, "level floor at Pool")
+			_key(KEY_SHIFT, false)
+			continue
 		_check(player.stair != 0 and player.position.y < Route.STOPS[station].y - 3, "downstairs")
-		await _walk(KEY_W, 165 if island else 216)
+		await _walk(KEY_W, 216)
 		_check(
 			(
 				player.stair == 0
@@ -876,7 +762,7 @@ func _test_station(station: int) -> void:
 			),
 			"cross"
 		)
-		await _walk(KEY_S, 314 if island else 366)
+		await _walk(KEY_S, 366)
 		_check(
 			(
 				player.stair == 0
@@ -886,16 +772,6 @@ func _test_station(station: int) -> void:
 			"return"
 		)
 		_key(KEY_SHIFT, false)
-	await _place(x + 54.2, 26.5)
-	await _walk(KEY_D, 286)
-	_check(player.position.x > x + 61.5, "service wing")
-	_key(KEY_SHIFT, true)
-	await _walk(KEY_D, 96)
-	await _walk(KEY_W, 127)
-	_check(player.local_z() < 17.0, "inner passage")
-	await _walk(KEY_D, 165)
-	_check(player.position.x > x + 83, "deep wing")
-	_key(KEY_SHIFT, false)
 
 
 func _test_platform(station: int, lane: int) -> void:
@@ -916,8 +792,7 @@ func _test_platform(station: int, lane: int) -> void:
 	_check(player.riding == (null if exit_only else train) and train.boarding, "platform door")
 	await _walk(KEY_S if side > 0 else KEY_W, 98)
 	_check(player.riding == null and absf(player.local_z() - z) > 2.0, "back on platform")
-	side = 1 if lane == 0 or island else -1
-	await _place(x - 42, z + 3 * side, time + 40)
+	await _place(x + (16 if lane == 0 else -23), z + 3 * side, time + 40)
 	await _walk(KEY_W if side > 0 else KEY_S, 78)
 	_check(
 		player.track == lane and player.position.y < Route.STOPS[station].y - 0.9, "track access"
@@ -931,10 +806,136 @@ func _test_platform(station: int, lane: int) -> void:
 		),
 		"climb"
 	)
+	await _place(x, z, time, lane)
+	_check(player.track == -1 and (player.local_z() - z) * side > 2.0, "safe platform side")
+
+
+func _test_upper_halls() -> void:
+	await _place(2508, 12.2)
+	_key(KEY_SHIFT, true)
+	await _walk(KEY_W, 152)
+	_check(player.collision_mask == Walker.UPPER_MASK and player.riding == null, "over train")
+	_check(is_equal_approx(player.position.y, 10.63), "Pool overpass")
+	await _walk(KEY_D, 46)
+	_check(player.local_x() > -9 and player.local_x() < -8, "walk to upper doors")
+	await _walk(KEY_A, 43)
+	await _walk(KEY_W, 194)
+	_check(player.local_z() < -14.8 and player.position.y == 7, "down to second platform")
+	await _walk(KEY_S, 348)
+	_check(player.local_z() > 11.2 and player.position.y == 7, "return over tracks")
+	await _place(Route.station_x(0) - 58.8, -9.2)
+	await _walk(KEY_A, 189)
+	_check(is_equal_approx(player.position.y, 14.44), "stairs to the factory gate")
+	await _walk(KEY_W, 78)
+	await _walk(KEY_A, 9)
+	_check(player.local_z() < -15.1, "walk past the sinks to the cleaning bay")
+	await _panel("WashRoom")
+	await _walk(KEY_D, 9)
+	await _walk(KEY_S, 78)
+	await _walk(KEY_D, 189)
+	_check(player.collision_mask == Walker.PLATFORM_MASK, "return down street stairs")
+	_check(player.local_x() > -59.3, "back on platform")
+	await _test_quay_hall()
+	_key(KEY_SHIFT, false)
+
+
+func _test_escalators() -> void:
+	_check(player.drives.size() == 2, "two deep stations")
+	for station in [1, 4]:
+		var side := 1 if station == 1 else -1
+		var x := Route.station_x(station)
+		var up := KEY_D if side == 1 else KEY_A
+		var down := KEY_A if side == 1 else KEY_D
+		var across := KEY_W if side == 1 else KEY_S
+		var base: float = Route.STOPS[station].y
+		var rise := 17.28 if station == 1 else 20.16
+		await _place(x + side * 58.7, -9.2 - side * 0.79)
+		await _walk(up, 125)
+		_check(player.escalator == null and player.position.y == base, "no entry against belt")
+		await _place(x + side * 58.7, -9.2 + side * 0.79)
+		await _walk(up, 98)
+		_check(player.escalator != null and player.lift_direction == 1, "board the up escalator")
+		if player.escalator == null:
+			continue
+		var drive := player.escalator
+		var initial := player.position
+		var belt := drive.get_node("Up") as Node3D
+		var start := belt.position
+		await _frames(29)
+		_check(belt.position != start, "moving treads")
+		var here := player.position
+		var stopped := belt.position
+		game.toggle_pause()
+		await _frames(12)
+		_check(here == player.position and belt.position == stopped, "paused conveyor")
+		game.toggle_pause()
+		await _frames(1500)
+		_check(player.position.y > initial.y + 9 and player.escalator == drive, "long ascent")
+		await _frames(1700)
+		_check(is_equal_approx(player.position.y, base + rise), "walk off at ticket level")
+		_check(player.escalator == null and player.riding == null, "free in upper lobby")
+		_check(game.sky.ambient_light_energy > 0.5, "bright vestibule over the tunnel")
+		await _tour_lobby(drive, side)
+		await _walk(up, 62)
+		await _walk(across, 45)
+		await _walk(down, 111)
+		_check(player.escalator == drive and player.lift_direction == -1, "board down belt")
+		_key(KEY_SHIFT, true)
+		await _walk(down, 550)
+		_key(KEY_SHIFT, false)
+		_check(player.escalator == null and player.position.y == base, "walk down the escalator")
+		_check(absf(player.local_x()) < 60, "return to platform through the opening")
+
+
+func _tour_lobby(drive: Node3D, side: int) -> void:
+	var ahead := KEY_D if side == 1 else KEY_A
+	var back := KEY_A if side == 1 else KEY_D
+	var landing := drive.get_node("Landing") as Node3D
+	_key(KEY_SHIFT, true)
+	if side == 1:
+		await _walk(ahead, 37)
+		await _walk(KEY_S, 69)
+		await _walk(KEY_D, 27)
+		await _walk(KEY_S, 28)
+		await _panel("WatchRoom")
+		await _walk(KEY_W, 28)
+		await _walk(KEY_A, 27)
+		await _walk(KEY_W, 69)
+		await _walk(ahead, 84)
+		await _walk(KEY_S, 150)
+		await _walk(ahead, 87)
+		var corner := landing.to_local(player.position)
+		_check(corner.x > 12 and corner.z < -17.5, "turn toward Geologists Street")
+		await _walk(back, 87)
+		await _walk(KEY_W, 150)
+		await _walk(back, 121)
+	else:
+		await _walk(ahead, 24)
+		for direction in [1, -1]:
+			var right := KEY_W if direction == 1 else KEY_S
+			var left := KEY_S if direction == 1 else KEY_W
+			var steps := 165 if direction == 1 else 124
+			await _walk(right, 38 if direction == 1 else 56)
+			await _walk(ahead, 46)
+			await _walk(right, steps)
+			var corner := landing.to_local(player.position)
+			_check(corner.x * direction > 13 and corner.z < -6, "pass the ticket island")
+			await _walk(left, steps)
+			await _walk(back, 46)
+			await _walk(left, 38 if direction == 1 else 56)
+		await _walk(back, 24)
+	_key(KEY_SHIFT, false)
+	_check(landing.to_local(player.position).length() < 2.2, "return to escalators")
 
 
 func _test_tunnels() -> void:
-	await _place(-310, 0, 45, 0)
+	for x in [-3900, -1800, 1700, 3750]:
+		await _place(x, 0, 45, 0)
+		_check(not game.sun.visible and game.sky.ambient_light_energy < 0.01, "dark bore")
+		_check(game.sky.fog_light_energy < 0.02, "no bright fog in the tunnel")
+	await _place(2520, 4)
+	_check(game.sky.ambient_light_energy > 0.5, "station lighting restored")
+	await _place(-2830, 0, 45 - STATION_CYCLE, 0)
 	await _frames(9)
 	_check(absf(player.local_z()) > 1.95 and player.track == 0, "refuge from passing train")
 	_check(Route.EAST_SPURS.size() == 8 and Route.WEST_SPURS.size() == 4, "number of tunnel rooms")
@@ -942,11 +943,12 @@ func _test_tunnels() -> void:
 		var spurs: Array = Route.EAST_SPURS if lane == 0 else Route.WEST_SPURS
 		var z := 0.0 if lane == 0 else -6.2
 		for x in spurs:
-			var time := 0 if x == -310 or abs(x) == 4830 else 45
+			var time := 0 if abs(x) == 4830 else 45
 			await _place(x, z, time, lane)
-			await _walk(KEY_S if lane == 0 else KEY_W, 377)
+			await _walk(KEY_S if lane == 0 else KEY_W, 274)
 			_check(player.track == lane and absf(player.local_z() - z) > 9, "tunnel room")
-			await _walk(KEY_W if lane == 0 else KEY_S, 377)
+			await _visit_machine()
+			await _walk(KEY_W if lane == 0 else KEY_S, 274)
 			_check(absf(player.local_z() - z) < 1.6, "back on tracks")
 
 
@@ -955,8 +957,14 @@ func _test_album() -> void:
 		_check(album.badges[i].name == "Badge%02d" % i, "stable badge bit %d" % i)
 		var pin: Vector3 = album.badges[i].global_position
 		var side := 1 if i == 13 else -1
-		await _place(pin.x, pin.z - Route.STOPS[i / 3].z + side * 1.52)
-		player.rotation.y = PI if side < 0 else 0
+		var z: float = pin.z - Route.STOPS[i / 3].z
+		if i % 3 == 2:
+			var end := Route.workshop_end(i / 3)
+			await _place(pin.x - end * 1.52, z)
+			player.rotation.y = -PI / 2 * end
+		else:
+			await _place(pin.x, z + side * 1.52)
+			player.rotation.y = PI if side < 0 else 0
 		player.eyes.rotation.x = -0.19
 		await _frames(4)
 		if i == 0:

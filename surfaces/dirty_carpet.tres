@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://surfaces/dirty_carpet.jpg" id="paint"]
+[ext_resource type="Texture2D" path="res://surfaces/dirty_carpet_nor_gl.jpg" id="relief"]
+[ext_resource type="Texture2D" path="res://surfaces/dirty_carpet_rough.jpg" id="grain"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("paint")
+roughness_texture = ExtResource("grain")
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("relief")
+texture_filter = 5

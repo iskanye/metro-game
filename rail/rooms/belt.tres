@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rail/rooms/belt.gdshader" id="belt"]
+[ext_resource type="Texture2D" path="res://surfaces/Rubber001.jpg" id="rubber"]
+[ext_resource type="Texture2D" path="res://surfaces/Rubber001_nor_gl.jpg" id="relief"]
+[ext_resource type="Texture2D" path="res://surfaces/Rubber001_rough.jpg" id="grain"]
+
+[resource]
+shader = ExtResource("belt")
+shader_parameter/rubber = ExtResource("rubber")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/grain = ExtResource("grain")

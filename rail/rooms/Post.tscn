@@ -1,0 +1,249 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/RollerDrive.glb" id="RollerDrive"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/MailCart.glb" id="MailCart"]
+[ext_resource type="PackedScene" path="res://stations/service/Lockers.glb" id="Lockers"]
+[ext_resource type="PackedScene" path="res://rail/rooms/PostDrive.glb" id="PostDrive"]
+[ext_resource type="PackedScene" path="res://rail/rooms/PostRoom.glb" id="PostRoom"]
+[ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
+[ext_resource type="AudioStreamOggVorbis" path="res://ambience/Pendulum.ogg" id="noise"]
+
+[sub_resource type="BoxShape3D" id="Guard1"]
+size = Vector3(2.21302, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard2"]
+size = Vector3(4.563, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard3"]
+size = Vector3(13.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard4"]
+size = Vector3(11.923, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard5"]
+size = Vector3(5.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard6"]
+size = Vector3(3.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard7"]
+size = Vector3(3.063, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard8"]
+size = Vector3(7.703, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="Guard9"]
+size = Vector3(7.21301, 2.52, 0.146)
+
+[sub_resource type="BoxShape3D" id="MailCartGuard"]
+size = Vector3(1.99, 1.505, 1.229)
+
+[sub_resource type="BoxShape3D" id="Guard11"]
+size = Vector3(2.62, 2, 1.39)
+
+[sub_resource type="BoxShape3D" id="Guard12"]
+size = Vector3(0.73, 2.1, 5.67)
+
+[sub_resource type="BoxShape3D" id="Guard13"]
+size = Vector3(10.105, 1.74, 1.252)
+
+[node name="Section" instance=ExtResource("access")]
+
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
+position = Vector3(0, -1.08, 0)
+script = ExtResource("operator")
+instrument = NodePath("Architecture/PostRoom")
+panel_button = NodePath("RollerDrive/RollerDrive")
+angular_speed = Vector3(0, 0, 0)
+stroke = Vector3(5.65, 0, 0)
+
+[node name="Guard1" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(1.355, 1.25, -3.925)
+rotation = Vector3(0, 1.56615, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard1"]
+shape = SubResource("Guard1")
+
+[node name="Guard2" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(3.61, 1.25, -5)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard2"]
+shape = SubResource("Guard2")
+
+[node name="Guard3" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(5.86, 1.25, -11.5)
+rotation = Vector3(0, 1.5708, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard3"]
+shape = SubResource("Guard3")
+
+[node name="Guard4" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-0.07, 1.25, -18)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard4"]
+shape = SubResource("Guard4")
+
+[node name="Guard5" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-6, 1.25, -15.5)
+rotation = Vector3(0, -1.5708, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard5"]
+shape = SubResource("Guard5")
+
+[node name="Guard6" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-7.5, 1.25, -13)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard6"]
+shape = SubResource("Guard6")
+
+[node name="Guard7" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-9, 1.25, -11.5)
+rotation = Vector3(0, -1.5708, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard7"]
+shape = SubResource("Guard7")
+
+[node name="Guard8" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-5.18, 1.25, -10)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard8"]
+shape = SubResource("Guard8")
+
+[node name="Guard9" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-1.355, 1.25, -6.425)
+rotation = Vector3(0, -1.5694, 0)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
+shape = SubResource("Guard9")
+
+[node name="RollerDrive" parent="Apparatus" instance=ExtResource("RollerDrive")]
+position = Vector3(3.66, 0.944, -13.312)
+
+[node name="MailCart" parent="Apparatus" instance=ExtResource("MailCart")]
+position = Vector3(-0.647, 0, -11.672)
+
+[node name="MailCartGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-0.647, 0.7525, -11.672)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/MailCartGuard"]
+shape = SubResource("MailCartGuard")
+
+[node name="Pilot" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(3.66, 0.969, -13.197)
+light_color = Color(0.411765, 1, 0.74902, 1)
+light_energy = 0.31
+omni_range = 0.91
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 3.42, -12.77)
+light_color = Color(1, 0.941176, 0.776471, 1)
+light_energy = 2.73
+omni_range = 6.65
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light3" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 2.4, -4.27)
+light_color = Color(1, 0.894118, 0.745098, 1)
+light_energy = 0.45
+omni_range = 4.2
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light4" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.16, 3.21, -10.42)
+light_color = Color(1, 0.894118, 0.745098, 1)
+light_energy = 0.44
+omni_range = 5.75
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light5" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.78, 3.27, -15.828)
+light_color = Color(1, 0.894118, 0.745098, 1)
+light_energy = 0.62
+omni_range = 5.95
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Guard11" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-7.01, 1, -11.63)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
+shape = SubResource("Guard11")
+
+[node name="Cases0" parent="Apparatus" instance=ExtResource("Lockers")]
+position = Vector3(5.34, 0, -6.71)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Cases1" parent="Apparatus" instance=ExtResource("Lockers")]
+position = Vector3(5.34, 0, -8.6)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Cases2" parent="Apparatus" instance=ExtResource("Lockers")]
+position = Vector3(5.34, 0, -10.49)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(5.34, 1.05, -8.6)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
+shape = SubResource("Guard12")
+
+[node name="Light6" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(3.44, 2.88, -7.907)
+light_color = Color(1, 0.894118, 0.745098, 1)
+light_energy = 0.77
+omni_range = 4.71
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Guard13" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0.87, -14.22)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
+shape = SubResource("Guard13")
+
+[node name="Moving" parent="Apparatus" instance=ExtResource("PostDrive")]
+position = Vector3(-3.94, 0.979, -14.22)
+
+[node name="Architecture" parent="Apparatus" instance=ExtResource("PostRoom")]
+position = Vector3(0, 0, 0)
+
+[node name="Machinery" type="AudioStreamPlayer3D" parent="Apparatus"]
+position = Vector3(0, 1.42, -14.23)
+stream = ExtResource("noise")
+unit_size = 5.0
+volume_db = -12.0
+max_db = -12.0
+max_distance = 23.0

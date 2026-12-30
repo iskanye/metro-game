@@ -1,0 +1,237 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stations/models/QuayHall.glb" id="QuayHall"]
+[ext_resource type="PackedScene" path="res://stations/service/GateOffice.tscn" id="office"]
+
+[sub_resource type="BoxShape3D" id="LeftWall"]
+size = Vector3(0.165, 2.63, 22)
+
+[sub_resource type="BoxShape3D" id="RightWall"]
+size = Vector3(0.165, 2.63, 14.786)
+
+[sub_resource type="BoxShape3D" id="OfficeReturn"]
+size = Vector3(0.165, 2.63, 5.786)
+
+[sub_resource type="BoxShape3D" id="SouthCap"]
+size = Vector3(1.63, 2.79, 0.19)
+
+[sub_resource type="BoxShape3D" id="SouthPier0"]
+size = Vector3(0.64, 2.67, 0.78)
+
+[sub_resource type="BoxShape3D" id="SouthTickets"]
+size = Vector3(1.39, 2.62, 3.98)
+
+[sub_resource type="BoxShape3D" id="Gate0"]
+size = Vector3(0.398, 0.96, 1.52)
+
+[sub_resource type="BoxShape3D" id="StreetDoors"]
+size = Vector3(10.46, 2.64, 0.18)
+
+[node name="QuayHall" type="Node3D"]
+
+[node name="Concourse" parent="." instance=ExtResource("QuayHall")]
+
+[node name="GateOffice" parent="." instance=ExtResource("office")]
+position = Vector3(5.28, 0, -6.5)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-5.22, 1.28, -11)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(5.22, 1.28, -14.607)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("RightWall")
+
+[node name="OfficeReturn" type="StaticBody3D" parent="."]
+position = Vector3(5.22, 1.28, -2.893)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="OfficeReturn"]
+shape = SubResource("OfficeReturn")
+
+[node name="SouthCap" type="StaticBody3D" parent="."]
+position = Vector3(-6, 1.32, 0)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthCap"]
+shape = SubResource("SouthCap")
+
+[node name="SouthPier0" type="StaticBody3D" parent="."]
+position = Vector3(-3.83, 1.33, -1.661)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthPier0"]
+shape = SubResource("SouthPier0")
+
+[node name="SouthPier1" type="StaticBody3D" parent="."]
+position = Vector3(-3.83, 1.33, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthPier1"]
+shape = SubResource("SouthPier0")
+
+[node name="SouthPier2" type="StaticBody3D" parent="."]
+position = Vector3(-3.83, 1.33, -12.67)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthPier2"]
+shape = SubResource("SouthPier0")
+
+[node name="SouthPier3" type="StaticBody3D" parent="."]
+position = Vector3(-3.83, 1.33, -19.42)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthPier3"]
+shape = SubResource("SouthPier0")
+
+[node name="SouthTickets" type="StaticBody3D" parent="."]
+position = Vector3(-4.47, 1.31, -16.386)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="SouthTickets"]
+shape = SubResource("SouthTickets")
+
+[node name="NorthCap" type="StaticBody3D" parent="."]
+position = Vector3(6, 1.32, 0)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthCap"]
+shape = SubResource("SouthCap")
+
+[node name="NorthPier0" type="StaticBody3D" parent="."]
+position = Vector3(3.83, 1.33, -1.661)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthPier0"]
+shape = SubResource("SouthPier0")
+
+[node name="NorthPier1" type="StaticBody3D" parent="."]
+position = Vector3(3.83, 1.33, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthPier1"]
+shape = SubResource("SouthPier0")
+
+[node name="NorthPier2" type="StaticBody3D" parent="."]
+position = Vector3(3.83, 1.33, -12.67)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthPier2"]
+shape = SubResource("SouthPier0")
+
+[node name="NorthPier3" type="StaticBody3D" parent="."]
+position = Vector3(3.83, 1.33, -19.42)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthPier3"]
+shape = SubResource("SouthPier0")
+
+[node name="NorthTickets" type="StaticBody3D" parent="."]
+position = Vector3(4.47, 1.31, -16.386)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="NorthTickets"]
+shape = SubResource("SouthTickets")
+
+[node name="Gate0" type="StaticBody3D" parent="."]
+position = Vector3(-2.32, 0.48, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="Gate0"]
+shape = SubResource("Gate0")
+
+[node name="Gate1" type="StaticBody3D" parent="."]
+position = Vector3(-0.775, 0.48, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="Gate1"]
+shape = SubResource("Gate0")
+
+[node name="Gate2" type="StaticBody3D" parent="."]
+position = Vector3(0.775, 0.48, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="Gate2"]
+shape = SubResource("Gate0")
+
+[node name="Gate3" type="StaticBody3D" parent="."]
+position = Vector3(2.32, 0.48, -8.54)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="Gate3"]
+shape = SubResource("Gate0")
+
+[node name="StreetDoors" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.32, -21.78)
+collision_layer = 4
+
+[node name="Solid" type="CollisionShape3D" parent="StreetDoors"]
+shape = SubResource("StreetDoors")
+
+[node name="Lamp0" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.984, -1.85)
+light_color = Color(1, 0.908, 0.734, 1)
+light_energy = 1.69
+omni_range = 6.17
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Lamp1" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.984, -6)
+light_color = Color(0.568, 0.846, 0.933, 1)
+light_energy = 1.69
+omni_range = 6.17
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Lamp2" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.984, -10)
+light_color = Color(1, 0.908, 0.734, 1)
+light_energy = 1.69
+omni_range = 6.17
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.984, -14.5)
+light_color = Color(0.568, 0.846, 0.933, 1)
+light_energy = 1.69
+omni_range = 6.17
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Lamp4" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.984, -19.58)
+light_color = Color(1, 0.908, 0.734, 1)
+light_energy = 1.69
+omni_range = 6.17
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Park" type="Label3D" parent="."]
+position = Vector3(0, 2.521, -21.801)
+text = "Речной парк"
+font_size = 56
+pixel_size = 0.0042
+outline_size = 0
+modulate = Color(1, 0.942, 0.793, 1)
+
+[node name="Exit" type="Label3D" parent="."]
+position = Vector3(0, 2.423, -0.896)
+text = "↑   Выход"
+font_size = 56
+pixel_size = 0.0042
+outline_size = 0
+modulate = Color(1, 0.942, 0.793, 1)

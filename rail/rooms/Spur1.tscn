@@ -1,2046 +1,461 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://rail/rooms/motion.gd" id="spur_e0"]
-[ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="spur_e1"]
-[ext_resource type="Texture2D" path="res://art/iron.png" id="spur_e2"]
-[ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="spur_e3"]
-[ext_resource type="Texture2D" path="res://surfaces/rusty_painted_metal.jpg" id="spur_e4"]
-[ext_resource type="Texture2D" path="res://art/boards.png" id="spur_e5"]
-[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="spur_e6"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Semaphore.glb" id="spur_e7"]
-[ext_resource type="PackedScene" path="res://rail/rooms/RelayCase.glb" id="spur_e8"]
-[ext_resource type="PackedScene" path="res://models/Telephone.glb" id="spur_e9"]
-[ext_resource type="AudioStreamOggVorbis" path="res://ambience/Cavern.ogg" id="spur_e10"]
-[ext_resource type="PackedScene" path="res://rail/Track100.tscn" id="track"]
-[ext_resource type="PackedScene" path="res://rail/Tunnel20.tscn" id="lining"]
-[ext_resource type="PackedScene" path="res://rail/TunnelLamp.tscn" id="lamp"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Chamber.tscn" id="chamber"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0BackWall.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade1.res" id="mesh1"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Panel12.res" id="mesh2"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam18.res" id="mesh3"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam19.res" id="mesh4"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade21.res" id="mesh5"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam43.res" id="mesh6"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam44.res" id="mesh7"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade45.res" id="mesh8"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Panel47.res" id="mesh9"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade56.res" id="mesh10"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam61.res" id="mesh11"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade62.res" id="mesh12"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade65.res" id="mesh13"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade68.res" id="mesh14"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam70.res" id="mesh15"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam71.res" id="mesh16"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade72.res" id="mesh17"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Panel74.res" id="mesh18"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade80.res" id="mesh19"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade83.res" id="mesh20"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam85.res" id="mesh21"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam86.res" id="mesh22"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade87.res" id="mesh23"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Panel89.res" id="mesh24"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade95.res" id="mesh25"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Beam98.res" id="mesh26"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade99.res" id="mesh27"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Shade106.res" id="mesh28"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Fitting108.res" id="mesh29"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Shade130.res" id="mesh30"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly0.res" id="mesh31"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly1.res" id="mesh32"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly5.res" id="mesh33"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly6.res" id="mesh34"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly7.res" id="mesh35"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly8.res" id="mesh36"]
-[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur1Assembly9.res" id="mesh37"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Access.tscn" id="access"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/AspectSelector.glb" id="AspectSelector"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/PatchBay.glb" id="PatchBay"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Semaphore.glb" id="Semaphore"]
+[ext_resource type="PackedScene" path="res://rail/rooms/RelayCase.glb" id="RelayCase"]
+[ext_resource type="PackedScene" path="res://rail/rooms/SignalShopDrive.glb" id="SignalShopDrive"]
+[ext_resource type="PackedScene" path="res://rail/rooms/SignalShopRoom.glb" id="SignalShopRoom"]
+[ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
+[ext_resource type="AudioStreamOggVorbis" path="res://ambience/Pendulum.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://rail/rooms/SignalRelays.glb" id="SignalRelays"]
+[ext_resource type="Shader" path="res://rail/rooms/interlock.gdshader" id="effect"]
+[ext_resource type="PackedScene" path="res://rail/rooms/SignalLens.glb" id="lens"]
+[ext_resource type="Shader" path="res://rail/rooms/lens.gdshader" id="glass"]
 
-[sub_resource type="StandardMaterial3D" id="s6"]
-albedo_color = Color(0.5098,0.498,0.5373,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e1")
-uv1_triplanar = true
-uv1_scale = Vector3(0.15, 0.15, 0.15)
+[sub_resource type="ShaderMaterial" id="LensGlass"]
+shader = ExtResource("glass")
 
-[sub_resource type="BoxShape3D" id="spur_s2"]
-size = Vector3(48.65, 5.183, 0.147)
+[sub_resource type="ShaderMaterial" id="SignalRelaysEffect"]
+shader = ExtResource("effect")
 
-[sub_resource type="StandardMaterial3D" id="spur_s3"]
-albedo_color = Color(0.1255,0.149,0.2,1)
-roughness = 0.77
+[sub_resource type="BoxShape3D" id="Guard1"]
+size = Vector3(3.21302, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="spur_s5"]
-albedo_color = Color(0.2392,0.3137,0.349,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e2")
-uv1_triplanar = true
-uv1_scale = Vector3(1.4, 1.4, 1.4)
+[sub_resource type="BoxShape3D" id="Guard2"]
+size = Vector3(2.003, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="spur_s13"]
-albedo_color = Color(0.5882,0.5686,0.5412,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e3")
-uv1_triplanar = true
-uv1_scale = Vector3(0.34, 0.34, 0.34)
+[sub_resource type="BoxShape3D" id="Guard3"]
+size = Vector3(3.063, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="spur_s20"]
-albedo_color = Color(0.7216,0.7725,0.6745,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e1")
-uv1_triplanar = true
-uv1_scale = Vector3(0.15, 0.15, 0.15)
+[sub_resource type="BoxShape3D" id="Guard4"]
+size = Vector3(3.093, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="spur_s22"]
-size = Vector3(0.21, 3.49, 5.5)
+[sub_resource type="BoxShape3D" id="Guard5"]
+size = Vector3(9.063, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="spur_s23"]
-albedo_color = Color(0.3373,0.6118,0.5725,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e2")
-uv1_triplanar = true
-uv1_scale = Vector3(1.4, 1.4, 1.4)
+[sub_resource type="BoxShape3D" id="Guard6"]
+size = Vector3(12.293, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="spur_s36"]
-size = Vector3(0.167, 2.72, 0.35)
+[sub_resource type="BoxShape3D" id="Guard7"]
+size = Vector3(13.063, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="spur_s38"]
-albedo_color = Color(0.4039,0.4,0.451,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e4")
-uv1_triplanar = true
-uv1_scale = Vector3(0.26, 0.26, 0.26)
+[sub_resource type="BoxShape3D" id="Guard8"]
+size = Vector3(4.603, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="spur_s46"]
-size = Vector3(0.25, 6.16, 10.22)
+[sub_resource type="BoxShape3D" id="Guard9"]
+size = Vector3(2.21302, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="spur_s63"]
-size = Vector3(4.737, 4.86, 0.283)
+[sub_resource type="BoxShape3D" id="PatchBayGuard"]
+size = Vector3(2.92, 2.18, 0.723)
 
-[sub_resource type="BoxShape3D" id="spur_s66"]
-size = Vector3(0.639, 4.86, 0.293)
+[sub_resource type="BoxShape3D" id="Guard11"]
+size = Vector3(1.916, 1.74, 1.05)
 
-[sub_resource type="BoxShape3D" id="spur_s69"]
-size = Vector3(5.49, 4.86, 0.293)
+[sub_resource type="BoxShape3D" id="Guard12"]
+size = Vector3(1.916, 1.74, 1.05)
 
-[sub_resource type="BoxShape3D" id="spur_s73"]
-size = Vector3(0.21, 3.49, 8)
+[sub_resource type="BoxShape3D" id="Guard13"]
+size = Vector3(1.916, 1.74, 1.05)
 
-[sub_resource type="BoxShape3D" id="spur_s81"]
-size = Vector3(4.083, 6.2, 0.302)
+[sub_resource type="BoxShape3D" id="Guard14"]
+size = Vector3(6.42, 1.74, 0.82)
 
-[sub_resource type="BoxShape3D" id="spur_s84"]
-size = Vector3(5.49, 6.2, 0.302)
+[node name="Section" instance=ExtResource("access")]
 
-[sub_resource type="BoxShape3D" id="spur_s88"]
-size = Vector3(0.25, 7.5, 14.22)
-
-[sub_resource type="BoxShape3D" id="spur_s100"]
-size = Vector3(19.361, 7.218, 0.29)
-
-[sub_resource type="StandardMaterial3D" id="spur_s102"]
-albedo_color = Color(0.702,0.4078,0.2235,1)
-roughness = 0.77
-albedo_texture = ExtResource("spur_e5")
-uv1_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
-
-[sub_resource type="BoxShape3D" id="spur_s104"]
-size = Vector3(2.11, 1.02, 0.96)
-
-[sub_resource type="ShaderMaterial" id="spur_s105"]
-shader = ExtResource("spur_e6")
-
-[sub_resource type="StandardMaterial3D" id="spur_s107"]
-albedo_color = Color(0.3843,1.0,0.7255,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="spur_s109"]
-albedo_color = Color(1.0,0.7373,0.2078,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="spur_s111"]
-albedo_color = Color(1.0,0.2392,0.1098,1)
-roughness = 0.77
-shading_mode = 0
-
-[sub_resource type="BoxShape3D" id="spur_s119"]
-size = Vector3(1.28, 2.53, 0.763)
-
-[sub_resource type="BoxShape3D" id="spur_s122"]
-size = Vector3(0.864, 0.58, 0.915)
-
-[sub_resource type="BoxShape3D" id="spur_s124"]
-size = Vector3(14.894, 1.26, 0.152)
-
-[sub_resource type="BoxShape3D" id="spur_s129"]
-size = Vector3(3.63, 1.02, 0.96)
-
-[sub_resource type="StandardMaterial3D" id="Paint"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
-
-[sub_resource type="StandardMaterial3D" id="Lit"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
-shading_mode = 0
-
-[node name="Section" type="Node3D"]
-
-[node name="Track" parent="." instance=ExtResource("track")]
-
-[node name="Bay0" parent="." instance=ExtResource("lining")]
-position = Vector3(-40, 0, 0)
-material_override = SubResource("s6")
-
-[node name="Lamp" parent="Bay0" instance=ExtResource("lamp")]
-position = Vector3(0, 1.88, -2.31)
-light_color = Color(0.7137,0.8902,0.9882,1)
-
-[node name="Bay1" parent="." instance=ExtResource("lining")]
-position = Vector3(-20, 0, 0)
-material_override = SubResource("s6")
-
-[node name="Lamp" parent="Bay1" instance=ExtResource("lamp")]
-position = Vector3(0, 1.88, 2.31)
-rotation = Vector3(0, 3.14159265, 0)
-light_color = Color(0.7137,0.8902,0.9882,1)
-
-[node name="Bay3" parent="." instance=ExtResource("lining")]
-position = Vector3(20, 0, 0)
-material_override = SubResource("s6")
-
-[node name="Lamp" parent="Bay3" instance=ExtResource("lamp")]
-position = Vector3(0, 1.88, 2.31)
-rotation = Vector3(0, 3.14159265, 0)
-light_color = Color(0.7137,0.8902,0.9882,1)
-
-[node name="Bay4" parent="." instance=ExtResource("lining")]
-position = Vector3(40, 0, 0)
-material_override = SubResource("s6")
-
-[node name="Lamp" parent="Bay4" instance=ExtResource("lamp")]
-position = Vector3(0, 1.88, -2.31)
-light_color = Color(0.7137,0.8902,0.9882,1)
-
-[node name="Chamber" parent="." instance=ExtResource("chamber")]
-
-[node name="BackWall" type="MeshInstance3D" parent="."]
-position = Vector3(0, 2, 3)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s6")
-
-[node name="Machineroom" type="Node3D" parent="."]
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 position = Vector3(0, -1.08, 0)
-script = ExtResource("spur_e0")
+script = ExtResource("operator")
+instrument = NodePath("SignalRelays/SignalRelays")
+panel_button = NodePath("AspectSelector/AspectSelector")
+angular_speed = Vector3(0, 0, -1.0472)
+stroke = Vector3(0, 0, 0)
 
-[node name="Unit2" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.675, 3.08, -3)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s6")
-
-[node name="Unit3" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-25.675, 2.495, -2.671)
+[node name="Guard1" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(1.355, 1.25, -4.425)
+rotation = Vector3(0, 1.56762, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit3"]
-shape = SubResource("spur_s2")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard1"]
+shape = SubResource("Guard1")
 
-[node name="Unit8" type="Label3D" parent="Machineroom"]
-position = Vector3(-3.644, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "БЛОК 2   →"
-
-[node name="Unit11" type="Label3D" parent="Machineroom"]
-position = Vector3(-15.428, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "БЛОК 2   →"
-
-[node name="Unit14" type="Label3D" parent="Machineroom"]
-position = Vector3(-28.424, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "БЛОК 2   →"
-
-[node name="Unit17" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.675, 3.08, -3)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s6")
-
-[node name="Unit18" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(25.675, 2.495, -2.671)
+[node name="Guard2" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(2.33, 1.25, -6)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit18"]
-shape = SubResource("spur_s2")
-
-[node name="Unit23" type="Label3D" parent="Machineroom"]
-position = Vector3(3.644, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "←   БЛОК 2"
-
-[node name="Unit26" type="Label3D" parent="Machineroom"]
-position = Vector3(15.428, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "←   БЛОК 2"
-
-[node name="Unit29" type="Label3D" parent="Machineroom"]
-position = Vector3(28.424, 1.933, -2.465)
-pixel_size = 0.0037
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "←   БЛОК 2"
-
-[node name="Unit34" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 4.776, -3)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s6")
-
-[node name="Unit37" type="Label3D" parent="Machineroom"]
-position = Vector3(0, 3.197, -2.498)
-pixel_size = 0.00423
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "МАСТЕРСКАЯ СВЕТОФОРОВ"
-
-[node name="Unit40" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(0, 2.85, -1.62)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.125
-omni_range = 5.823
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit41" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, -0.1, -5.75)
-mesh = ExtResource("mesh3")
-material_override = SubResource("spur_s13")
-
-[node name="Unit42" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 3.54, -5.75)
-mesh = ExtResource("mesh4")
-material_override = SubResource("spur_s5")
-
-[node name="Unit43" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-1.453, 1.74, -5.75)
-mesh = ExtResource("mesh5")
-material_override = SubResource("spur_s20")
-
-[node name="Unit44" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-1.453, 1.74, -5.75)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit44"]
-shape = SubResource("spur_s22")
-
-[node name="Unit53" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(1.453, 1.74, -5.75)
-mesh = ExtResource("mesh5")
-material_override = SubResource("spur_s20")
-
-[node name="Unit54" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(1.453, 1.74, -5.75)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit54"]
-shape = SubResource("spur_s22")
-
-[node name="Unit67" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(0, 2.76, -5.75)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit69" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-1.317, 1.36, -8.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit69"]
-shape = SubResource("spur_s36")
-
-[node name="Unit80" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(1.317, 1.36, -8.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit80"]
-shape = SubResource("spur_s36")
-
-[node name="Unit93" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-1.317, 1.36, -3)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit93"]
-shape = SubResource("spur_s36")
-
-[node name="Unit104" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(1.317, 1.36, -3)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit104"]
-shape = SubResource("spur_s36")
-
-[node name="Unit117" type="Label3D" parent="Machineroom"]
-position = Vector3(0, 2.98, -8.698)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.004
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "К ПУТЯМ"
-
-[node name="Unit118" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, -0.116, -13.5)
-mesh = ExtResource("mesh6")
-material_override = SubResource("spur_s13")
-
-[node name="Unit119" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 5.02, -13.5)
-mesh = ExtResource("mesh7")
-material_override = SubResource("spur_s3")
-
-[node name="Unit120" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-6.116, 1.92, -13.5)
-mesh = ExtResource("mesh8")
-material_override = SubResource("spur_s20")
-
-[node name="Unit121" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-6.116, 1.92, -13.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit121"]
-shape = SubResource("spur_s46")
-
-[node name="Unit123" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.986, 0.6, -13.5)
-mesh = ExtResource("mesh9")
-material_override = SubResource("spur_s23")
-
-[node name="Unit138" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.924, 2.43, -17.35)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit140" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.924, 2.43, -13.5)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit142" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.924, 2.43, -9.65)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit148" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-2.904, 4.046, -15.9)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit153" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-2.904, 4.046, -11.1)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit159" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(6.116, 1.92, -13.5)
-mesh = ExtResource("mesh8")
-material_override = SubResource("spur_s20")
-
-[node name="Unit160" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(6.116, 1.92, -13.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit160"]
-shape = SubResource("spur_s46")
-
-[node name="Unit162" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.986, 0.6, -13.5)
-mesh = ExtResource("mesh9")
-material_override = SubResource("spur_s23")
-
-[node name="Unit177" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.924, 2.43, -17.35)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit179" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.924, 2.43, -13.5)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit181" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.924, 2.43, -9.65)
-mesh = ExtResource("mesh10")
-material_override = SubResource("spur_s5")
-
-[node name="Unit187" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(2.904, 4.046, -15.9)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit192" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(2.904, 4.046, -11.1)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit198" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 4.664, -17.35)
-mesh = ExtResource("mesh11")
-material_override = SubResource("spur_s5")
-
-[node name="Unit199" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 4.664, -13.5)
-mesh = ExtResource("mesh11")
-material_override = SubResource("spur_s5")
-
-[node name="Unit200" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 4.664, -9.65)
-mesh = ExtResource("mesh11")
-material_override = SubResource("spur_s5")
-
-[node name="Unit201" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.7235, 2.43, -8.5)
-mesh = ExtResource("mesh12")
-material_override = SubResource("spur_s20")
-
-[node name="Unit202" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.7235, 2.43, -8.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit202"]
-shape = SubResource("spur_s63")
-
-[node name="Unit205" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.7235, 2.43, -8.5)
-mesh = ExtResource("mesh12")
-material_override = SubResource("spur_s20")
-
-[node name="Unit206" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.7235, 2.43, -8.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit206"]
-shape = SubResource("spur_s63")
-
-[node name="Unit208" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.7745, 2.43, -18.5)
-mesh = ExtResource("mesh13")
-material_override = SubResource("spur_s20")
-
-[node name="Unit209" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-5.7745, 2.43, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit209"]
-shape = SubResource("spur_s66")
-
-[node name="Unit212" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.43, -18.5)
-mesh = ExtResource("mesh14")
-material_override = SubResource("spur_s20")
-
-[node name="Unit213" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0, 2.43, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit213"]
-shape = SubResource("spur_s69")
-
-[node name="Unit216" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.7745, 2.43, -18.5)
-mesh = ExtResource("mesh13")
-material_override = SubResource("spur_s20")
-
-[node name="Unit217" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(5.7745, 2.43, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit217"]
-shape = SubResource("spur_s66")
-
-[node name="Unit219" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-4.1, -0.1, -22.5)
-mesh = ExtResource("mesh15")
-material_override = SubResource("spur_s13")
-
-[node name="Unit220" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-4.1, 3.54, -22.5)
-mesh = ExtResource("mesh16")
-material_override = SubResource("spur_s5")
-
-[node name="Unit221" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.553, 1.74, -22.5)
-mesh = ExtResource("mesh17")
-material_override = SubResource("spur_s20")
-
-[node name="Unit222" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-5.553, 1.74, -22.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit222"]
-shape = SubResource("spur_s73")
-
-[node name="Unit224" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.435, 0.65, -22.5)
-mesh = ExtResource("mesh18")
-material_override = SubResource("spur_s23")
-
-[node name="Unit231" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-2.647, 1.74, -22.5)
-mesh = ExtResource("mesh17")
-material_override = SubResource("spur_s20")
-
-[node name="Unit232" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-2.647, 1.74, -22.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit232"]
-shape = SubResource("spur_s73")
-
-[node name="Unit234" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-2.765, 0.65, -22.5)
-mesh = ExtResource("mesh18")
-material_override = SubResource("spur_s23")
-
-[node name="Unit245" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-4.1, 2.76, -22.5)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit247" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-5.417, 1.36, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit247"]
-shape = SubResource("spur_s36")
-
-[node name="Unit258" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-2.783, 1.36, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit258"]
-shape = SubResource("spur_s36")
-
-[node name="Unit271" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-5.417, 1.36, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit271"]
-shape = SubResource("spur_s36")
-
-[node name="Unit282" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-2.783, 1.36, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit282"]
-shape = SubResource("spur_s36")
-
-[node name="Unit295" type="Label3D" parent="Machineroom"]
-position = Vector3(-4.1, 2.98, -26.698)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.004
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "К ПУТЯМ"
-
-[node name="Unit297" type="Label3D" parent="Machineroom"]
-position = Vector3(-4.1, 2.98, -18.302)
-pixel_size = 0.004
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "Стенд испытаний"
-
-[node name="Unit299" type="Label3D" parent="Machineroom"]
-position = Vector3(-2.84, 1.97, -8.746)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.0049
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "←    ПУТИ"
-
-[node name="Unit301" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(4.1, -0.1, -22.5)
-mesh = ExtResource("mesh15")
-material_override = SubResource("spur_s13")
-
-[node name="Unit302" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(4.1, 3.54, -22.5)
-mesh = ExtResource("mesh16")
-material_override = SubResource("spur_s5")
-
-[node name="Unit303" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(2.647, 1.74, -22.5)
-mesh = ExtResource("mesh17")
-material_override = SubResource("spur_s20")
-
-[node name="Unit304" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(2.647, 1.74, -22.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit304"]
-shape = SubResource("spur_s73")
-
-[node name="Unit306" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(2.765, 0.65, -22.5)
-mesh = ExtResource("mesh18")
-material_override = SubResource("spur_s23")
-
-[node name="Unit313" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.553, 1.74, -22.5)
-mesh = ExtResource("mesh17")
-material_override = SubResource("spur_s20")
-
-[node name="Unit314" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(5.553, 1.74, -22.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit314"]
-shape = SubResource("spur_s73")
-
-[node name="Unit316" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.435, 0.65, -22.5)
-mesh = ExtResource("mesh18")
-material_override = SubResource("spur_s23")
-
-[node name="Unit327" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(4.1, 2.76, -22.5)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit329" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(2.783, 1.36, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit329"]
-shape = SubResource("spur_s36")
-
-[node name="Unit340" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(5.417, 1.36, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit340"]
-shape = SubResource("spur_s36")
-
-[node name="Unit353" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(2.783, 1.36, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit353"]
-shape = SubResource("spur_s36")
-
-[node name="Unit364" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(5.417, 1.36, -18.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit364"]
-shape = SubResource("spur_s36")
-
-[node name="Unit377" type="Label3D" parent="Machineroom"]
-position = Vector3(4.1, 2.98, -26.698)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.004
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "К ПУТЯМ"
-
-[node name="Unit379" type="Label3D" parent="Machineroom"]
-position = Vector3(4.1, 2.98, -18.302)
-pixel_size = 0.004
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "Стенд испытаний"
-
-[node name="Unit381" type="Label3D" parent="Machineroom"]
-position = Vector3(2.84, 1.97, -8.746)
-rotation = Vector3(0, 3.14159, 0)
-pixel_size = 0.0049
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "ПУТИ    →"
-
-[node name="Unit383" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-7.4965, 3.1, -26.5)
-mesh = ExtResource("mesh19")
-material_override = SubResource("spur_s20")
-
-[node name="Unit384" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-7.4965, 3.1, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit384"]
-shape = SubResource("spur_s81")
-
-[node name="Unit387" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 3.1, -26.5)
-mesh = ExtResource("mesh20")
-material_override = SubResource("spur_s20")
-
-[node name="Unit388" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0, 3.1, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit388"]
-shape = SubResource("spur_s84")
-
-[node name="Unit391" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(7.4965, 3.1, -26.5)
-mesh = ExtResource("mesh19")
-material_override = SubResource("spur_s20")
-
-[node name="Unit392" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(7.4965, 3.1, -26.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit392"]
-shape = SubResource("spur_s81")
-
-[node name="Unit394" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, -0.116, -33.5)
-mesh = ExtResource("mesh21")
-material_override = SubResource("spur_s13")
-
-[node name="Unit395" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 6.36, -33.5)
-mesh = ExtResource("mesh22")
-material_override = SubResource("spur_s3")
-
-[node name="Unit396" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.616, 2.59, -33.5)
-mesh = ExtResource("mesh23")
-material_override = SubResource("spur_s20")
-
-[node name="Unit397" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-9.616, 2.59, -33.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit397"]
-shape = SubResource("spur_s88")
-
-[node name="Unit399" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.486, 0.6, -33.5)
-mesh = ExtResource("mesh24")
-material_override = SubResource("spur_s23")
-
-[node name="Unit414" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.424, 3.1, -39.35)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit416" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.424, 3.1, -33.5)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit418" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.424, 3.1, -27.65)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit424" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-4.598, 5.386, -36.86)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit429" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-4.598, 5.386, -30.14)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit437" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.616, 2.59, -33.5)
-mesh = ExtResource("mesh23")
-material_override = SubResource("spur_s20")
-
-[node name="Unit438" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(9.616, 2.59, -33.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit438"]
-shape = SubResource("spur_s88")
-
-[node name="Unit440" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.486, 0.6, -33.5)
-mesh = ExtResource("mesh24")
-material_override = SubResource("spur_s23")
-
-[node name="Unit455" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.424, 3.1, -39.35)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit457" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.424, 3.1, -33.5)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit459" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.424, 3.1, -27.65)
-mesh = ExtResource("mesh25")
-material_override = SubResource("spur_s5")
-
-[node name="Unit465" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(4.598, 5.386, -36.86)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit470" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(4.598, 5.386, -30.14)
-light_color = Color(0.7098,0.902,0.8549,1)
-light_energy = 2.52
-omni_range = 7.92
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit478" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 6.004, -39.35)
-mesh = ExtResource("mesh26")
-material_override = SubResource("spur_s5")
-
-[node name="Unit479" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 6.004, -33.5)
-mesh = ExtResource("mesh26")
-material_override = SubResource("spur_s5")
-
-[node name="Unit480" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 6.004, -27.65)
-mesh = ExtResource("mesh26")
-material_override = SubResource("spur_s5")
-
-[node name="Unit481" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.592, -40.5)
-mesh = ExtResource("mesh27")
-material_override = SubResource("spur_s20")
-
-[node name="Unit482" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0, 2.592, -40.5)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit482"]
-shape = SubResource("spur_s100")
-
-[node name="Unit487" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.8, 0.511, -12.56)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit487"]
-shape = SubResource("spur_s104")
-
-[node name="Unit489" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.8, 0.023, -12.56)
-mesh = ExtResource("mesh28")
-material_override = SubResource("spur_s105")
-
-[node name="Unit490" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(-3.8, 0.951, -12.58)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens491" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.8, 1.546, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 0.0
-material_override = SubResource("spur_s107")
-
-[node name="Lens492" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.8, 2.16, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 0.0
-material_override = SubResource("spur_s109")
-
-[node name="Lens493" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.8, 2.774, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 0.0
-material_override = SubResource("spur_s111")
-
-[node name="Unit494" type="Label3D" parent="Machineroom"]
-position = Vector3(-3.8, 1.086, -12.502)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 31"
-
-[node name="Unit495" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-3.8, 2.38, -11.77)
-light_color = Color(0.9647,0.8118,0.6118,1)
-light_energy = 0.84
-omni_range = 3.18
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit503" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0, 0.511, -12.56)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit503"]
-shape = SubResource("spur_s104")
-
-[node name="Unit505" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 0.023, -12.56)
-mesh = ExtResource("mesh28")
-material_override = SubResource("spur_s105")
-
-[node name="Unit506" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(0, 0.951, -12.58)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens507" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 1.546, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 1.873
-material_override = SubResource("spur_s107")
-
-[node name="Lens508" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.16, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 1.873
-material_override = SubResource("spur_s109")
-
-[node name="Lens509" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.774, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 1.873
-material_override = SubResource("spur_s111")
-
-[node name="Unit510" type="Label3D" parent="Machineroom"]
-position = Vector3(0, 1.086, -12.502)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 32"
-
-[node name="Unit511" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(0, 2.38, -11.77)
-light_color = Color(0.9647,0.8118,0.6118,1)
-light_energy = 0.84
-omni_range = 3.18
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit519" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.8, 0.511, -12.56)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit519"]
-shape = SubResource("spur_s104")
-
-[node name="Unit521" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.8, 0.023, -12.56)
-mesh = ExtResource("mesh28")
-material_override = SubResource("spur_s105")
-
-[node name="Unit522" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(3.8, 0.951, -12.58)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens523" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.8, 1.546, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 3.746
-material_override = SubResource("spur_s107")
-
-[node name="Lens524" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.8, 2.16, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 3.746
-material_override = SubResource("spur_s109")
-
-[node name="Lens525" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.8, 2.774, -12.261)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 3.746
-material_override = SubResource("spur_s111")
-
-[node name="Unit526" type="Label3D" parent="Machineroom"]
-position = Vector3(3.8, 1.086, -12.502)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 33"
-
-[node name="Unit527" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(3.8, 2.38, -11.77)
-light_color = Color(0.9647,0.8118,0.6118,1)
-light_energy = 0.84
-omni_range = 3.18
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Unit532" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-1.9665, 0, -17.421)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit533" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-1.9665, 1.27, -17.693)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit533"]
-shape = SubResource("spur_s119")
-
-[node name="Unit535" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-0.6555, 0, -17.421)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit536" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-0.6555, 1.27, -17.693)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit536"]
-shape = SubResource("spur_s119")
-
-[node name="Unit538" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(0.6555, 0, -17.421)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit539" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0.6555, 1.27, -17.693)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit539"]
-shape = SubResource("spur_s119")
-
-[node name="Unit541" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(1.9665, 0, -17.421)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit542" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(1.9665, 1.27, -17.693)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit542"]
-shape = SubResource("spur_s119")
-
-[node name="Unit545" type="Label3D" parent="Machineroom"]
-position = Vector3(0, 3.11, -18.211)
-pixel_size = 0.0052
-font_size = 48
-outline_size = 1
-modulate = Color(1.0,0.9451,0.7765,1)
-text = "ПРОВЕРКА  •  СТЕНД № 2"
-
-[node name="Unit546" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -29)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit547" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -29)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard2"]
+shape = SubResource("Guard2")
+
+[node name="Guard3" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(3.3, 1.25, -7.5)
 rotation = Vector3(0, 1.5708, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit547"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard3"]
+shape = SubResource("Guard3")
 
-[node name="Unit549" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -30.55)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit550" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -30.55)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Guard4" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(4.815, 1.25, -9)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit550"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard4"]
+shape = SubResource("Guard4")
 
-[node name="Unit552" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -32.1)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit553" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -32.1)
+[node name="Guard5" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(6.33, 1.25, -13.5)
 rotation = Vector3(0, 1.5708, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit553"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard5"]
+shape = SubResource("Guard5")
 
-[node name="Unit555" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -33.65)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit556" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -33.65)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Guard6" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0.215, 1.25, -18)
+rotation = Vector3(0, -3.14159, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit556"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard6"]
+shape = SubResource("Guard6")
 
-[node name="Unit558" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -35.2)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit559" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -35.2)
-rotation = Vector3(0, 1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit559"]
-shape = SubResource("spur_s119")
-
-[node name="Unit561" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -36.75)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit562" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -36.75)
-rotation = Vector3(0, 1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit562"]
-shape = SubResource("spur_s119")
-
-[node name="Unit564" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-7.931, 0, -38.3)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit565" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-8.203, 1.27, -38.3)
-rotation = Vector3(0, 1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit565"]
-shape = SubResource("spur_s119")
-
-[node name="Unit567" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -29)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit568" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -29)
+[node name="Guard7" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-5.9, 1.25, -11.5)
 rotation = Vector3(0, -1.5708, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit568"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard7"]
+shape = SubResource("Guard7")
 
-[node name="Unit570" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -30.55)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit571" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -30.55)
-rotation = Vector3(0, -1.5708, 0)
+[node name="Guard8" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-3.63, 1.25, -5)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit571"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard8"]
+shape = SubResource("Guard8")
 
-[node name="Unit573" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -32.1)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit574" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -32.1)
-rotation = Vector3(0, -1.5708, 0)
+[node name="Guard9" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-1.355, 1.25, -3.925)
+rotation = Vector3(0, -1.56615, 0)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit574"]
-shape = SubResource("spur_s119")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
+shape = SubResource("Guard9")
 
-[node name="Unit576" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -33.65)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
+[node name="AspectSelector" parent="Apparatus" instance=ExtResource("AspectSelector")]
+position = Vector3(-2.175, 1.041, -13.598)
 
-[node name="Unit577" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -33.65)
-rotation = Vector3(0, -1.5708, 0)
+[node name="PatchBay" parent="Apparatus" instance=ExtResource("PatchBay")]
+position = Vector3(2.96, 0, -12.177)
+
+[node name="PatchBayGuard" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(2.96, 1.09, -12.177)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit577"]
-shape = SubResource("spur_s119")
-
-[node name="Unit579" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -35.2)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit580" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -35.2)
-rotation = Vector3(0, -1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit580"]
-shape = SubResource("spur_s119")
-
-[node name="Unit582" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -36.75)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit583" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -36.75)
-rotation = Vector3(0, -1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit583"]
-shape = SubResource("spur_s119")
-
-[node name="Unit585" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(7.931, 0, -38.3)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Unit586" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(8.203, 1.27, -38.3)
-rotation = Vector3(0, -1.5708, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit586"]
-shape = SubResource("spur_s119")
-
-[node name="Unit589" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-6.88, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit589"]
-shape = SubResource("spur_s122")
-
-[node name="Unit592" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(-6.88, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens593" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-6.88, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 0.0
-material_override = SubResource("spur_s107")
-
-[node name="Lens594" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-6.88, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 0.0
-material_override = SubResource("spur_s109")
-
-[node name="Lens595" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-6.88, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 0.0
-material_override = SubResource("spur_s111")
-
-[node name="Unit596" type="Label3D" parent="Machineroom"]
-position = Vector3(-6.88, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 41"
-
-[node name="Unit598" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-5.16, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit598"]
-shape = SubResource("spur_s122")
-
-[node name="Unit601" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(-5.16, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens602" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.16, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 0.751
-material_override = SubResource("spur_s107")
-
-[node name="Lens603" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.16, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 0.751
-material_override = SubResource("spur_s109")
-
-[node name="Lens604" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-5.16, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 0.751
-material_override = SubResource("spur_s111")
-
-[node name="Unit605" type="Label3D" parent="Machineroom"]
-position = Vector3(-5.16, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 42"
-
-[node name="Unit607" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.44, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit607"]
-shape = SubResource("spur_s122")
-
-[node name="Unit610" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(-3.44, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens611" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.44, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 1.502
-material_override = SubResource("spur_s107")
-
-[node name="Lens612" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.44, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 1.502
-material_override = SubResource("spur_s109")
-
-[node name="Lens613" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.44, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 1.502
-material_override = SubResource("spur_s111")
-
-[node name="Unit614" type="Label3D" parent="Machineroom"]
-position = Vector3(-3.44, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 43"
-
-[node name="Unit616" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-1.72, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit616"]
-shape = SubResource("spur_s122")
-
-[node name="Unit619" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(-1.72, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens620" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-1.72, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 2.253
-material_override = SubResource("spur_s107")
-
-[node name="Lens621" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-1.72, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 2.253
-material_override = SubResource("spur_s109")
-
-[node name="Lens622" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-1.72, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 2.253
-material_override = SubResource("spur_s111")
-
-[node name="Unit623" type="Label3D" parent="Machineroom"]
-position = Vector3(-1.72, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 44"
-
-[node name="Unit625" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(0, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit625"]
-shape = SubResource("spur_s122")
-
-[node name="Unit628" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(0, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens629" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 3.004
-material_override = SubResource("spur_s107")
-
-[node name="Lens630" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 3.004
-material_override = SubResource("spur_s109")
-
-[node name="Lens631" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 3.004
-material_override = SubResource("spur_s111")
-
-[node name="Unit632" type="Label3D" parent="Machineroom"]
-position = Vector3(0, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 45"
-
-[node name="Unit634" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(1.72, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit634"]
-shape = SubResource("spur_s122")
-
-[node name="Unit637" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(1.72, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens638" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(1.72, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 3.755
-material_override = SubResource("spur_s107")
-
-[node name="Lens639" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(1.72, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 3.755
-material_override = SubResource("spur_s109")
-
-[node name="Lens640" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(1.72, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 3.755
-material_override = SubResource("spur_s111")
-
-[node name="Unit641" type="Label3D" parent="Machineroom"]
-position = Vector3(1.72, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 46"
-
-[node name="Unit643" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.44, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit643"]
-shape = SubResource("spur_s122")
-
-[node name="Unit646" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(3.44, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens647" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.44, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 4.506
-material_override = SubResource("spur_s107")
-
-[node name="Lens648" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.44, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 4.506
-material_override = SubResource("spur_s109")
-
-[node name="Lens649" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.44, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 4.506
-material_override = SubResource("spur_s111")
-
-[node name="Unit650" type="Label3D" parent="Machineroom"]
-position = Vector3(3.44, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 47"
-
-[node name="Unit652" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(5.16, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit652"]
-shape = SubResource("spur_s122")
-
-[node name="Unit655" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(5.16, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens656" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.16, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 5.257
-material_override = SubResource("spur_s107")
-
-[node name="Lens657" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.16, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 5.257
-material_override = SubResource("spur_s109")
-
-[node name="Lens658" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(5.16, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 5.257
-material_override = SubResource("spur_s111")
-
-[node name="Unit659" type="Label3D" parent="Machineroom"]
-position = Vector3(5.16, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 48"
-
-[node name="Unit661" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(6.88, 0.296, -39.424)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit661"]
-shape = SubResource("spur_s122")
-
-[node name="Unit664" instance=ExtResource("spur_e7") parent="Machineroom"]
-position = Vector3(6.88, 1.748, -39.493)
-scale = Vector3(1, 1, 1)
-
-[node name="Lens665" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(6.88, 2.343, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 0
-metadata/delay = 6.008
-material_override = SubResource("spur_s107")
-
-[node name="Lens666" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(6.88, 2.957, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 1
-metadata/delay = 6.008
-material_override = SubResource("spur_s109")
-
-[node name="Lens667" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(6.88, 3.571, -39.174)
-rotation = Vector3(1.5708, 0, 0)
-mesh = ExtResource("mesh29")
-metadata/aspect = 2
-metadata/delay = 6.008
-material_override = SubResource("spur_s111")
-
-[node name="Unit668" type="Label3D" parent="Machineroom"]
-position = Vector3(6.88, 1.883, -39.415)
-pixel_size = 0.0027
-font_size = 48
-outline_size = 1
-modulate = Color(0.098,0.1569,0.1922,1)
-text = "С 49"
-
-[node name="Fence668" type="Node3D" parent="Machineroom"]
-position = Vector3(0, 0, -38.02)
-
-[node name="Unit670" type="StaticBody3D" parent="Machineroom/Fence668"]
-position = Vector3(0, 0.63, 0)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Fence668/Unit670"]
-shape = SubResource("spur_s124")
-
-[node name="Unit688" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(-4.2, 3.724, -38.81)
-light_color = Color(0.3333,1.0,0.6549,1)
-light_energy = 2.2
-omni_range = 6
-omni_attenuation = 0.65
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/PatchBayGuard"]
+shape = SubResource("PatchBayGuard")
+
+[node name="Pilot" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.175, 1.066, -13.483)
+light_color = Color(0.411765, 1, 0.74902, 1)
+light_energy = 0.31
+omni_range = 0.91
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Unit692" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.511, -29.044)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit692"]
-shape = SubResource("spur_s129")
-
-[node name="Unit694" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.023, -29.044)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
-
-[node name="Unit695" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-3.32, 0.963, -29.084)
-scale = Vector3(0.488, 0.488, 0.488)
-
-[node name="Unit696" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-4.51, 1.282, -29.123)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit697" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-2.13, 1.282, -29.123)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit701" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.511, -32.584)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit701"]
-shape = SubResource("spur_s129")
-
-[node name="Unit703" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.023, -32.584)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
-
-[node name="Unit704" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-3.32, 0.963, -32.624)
-scale = Vector3(0.488, 0.488, 0.488)
-
-[node name="Unit705" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-4.51, 1.282, -32.663)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit706" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-2.13, 1.282, -32.663)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit710" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.511, -36.124)
-collision_layer = 2
-
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit710"]
-shape = SubResource("spur_s129")
-
-[node name="Unit712" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-3.32, 0.023, -36.124)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
-
-[node name="Unit713" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(-3.32, 0.963, -36.164)
-scale = Vector3(0.488, 0.488, 0.488)
-
-[node name="Unit714" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-4.51, 1.282, -36.203)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit715" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(-2.13, 1.282, -36.203)
-scale = Vector3(0.489, 0.489, 0.489)
-
-[node name="Unit716" type="OmniLight3D" parent="Machineroom"]
-position = Vector3(4.2, 3.724, -38.81)
-light_color = Color(1.0,0.3961,0.2588,1)
-light_energy = 2.2
-omni_range = 6
-omni_attenuation = 0.65
+[node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 3.42, -12.77)
+light_color = Color(1, 0.941176, 0.776471, 1)
+light_energy = 2.4
+omni_range = 6.65
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Unit720" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.32, 0.511, -29.044)
+[node name="Light3" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 2.4, -4.27)
+light_color = Color(0.698039, 0.894118, 1, 1)
+light_energy = 0.41
+omni_range = 4.2
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light4" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.13, 3.21, -10.42)
+light_color = Color(0.698039, 0.894118, 1, 1)
+light_energy = 0.44
+omni_range = 5.75
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light5" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.46, 3.67, -15.828)
+light_color = Color(0.698039, 0.894118, 1, 1)
+light_energy = 0.53
+omni_range = 5.95
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Semaphore0" parent="Apparatus" instance=ExtResource("Semaphore")]
+position = Vector3(-2.18, 0.19, -14.22)
+scale = Vector3(1.27, 1.27, 1.27)
+
+[node name="Guard11" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-2.18, 0.87, -14.22)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit720"]
-shape = SubResource("spur_s129")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
+shape = SubResource("Guard11")
 
-[node name="Unit722" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.32, 0.023, -29.044)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
+[node name="Aspect0" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.18, 2.50521, -13.59)
+light_color = Color(1, 0.254902, 0.160784, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 0
 
-[node name="Unit723" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(3.32, 0.963, -29.084)
-scale = Vector3(0.488, 0.488, 0.488)
+[node name="Lens" parent="Apparatus/Aspect0" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
 
-[node name="Unit724" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(2.13, 1.282, -29.123)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="SignalLens" parent="Apparatus/Aspect0/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.044, 0.012)
 
-[node name="Unit725" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(4.51, 1.282, -29.123)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="Aspect1" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.18, 1.72543, -13.59)
+light_color = Color(1, 0.741176, 0.211765, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 1
 
-[node name="Unit729" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.32, 0.511, -32.584)
+[node name="Lens" parent="Apparatus/Aspect1" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect1/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.62, 0.016)
+
+[node name="Aspect2" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-2.18, 0.94565, -13.59)
+light_color = Color(0.352941, 1, 0.670588, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 2
+
+[node name="Lens" parent="Apparatus/Aspect2" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect2/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(0.038, 1, 0.281)
+
+[node name="Semaphore1" parent="Apparatus" instance=ExtResource("Semaphore")]
+position = Vector3(0, 0.43, -15.1)
+scale = Vector3(1.27, 1.27, 1.27)
+
+[node name="Guard12" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0.87, -15.1)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit729"]
-shape = SubResource("spur_s129")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard12"]
+shape = SubResource("Guard12")
 
-[node name="Unit731" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.32, 0.023, -32.584)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
+[node name="Aspect3" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0.0, 2.74521, -14.47)
+light_color = Color(1, 0.254902, 0.160784, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 1
 
-[node name="Unit732" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(3.32, 0.963, -32.624)
-scale = Vector3(0.488, 0.488, 0.488)
+[node name="Lens" parent="Apparatus/Aspect3" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
 
-[node name="Unit733" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(2.13, 1.282, -32.663)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="SignalLens" parent="Apparatus/Aspect3/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.044, 0.012)
 
-[node name="Unit734" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(4.51, 1.282, -32.663)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="Aspect4" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0.0, 1.96543, -14.47)
+light_color = Color(1, 0.741176, 0.211765, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 2
 
-[node name="Unit738" type="StaticBody3D" parent="Machineroom"]
-position = Vector3(3.32, 0.511, -36.124)
+[node name="Lens" parent="Apparatus/Aspect4" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect4/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.62, 0.016)
+
+[node name="Aspect5" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0.0, 1.18565, -14.47)
+light_color = Color(0.352941, 1, 0.670588, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 0
+
+[node name="Lens" parent="Apparatus/Aspect5" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect5/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(0.038, 1, 0.281)
+
+[node name="Semaphore2" parent="Apparatus" instance=ExtResource("Semaphore")]
+position = Vector3(2.18, 0.67, -15.98)
+scale = Vector3(1.27, 1.27, 1.27)
+
+[node name="Guard13" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(2.18, 0.87, -15.98)
 collision_layer = 2
 
-[node name="Solid" type="CollisionShape3D" parent="Machineroom/Unit738"]
-shape = SubResource("spur_s129")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
+shape = SubResource("Guard13")
 
-[node name="Unit740" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(3.32, 0.023, -36.124)
-mesh = ExtResource("mesh30")
-material_override = SubResource("spur_s105")
+[node name="Aspect6" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.18, 2.98521, -15.35)
+light_color = Color(1, 0.254902, 0.160784, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 2
 
-[node name="Unit741" instance=ExtResource("spur_e8") parent="Machineroom"]
-position = Vector3(3.32, 0.963, -36.164)
-scale = Vector3(0.488, 0.488, 0.488)
+[node name="Lens" parent="Apparatus/Aspect6" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
 
-[node name="Unit742" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(2.13, 1.282, -36.203)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="SignalLens" parent="Apparatus/Aspect6/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.044, 0.012)
 
-[node name="Unit743" instance=ExtResource("spur_e9") parent="Machineroom"]
-position = Vector3(4.51, 1.282, -36.203)
-scale = Vector3(0.489, 0.489, 0.489)
+[node name="Aspect7" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.18, 2.20543, -15.35)
+light_color = Color(1, 0.741176, 0.211765, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 0
 
-[node name="Machinery" type="AudioStreamPlayer3D" parent="Machineroom"]
-position = Vector3(0, 2.047, -15.828)
-stream = ExtResource("spur_e10")
-unit_size = 6.0
+[node name="Lens" parent="Apparatus/Aspect7" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect7/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(1, 0.62, 0.016)
+
+[node name="Aspect8" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.18, 1.42565, -15.35)
+light_color = Color(0.352941, 1, 0.670588, 1)
+light_energy = 2.96
+omni_range = 2.5
+omni_attenuation = 0.79
+distance_fade_enabled = true
+distance_fade_begin = 36
+distance_fade_length = 14
+metadata/index = 1
+
+[node name="Lens" parent="Apparatus/Aspect8" instance=ExtResource("lens")]
+position = Vector3(0, 0, -0.248)
+
+[node name="SignalLens" parent="Apparatus/Aspect8/Lens" index="0"]
+cast_shadow = 0
+material_override = SubResource("LensGlass")
+instance_shader_parameters/tint = Vector3(0.038, 1, 0.281)
+
+[node name="RelayCase0" parent="Apparatus" instance=ExtResource("RelayCase")]
+position = Vector3(-4.2, 0, -16.98)
+
+[node name="RelayCase1" parent="Apparatus" instance=ExtResource("RelayCase")]
+position = Vector3(-2.57, 0, -16.98)
+
+[node name="RelayCase2" parent="Apparatus" instance=ExtResource("RelayCase")]
+position = Vector3(-0.94, 0, -16.98)
+
+[node name="RelayCase3" parent="Apparatus" instance=ExtResource("RelayCase")]
+position = Vector3(0.69, 0, -16.98)
+
+[node name="Guard14" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-1.72, 0.87, -16.97)
+collision_layer = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard14"]
+shape = SubResource("Guard14")
+
+[node name="Moving" parent="Apparatus" instance=ExtResource("SignalShopDrive")]
+position = Vector3(3.61, 2.48, -17.37)
+
+[node name="SignalRelays" parent="Apparatus" instance=ExtResource("SignalRelays")]
+position = Vector3(0, 0, -15.1)
+
+[node name="SignalRelays" parent="Apparatus/SignalRelays" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SignalRelaysEffect")
+
+[node name="Architecture" parent="Apparatus" instance=ExtResource("SignalShopRoom")]
+position = Vector3(0, 0, 0)
+
+[node name="Machinery" type="AudioStreamPlayer3D" parent="Apparatus"]
+position = Vector3(0, 1.42, -14.23)
+stream = ExtResource("noise")
+unit_size = 5.0
 volume_db = -12.0
 max_db = -12.0
-max_distance = 31.0
-pitch_scale = 1.157
+max_distance = 23.0
 
-[node name="Assembly0" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 1.736, -3.543)
-mesh = ExtResource("mesh31")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("spur_s5")
-surface_material_override/2 = SubResource("Lit")
-surface_material_override/3 = SubResource("spur_s13")
-surface_material_override/4 = SubResource("spur_s23")
-surface_material_override/5 = SubResource("spur_s38")
-
-[node name="Assembly1" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-15.428, 1.819, -2.525)
-mesh = ExtResource("mesh32")
-surface_material_override/0 = SubResource("spur_s5")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Assembly2" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-28.424, 1.819, -2.525)
-mesh = ExtResource("mesh32")
-surface_material_override/0 = SubResource("spur_s5")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Assembly3" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(15.428, 1.819, -2.525)
-mesh = ExtResource("mesh32")
-surface_material_override/0 = SubResource("spur_s5")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Assembly4" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(28.424, 1.819, -2.525)
-mesh = ExtResource("mesh32")
-surface_material_override/0 = SubResource("spur_s5")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Assembly5" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0.021, 2.177, -15.143)
-mesh = ExtResource("mesh33")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("spur_s5")
-surface_material_override/2 = SubResource("spur_s38")
-surface_material_override/3 = SubResource("Lit")
-surface_material_override/4 = SubResource("spur_s20")
-surface_material_override/5 = SubResource("spur_s102")
-
-[node name="Assembly6" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(0, 2.011, -30.977)
-mesh = ExtResource("mesh34")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("spur_s5")
-surface_material_override/2 = SubResource("spur_s38")
-surface_material_override/3 = SubResource("Lit")
-surface_material_override/4 = SubResource("spur_s20")
-surface_material_override/5 = SubResource("spur_s102")
-
-[node name="Assembly7" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(-9.025, 3.334, -33.5)
-mesh = ExtResource("mesh35")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("spur_s38")
-surface_material_override/2 = SubResource("spur_s5")
-
-[node name="Assembly8" type="MeshInstance3D" parent="Machineroom"]
-position = Vector3(9.025, 3.334, -33.5)
-mesh = ExtResource("mesh36")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("spur_s38")
-surface_material_override/2 = SubResource("spur_s5")
-
-[node name="Assembly9" type="MeshInstance3D" parent="Machineroom/Fence668"]
-position = Vector3(0, 0.528, 0)
-mesh = ExtResource("mesh37")
-surface_material_override/0 = SubResource("Paint")
+[editable path="Apparatus/Aspect0/Lens"]
+[editable path="Apparatus/Aspect1/Lens"]
+[editable path="Apparatus/Aspect2/Lens"]
+[editable path="Apparatus/Aspect3/Lens"]
+[editable path="Apparatus/Aspect4/Lens"]
+[editable path="Apparatus/Aspect5/Lens"]
+[editable path="Apparatus/Aspect6/Lens"]
+[editable path="Apparatus/Aspect7/Lens"]
+[editable path="Apparatus/Aspect8/Lens"]
+[editable path="Apparatus/SignalRelays"]

@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stations/service/stairs.gd" id="stairs"]
+[ext_resource type="PackedScene" path="res://stations/service/CoreSteps.glb" id="CoreSteps"]
+
+[sub_resource type="BoxShape3D" id="Left"]
+size = Vector3(0.18, 7.72, 13)
+
+[sub_resource type="BoxShape3D" id="LeftJamb"]
+size = Vector3(0.55, 2.56, 0.14)
+
+[node name="CoreSteps" type="Node3D" groups=["service_stairs"]]
+script = ExtResource("stairs")
+landings = PackedVector2Array(1.5, 0, 5.7, 2.38, 7.5, 2.38, 11.7, 4.76, 13, 4.76)
+
+[node name="Stairwell" parent="." instance=ExtResource("CoreSteps")]
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-1.097, 3.61, -6.5)
+
+[node name="Solid" type="CollisionShape3D" parent="Left"]
+shape = SubResource("Left")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(1.097, 3.61, -6.5)
+
+[node name="Solid" type="CollisionShape3D" parent="Right"]
+shape = SubResource("Left")
+
+[node name="LeftJamb" type="StaticBody3D" parent="."]
+position = Vector3(-0.845, 5.95, -13)
+
+[node name="Solid" type="CollisionShape3D" parent="LeftJamb"]
+shape = SubResource("LeftJamb")
+
+[node name="RightJamb" type="StaticBody3D" parent="."]
+position = Vector3(0.845, 5.95, -13)
+
+[node name="Solid" type="CollisionShape3D" parent="RightJamb"]
+shape = SubResource("LeftJamb")
+
+[node name="Fluorescent0" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.18, -0.75)
+light_color = Color(0.813, 1, 0.861, 1)
+light_energy = 0.68
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Fluorescent1" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.37, -3.6)
+light_color = Color(0.813, 1, 0.861, 1)
+light_energy = 1.08
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Fluorescent3" type="OmniLight3D" parent="."]
+position = Vector3(0, 5.75, -9.6)
+light_color = Color(0.813, 1, 0.861, 1)
+light_energy = 1.08
+omni_range = 4.66
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0

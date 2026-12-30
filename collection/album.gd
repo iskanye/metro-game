@@ -89,6 +89,12 @@ func interact() -> void:
 	var item := nearby_exhibit()
 	if item:
 		item.activate()
+		return
+	if walker.riding or walker.seated:
+		return
+	for machine in get_tree().get_nodes_in_group("machines"):
+		if machine.operate(walker.eyes):
+			return
 
 
 func nearby_exhibit() -> Node:
@@ -98,12 +104,15 @@ func nearby_exhibit() -> Node:
 	var point: Vector3 = badges[badge_index].global_position
 	var eyes := walker.eyes
 	var offset := point - eyes.global_position
-	if offset.length_squared() > 7.84 or offset.z <= 0.0:
+	if offset.length_squared() > 7.84:
 		return null
 	if offset.length_squared() > 0.61 and -eyes.global_basis.z.dot(offset.normalized()) < 0.45:
 		return null
 	for item in exhibits:
-		if item.global_position.distance_squared_to(point) < 4.0:
+		if (
+			item.global_position.distance_squared_to(point) < 4.0
+			and item.global_basis.z.dot(offset) < 0
+		):
 			return item
 	return null
 

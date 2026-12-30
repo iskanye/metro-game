@@ -1,1823 +1,430 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://surfaces/plastered_wall_02.jpg" id="e0"]
-[ext_resource type="Texture2D" path="res://surfaces/concrete_tiles_02.jpg" id="e1"]
-[ext_resource type="Texture2D" path="res://art/boards.png" id="e2"]
-[ext_resource type="PackedScene" path="res://models/Telephone.glb" id="e3"]
-[ext_resource type="PackedScene" path="res://models/Clock.glb" id="e4"]
-[ext_resource type="PackedScene" path="res://stations/service/Lockers.glb" id="e5"]
-[ext_resource type="Shader" path="res://shaders/contact.gdshader" id="e6"]
-[ext_resource type="PackedScene" path="res://stations/Bench.tscn" id="e7"]
-[ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="e8"]
-[ext_resource type="PackedScene" path="res://stations/service/Files.glb" id="e9"]
-[ext_resource type="PackedScene" path="res://stations/service/Scope.glb" id="e10"]
-[ext_resource type="PackedScene" path="res://stations/service/Fan.glb" id="e11"]
-[ext_resource type="PackedScene" path="res://stations/details/Lastochka.glb" id="e12"]
-[ext_resource type="PackedScene" path="res://stations/service/Valves.glb" id="e13"]
-[ext_resource type="PackedScene" path="res://stations/details/Switchboard.glb" id="e14"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingFacade6.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingFacade7.res" id="mesh1"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam25.res" id="mesh2"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam27.res" id="mesh3"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade28.res" id="mesh4"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel31.res" id="mesh5"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam35.res" id="mesh6"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam51.res" id="mesh7"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam52.res" id="mesh8"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade53.res" id="mesh9"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel55.res" id="mesh10"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam58.res" id="mesh11"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade59.res" id="mesh12"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel61.res" id="mesh13"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam64.res" id="mesh14"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade65.res" id="mesh15"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel67.res" id="mesh16"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam70.res" id="mesh17"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade71.res" id="mesh18"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel73.res" id="mesh19"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam76.res" id="mesh20"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel80.res" id="mesh21"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel94.res" id="mesh22"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel100.res" id="mesh23"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade115.res" id="mesh24"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel117.res" id="mesh25"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam120.res" id="mesh26"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel109.res" id="mesh27"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade121.res" id="mesh28"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingPanel123.res" id="mesh29"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingBeam126.res" id="mesh30"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingShade136.res" id="mesh31"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingShade138.res" id="mesh32"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingShade141.res" id="mesh33"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingShade143.res" id="mesh34"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingShade145.res" id="mesh35"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingShade153.res" id="mesh36"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingShade155.res" id="mesh37"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingShade164.res" id="mesh38"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom0.res" id="mesh39"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom1.res" id="mesh40"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom2.res" id="mesh41"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom1.res" id="mesh42"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom2.res" id="mesh43"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom4.res" id="mesh44"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom7.res" id="mesh45"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom8.res" id="mesh46"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom10.res" id="mesh47"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom11.res" id="mesh48"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom12.res" id="mesh49"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom13.res" id="mesh50"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom14.res" id="mesh51"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom15.res" id="mesh52"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom32.res" id="mesh53"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom32.res" id="mesh54"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingRoom36.res" id="mesh55"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/PoolWingRoom37.res" id="mesh56"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom40.res" id="mesh57"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom41.res" id="mesh58"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/RiverWingRoom42.res" id="mesh59"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/Plotter.glb" id="Plotter"]
+[ext_resource type="PackedScene" path="res://stations/service/QuayApproach.glb" id="QuayApproach"]
+[ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
+[ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
+[ext_resource type="PackedScene" path="res://rail/rooms/controls/SweepTrim.glb" id="SweepTrim"]
+[ext_resource type="PackedScene" path="res://models/Clock.glb" id="Clock"]
+[ext_resource type="PackedScene" path="res://stations/service/RadarDrive.glb" id="RadarDrive"]
+[ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="Desk"]
+[ext_resource type="PackedScene" path="res://stations/service/Scope.glb" id="Scope"]
+[ext_resource type="PackedScene" path="res://stations/service/RadarRoom.glb" id="RadarRoom"]
+[ext_resource type="Script" path="res://rail/rooms/motion.gd" id="operator"]
+[ext_resource type="AudioStreamOggVorbis" path="res://ambience/Boulevard.ogg" id="noise"]
+[ext_resource type="PackedScene" path="res://stations/service/SweepGlass.glb" id="SweepGlass"]
+[ext_resource type="Shader" path="res://stations/service/radar_trace.gdshader" id="effect"]
 
-[sub_resource type="BoxShape3D" id="s0"]
-size = Vector3(0.4, 3.2, 23.65)
+[sub_resource type="BoxShape3D" id="Plotter1"]
+size = Vector3(1.125, 1.075, 0.85)
 
-[sub_resource type="BoxShape3D" id="s1"]
-size = Vector3(0.4, 3.2, 6.25)
+[sub_resource type="BoxShape3D" id="Plotter2"]
+size = Vector3(1.005, 1.075, 0.838)
 
-[sub_resource type="StandardMaterial3D" id="s5"]
-albedo_color = Color(0.3686,0.4745,0.4353,1)
-roughness = 0.77
-albedo_texture = ExtResource("e0")
-uv1_triplanar = true
-uv1_scale = Vector3(0.15, 0.15, 0.15)
+[sub_resource type="BoxShape3D" id="Plotter3"]
+size = Vector3(1.023, 1.075, 0.905)
 
-[sub_resource type="StandardMaterial3D" id="s27"]
-albedo_color = Color(0.7373,0.7137,0.6314,1)
-roughness = 0.77
-albedo_texture = ExtResource("e1")
-uv1_triplanar = true
-uv1_scale = Vector3(0.27, 0.27, 0.27)
-uv1_world_triplanar = true
+[sub_resource type="ShaderMaterial" id="SweepGlassEffect"]
+shader = ExtResource("effect")
 
-[sub_resource type="StandardMaterial3D" id="s30"]
-albedo_color = Color(0.8745,0.8745,0.7569,1)
-roughness = 0.77
-albedo_texture = ExtResource("e0")
-uv1_triplanar = true
-uv1_scale = Vector3(0.15, 0.15, 0.15)
+[sub_resource type="BoxShape3D" id="Guard1"]
+size = Vector3(2.163, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s33"]
-size = Vector3(7.846, 3.95, 0.196)
+[sub_resource type="BoxShape3D" id="Guard2"]
+size = Vector3(1.768, 2.52, 0.146)
 
-[sub_resource type="StandardMaterial3D" id="s34"]
-albedo_color = Color(0.2706,0.3804,0.3647,1)
-roughness = 0.77
-albedo_texture = ExtResource("e2")
-uv1_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
+[sub_resource type="BoxShape3D" id="Guard3"]
+size = Vector3(6.52671, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s57"]
-size = Vector3(28, 3.95, 0.196)
+[sub_resource type="BoxShape3D" id="Guard4"]
+size = Vector3(6.08725, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s63"]
-size = Vector3(0.196, 3.95, 21)
+[sub_resource type="BoxShape3D" id="Guard5"]
+size = Vector3(2.47132, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s69"]
-size = Vector3(0.196, 3.95, 13)
+[sub_resource type="BoxShape3D" id="Guard6"]
+size = Vector3(6.863, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s75"]
-size = Vector3(0.196, 3.95, 5)
+[sub_resource type="BoxShape3D" id="Guard7"]
+size = Vector3(2.47132, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s84"]
-size = Vector3(2.75, 3.95, 0.196)
+[sub_resource type="BoxShape3D" id="Guard8"]
+size = Vector3(6.08725, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s98"]
-size = Vector3(0.196, 3.95, 3.05)
+[sub_resource type="BoxShape3D" id="Guard9"]
+size = Vector3(6.52671, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s104"]
-size = Vector3(0.196, 3.95, 2.45)
+[sub_resource type="BoxShape3D" id="Guard10"]
+size = Vector3(1.768, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s110"]
-size = Vector3(0.196, 3.95, 5.25)
+[sub_resource type="BoxShape3D" id="Guard11"]
+size = Vector3(2.163, 2.52, 0.146)
 
-[sub_resource type="BoxShape3D" id="s116"]
-size = Vector3(3.75, 3.95, 0.196)
+[sub_resource type="BoxShape3D" id="Guard13"]
+size = Vector3(0.48, 1.03, 2.05)
 
-[sub_resource type="BoxShape3D" id="s122"]
-size = Vector3(5.74, 3.95, 0.196)
+[sub_resource type="BoxShape3D" id="Guard14"]
+size = Vector3(0.48, 1.03, 2.05)
 
-[sub_resource type="ShaderMaterial" id="s135"]
-shader = ExtResource("e6")
+[sub_resource type="BoxShape3D" id="Guard15"]
+size = Vector3(3.34, 1.74, 3.36)
 
-[sub_resource type="BoxShape3D" id="s137"]
-size = Vector3(1.88, 2.16, 0.635)
+[sub_resource type="BoxShape3D" id="Guard16"]
+size = Vector3(2.42, 1.74, 1.37)
 
-[sub_resource type="BoxShape3D" id="s139"]
-size = Vector3(2.66, 1.08, 1.03)
+[sub_resource type="BoxShape3D" id="Guard17"]
+size = Vector3(2.42, 1.74, 1.37)
 
-[sub_resource type="BoxShape3D" id="s142"]
-size = Vector3(2.08, 2.29, 0.61)
+[sub_resource type="BoxShape3D" id="Handrail"]
+size = Vector3(14.61, 2.4, 0.07)
 
-[sub_resource type="BoxShape3D" id="s146"]
-size = Vector3(2.71, 2.69, 1.06)
+[sub_resource type="BoxShape3D" id="Stop"]
+size = Vector3(0.083, 2.4, 1.32)
 
-[sub_resource type="StandardMaterial3D" id="s147"]
-albedo_color = Color(0.702,0.4078,0.2235,1)
-roughness = 0.77
-albedo_texture = ExtResource("e2")
-uv1_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
+[sub_resource type="BoxShape3D" id="Outer"]
+size = Vector3(12.9, 2.4, 0.27)
 
-[sub_resource type="BoxShape3D" id="s149"]
-size = Vector3(3.534, 0.93, 1.392)
+[sub_resource type="BoxShape3D" id="Inner"]
+size = Vector3(1.09, 2.4, 0.27)
 
-[sub_resource type="StandardMaterial3D" id="s150"]
-albedo_color = Color(0.7059,0.6,0.4118,1)
-roughness = 0.77
-albedo_texture = ExtResource("e2")
-uv1_triplanar = true
-uv1_scale = Vector3(0.6, 0.6, 0.6)
+[sub_resource type="BoxShape3D" id="Leaf"]
+size = Vector3(0.126, 2.4, 1.31)
 
-[sub_resource type="BoxShape3D" id="s156"]
-size = Vector3(2.75, 3.07, 0.95)
+[sub_resource type="BoxShape3D" id="DeckPort"]
+size = Vector3(0.15, 2.4, 1.5)
 
-[sub_resource type="BoxShape3D" id="s161"]
-size = Vector3(4.083, 0.93, 1.073)
-
-[sub_resource type="StandardMaterial3D" id="Paint"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
-
-[sub_resource type="StandardMaterial3D" id="Lit"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
-shading_mode = 0
+[sub_resource type="BoxShape3D" id="DeckStarboard"]
+size = Vector3(0.15, 2.4, 1.5)
 
 [node name="RiverWing" type="Node3D"]
 
-[node name="EastEdge" type="StaticBody3D" parent="."]
-position = Vector3(59.78, 1.6, 13.275)
+[node name="Catwalk" parent="." instance=ExtResource("Catwalk")]
+scale = Vector3(-1, 1, 1)
 
-[node name="Solid" type="CollisionShape3D" parent="EastEdge"]
-shape = SubResource("s0")
+[node name="MaintenanceDoor" parent="." instance=ExtResource("MaintenanceDoor")]
 
-[node name="WindowEdge" type="StaticBody3D" parent="."]
-position = Vector3(59.78, 1.6, 31.025)
+[node name="QuayApproach" parent="." instance=ExtResource("QuayApproach")]
+scale = Vector3(-1, 1, 1)
 
-[node name="Solid" type="CollisionShape3D" parent="WindowEdge"]
-shape = SubResource("s1")
+[node name="Handrail" type="StaticBody3D" parent="."]
+position = Vector3(5.64, 1.2, 1.278)
 
-[node name="Part10" type="MeshInstance3D" parent="."]
-position = Vector3(60, 2.75, 21.2)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s5")
+[node name="Solid" type="CollisionShape3D" parent="Handrail"]
+shape = SubResource("Handrail")
 
-[node name="Part11" type="MeshInstance3D" parent="."]
-position = Vector3(60, 2.75, 30.9)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s5")
+[node name="Stop" type="StaticBody3D" parent="."]
+position = Vector3(-1.64, 1.2, 0.665)
 
-[node name="Entrance" type="Node3D" parent="."]
-position = Vector3(59.643, 0, 26.5)
-rotation = Vector3(0, -1.5708, 0)
+[node name="Solid" type="CollisionShape3D" parent="Stop"]
+shape = SubResource("Stop")
 
-[node name="Part34" type="Label3D" parent="Entrance"]
-position = Vector3(0, 3.357, 0.259)
-pixel_size = 0.00582
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.8667,0.5765,1)
-text = "СЛУЖЕБНЫЙ ПРОХОД"
+[node name="Outer" type="StaticBody3D" parent="."]
+position = Vector3(7.08, 1.2, 0)
 
-[node name="Part35" type="Label3D" parent="Entrance"]
-position = Vector3(0, 3.083, 0.259)
-pixel_size = 0.00374
-font_size = 48
-outline_size = 2
-modulate = Color(0.9059,0.8667,0.7765,1)
-text = "ГИДРОПОСТ"
+[node name="Solid" type="CollisionShape3D" parent="Outer"]
+shape = SubResource("Outer")
 
-[node name="Plaque35" type="Node3D" parent="."]
-position = Vector3(60.32, 3.099, 26.5)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Inner" type="StaticBody3D" parent="."]
+position = Vector3(-1.175, 1.2, 0)
 
-[node name="Part40" type="Label3D" parent="Plaque35"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00437
-font_size = 48
-outline_size = 2
-modulate = Color(0.7412,1.0,0.8745,1)
-text = "В ВЕСТИБЮЛЬ"
+[node name="Solid" type="CollisionShape3D" parent="Inner"]
+shape = SubResource("Inner")
 
-[node name="Part41" type="OmniLight3D" parent="."]
-position = Vector3(58.965, 2.78, 26.5)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 1.97
-omni_range = 4.197
-omni_attenuation = 0.65
+[node name="Leaf" type="StaticBody3D" parent="."]
+position = Vector3(-0.563, 1.2, -0.56)
+
+[node name="Solid" type="CollisionShape3D" parent="Leaf"]
+shape = SubResource("Leaf")
+
+[node name="DeckPort" type="StaticBody3D" parent="."]
+position = Vector3(-1.42, 1.2, -0.75)
+
+[node name="Solid" type="CollisionShape3D" parent="DeckPort"]
+shape = SubResource("DeckPort")
+
+[node name="DeckStarboard" type="StaticBody3D" parent="."]
+position = Vector3(1.42, 1.2, -0.75)
+
+[node name="Solid" type="CollisionShape3D" parent="DeckStarboard"]
+shape = SubResource("DeckStarboard")
+
+[node name="Pilot" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.24, 0.71)
+light_color = Color(1, 0.74, 0.47, 1)
+light_energy = 0.67
+omni_range = 2.88
+omni_attenuation = 1.12
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 28
+distance_fade_length = 9
 
-[node name="Plaque41" type="Node3D" parent="."]
-position = Vector3(37.5, 2.904, 15.077)
+[node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
+position = Vector3(0, 0, -1.47)
+script = ExtResource("operator")
+instrument = NodePath("SweepGlass/SweepGlass")
+panel_button = NodePath("SweepTrim/SweepTrim")
+angular_speed = Vector3(0, 2.0944, 0)
+stroke = Vector3(0, 0, 0)
 
-[node name="Part46" type="Label3D" parent="Plaque41"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00413
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Служебные помещения    →"
+[node name="Guard1" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(1.3955, 1.25, -1.05)
+rotation = Vector3(0, 1.57127, 0)
+collision_layer = 1
 
-[node name="Plaque46" type="Node3D" parent="."]
-position = Vector3(37.5, 2.904, 14.923)
-rotation = Vector3(0, 3.14159, 0)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard1"]
+shape = SubResource("Guard1")
 
-[node name="Part51" type="Label3D" parent="Plaque46"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00413
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "←   Служебные помещения"
+[node name="Guard2" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(2.2475, 1.25, -2.1)
+collision_layer = 1
 
-[node name="Part55" type="MeshInstance3D" parent="."]
-position = Vector3(64, -0.105, 26.5)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s27")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard2"]
+shape = SubResource("Guard2")
 
-[node name="Part56" type="MeshInstance3D" parent="."]
-position = Vector3(64, 4, 26.5)
-mesh = ExtResource("mesh3")
-material_override = SubResource("s30")
+[node name="Guard3" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(4.42, 1.25, -5.05)
+rotation = Vector3(0, 1.15006, 0)
+collision_layer = 1
 
-[node name="Part57" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 1.961, 25)
-mesh = ExtResource("mesh4")
-material_override = SubResource("s30")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard3"]
+shape = SubResource("Guard3")
 
-[node name="Part58" type="StaticBody3D" parent="."]
-position = Vector3(64.077, 1.961, 25)
+[node name="Guard4" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(5.47, 1.25, -11)
+rotation = Vector3(0, 1.66055, 0)
+collision_layer = 1
 
-[node name="Solid" type="CollisionShape3D" parent="Part58"]
-shape = SubResource("s33")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard4"]
+shape = SubResource("Guard4")
 
-[node name="Part60" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 0.713, 25)
-mesh = ExtResource("mesh5")
-material_override = SubResource("s34")
+[node name="Guard5" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(4.3, 1.25, -14.8)
+rotation = Vector3(0, 2.41495, 0)
+collision_layer = 1
 
-[node name="Part63" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 3.748, 25)
-mesh = ExtResource("mesh6")
-material_override = SubResource("s34")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard5"]
+shape = SubResource("Guard5")
 
-[node name="Part65" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 1.961, 28)
-mesh = ExtResource("mesh4")
-material_override = SubResource("s30")
+[node name="Guard6" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 1.25, -15.6)
+rotation = Vector3(0, -3.14159, 0)
+collision_layer = 1
 
-[node name="Part66" type="StaticBody3D" parent="."]
-position = Vector3(64.077, 1.961, 28)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard6"]
+shape = SubResource("Guard6")
 
-[node name="Solid" type="CollisionShape3D" parent="Part66"]
-shape = SubResource("s33")
+[node name="Guard7" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-4.3, 1.25, -14.8)
+rotation = Vector3(0, -2.41495, 0)
+collision_layer = 1
 
-[node name="Part68" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 0.713, 28)
-mesh = ExtResource("mesh5")
-material_override = SubResource("s34")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard7"]
+shape = SubResource("Guard7")
 
-[node name="Part71" type="MeshInstance3D" parent="."]
-position = Vector3(64.077, 3.748, 28)
-mesh = ExtResource("mesh6")
-material_override = SubResource("s34")
+[node name="Guard8" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-5.47, 1.25, -11)
+rotation = Vector3(0, -1.66055, 0)
+collision_layer = 1
 
-[node name="Lamp84" type="Node3D" parent="."]
-position = Vector3(62, 3.464, 26.61)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard8"]
+shape = SubResource("Guard8")
 
-[node name="Part92" type="OmniLight3D" parent="."]
-position = Vector3(62, 3.142, 26.61)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 1.38
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="Guard9" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-4.42, 1.25, -5.05)
+rotation = Vector3(0, -1.15006, 0)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard9"]
+shape = SubResource("Guard9")
+
+[node name="Guard10" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-2.2475, 1.25, -2.1)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard10"]
+shape = SubResource("Guard10")
+
+[node name="Guard11" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-1.3955, 1.25, -1.05)
+rotation = Vector3(0, -1.57127, 0)
+collision_layer = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard11"]
+shape = SubResource("Guard11")
+
+[node name="Plotter" parent="Apparatus" instance=ExtResource("Plotter")]
+position = Vector3(0, 0, -8.672)
+
+[node name="PlotterBounds" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0, -8.672)
+collision_layer = 1
+
+[node name="Plotter1" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(-0.013, 0.5375, 0.544)
+rotation = Vector3(0, 0.382, 0)
+shape = SubResource("Plotter1")
+
+[node name="Plotter2" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(0.855, 0.5375, 0.012)
+rotation = Vector3(0, 0.723, 0)
+shape = SubResource("Plotter2")
+
+[node name="Plotter3" type="CollisionShape3D" parent="Apparatus/PlotterBounds"]
+position = Vector3(1.485, 0.5375, -0.737)
+rotation = Vector3(0, 1.005, 0)
+shape = SubResource("Plotter3")
+
+[node name="SweepTrim" parent="Apparatus" instance=ExtResource("SweepTrim")]
+position = Vector3(2.14997, 1.119, -11.58376)
+rotation = Vector3(0, 1.567, 0)
+
+[node name="Pilot" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(2.26497, 1.144, -11.58332)
+light_color = Color(0.411765, 1, 0.74902, 1)
+light_energy = 0.31
+omni_range = 0.91
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Lamp92" type="Node3D" parent="."]
-position = Vector3(66, 3.464, 26.61)
-
-[node name="Part100" type="OmniLight3D" parent="."]
-position = Vector3(66, 3.142, 26.61)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 1.38
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="TaskLight" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 3.32, -10.11)
+light_color = Color(1, 0.941176, 0.776471, 1)
+light_energy = 2.68
+omni_range = 6.65
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Part110" instance=ExtResource("e3") parent="."]
-position = Vector3(62, 1.376, 25.213)
-scale = Vector3(1, 1, 1)
-
-[node name="Part112" instance=ExtResource("e3") parent="."]
-position = Vector3(66, 1.376, 25.213)
-scale = Vector3(1, 1, 1)
-
-[node name="Plaque113" type="Node3D" parent="."]
-position = Vector3(64, 1.824, 25.151)
-
-[node name="Part118" type="Label3D" parent="Plaque113"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.003
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Связь с дежурным"
-
-[node name="Part119" type="MeshInstance3D" parent="."]
-position = Vector3(82, -0.155, 22.5)
-mesh = ExtResource("mesh7")
-material_override = SubResource("s27")
-
-[node name="Part120" type="MeshInstance3D" parent="."]
-position = Vector3(82, 4.026, 22.5)
-mesh = ExtResource("mesh8")
-material_override = SubResource("s30")
-
-[node name="Part121" type="MeshInstance3D" parent="."]
-position = Vector3(82, 1.961, 12)
-mesh = ExtResource("mesh9")
-material_override = SubResource("s30")
-
-[node name="Part122" type="StaticBody3D" parent="."]
-position = Vector3(82, 1.961, 12)
-
-[node name="Solid" type="CollisionShape3D" parent="Part122"]
-shape = SubResource("s57")
-
-[node name="Part124" type="MeshInstance3D" parent="."]
-position = Vector3(82, 0.713, 12)
-mesh = ExtResource("mesh10")
-material_override = SubResource("s34")
-
-[node name="Part127" type="MeshInstance3D" parent="."]
-position = Vector3(82, 3.748, 12)
-mesh = ExtResource("mesh11")
-material_override = SubResource("s34")
-
-[node name="Part128" type="MeshInstance3D" parent="."]
-position = Vector3(96, 1.961, 22.5)
-mesh = ExtResource("mesh12")
-material_override = SubResource("s30")
-
-[node name="Part129" type="StaticBody3D" parent="."]
-position = Vector3(96, 1.961, 22.5)
-
-[node name="Solid" type="CollisionShape3D" parent="Part129"]
-shape = SubResource("s63")
-
-[node name="Part131" type="MeshInstance3D" parent="."]
-position = Vector3(96, 0.713, 22.5)
-mesh = ExtResource("mesh13")
-material_override = SubResource("s34")
-
-[node name="Part134" type="MeshInstance3D" parent="."]
-position = Vector3(96, 3.748, 22.5)
-mesh = ExtResource("mesh14")
-material_override = SubResource("s34")
-
-[node name="Part135" type="MeshInstance3D" parent="."]
-position = Vector3(82, 1.961, 33)
-mesh = ExtResource("mesh9")
-material_override = SubResource("s30")
-
-[node name="Part136" type="StaticBody3D" parent="."]
-position = Vector3(82, 1.961, 33)
-
-[node name="Solid" type="CollisionShape3D" parent="Part136"]
-shape = SubResource("s57")
-
-[node name="Part138" type="MeshInstance3D" parent="."]
-position = Vector3(82, 0.713, 33)
-mesh = ExtResource("mesh10")
-material_override = SubResource("s34")
-
-[node name="Part141" type="MeshInstance3D" parent="."]
-position = Vector3(82, 3.748, 33)
-mesh = ExtResource("mesh11")
-material_override = SubResource("s34")
-
-[node name="Part142" type="MeshInstance3D" parent="."]
-position = Vector3(68, 1.961, 18.5)
-mesh = ExtResource("mesh15")
-material_override = SubResource("s30")
-
-[node name="Part143" type="StaticBody3D" parent="."]
-position = Vector3(68, 1.961, 18.5)
-
-[node name="Solid" type="CollisionShape3D" parent="Part143"]
-shape = SubResource("s69")
-
-[node name="Part145" type="MeshInstance3D" parent="."]
-position = Vector3(68, 0.713, 18.5)
-mesh = ExtResource("mesh16")
-material_override = SubResource("s34")
-
-[node name="Part148" type="MeshInstance3D" parent="."]
-position = Vector3(68, 3.748, 18.5)
-mesh = ExtResource("mesh17")
-material_override = SubResource("s34")
-
-[node name="Part149" type="MeshInstance3D" parent="."]
-position = Vector3(68, 1.961, 30.5)
-mesh = ExtResource("mesh18")
-material_override = SubResource("s30")
-
-[node name="Part150" type="StaticBody3D" parent="."]
-position = Vector3(68, 1.961, 30.5)
-
-[node name="Solid" type="CollisionShape3D" parent="Part150"]
-shape = SubResource("s75")
-
-[node name="Part152" type="MeshInstance3D" parent="."]
-position = Vector3(68, 0.713, 30.5)
-mesh = ExtResource("mesh19")
-material_override = SubResource("s34")
-
-[node name="Part155" type="MeshInstance3D" parent="."]
-position = Vector3(68, 3.748, 30.5)
-mesh = ExtResource("mesh20")
-material_override = SubResource("s34")
-
-[node name="Plaque156" type="Node3D" parent="."]
-position = Vector3(68.157, 2.822, 26.5)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Part161" type="Label3D" parent="Plaque156"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.0043
-font_size = 48
-outline_size = 2
-modulate = Color(0.6431,1.0,0.8314,1)
-text = "К поездам"
-
-[node name="Part162" type="MeshInstance3D" parent="."]
-position = Vector3(69.375, 1.961, 20)
-mesh = ExtResource("mesh21")
-material_override = SubResource("s30")
-
-[node name="Part163" type="StaticBody3D" parent="."]
-position = Vector3(69.375, 1.961, 20)
-
-[node name="Solid" type="CollisionShape3D" parent="Part163"]
-shape = SubResource("s84")
-
-[node name="Part169" type="MeshInstance3D" parent="."]
-position = Vector3(74.625, 1.961, 20)
-mesh = ExtResource("mesh21")
-material_override = SubResource("s30")
-
-[node name="Part170" type="StaticBody3D" parent="."]
-position = Vector3(74.625, 1.961, 20)
-
-[node name="Solid" type="CollisionShape3D" parent="Part170"]
-shape = SubResource("s84")
-
-[node name="Door175" type="Node3D" parent="."]
-position = Vector3(72, 0, 20)
-
-[node name="Plaque186" type="Node3D" parent="."]
-position = Vector3(72, 2.876, 20.143)
-
-[node name="Part191" type="Label3D" parent="Plaque186"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Радиорубка"
-
-[node name="Plaque191" type="Node3D" parent="."]
-position = Vector3(72, 2.876, 19.857)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Part196" type="Label3D" parent="Plaque191"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part197" type="MeshInstance3D" parent="."]
-position = Vector3(76, 1.961, 13.525)
-mesh = ExtResource("mesh22")
-material_override = SubResource("s30")
-
-[node name="Part198" type="StaticBody3D" parent="."]
-position = Vector3(76, 1.961, 13.525)
-
-[node name="Solid" type="CollisionShape3D" parent="Part198"]
-shape = SubResource("s98")
-
-[node name="Part204" type="MeshInstance3D" parent="."]
-position = Vector3(76, 1.961, 18.775)
-mesh = ExtResource("mesh23")
-material_override = SubResource("s30")
-
-[node name="Part205" type="StaticBody3D" parent="."]
-position = Vector3(76, 1.961, 18.775)
-
-[node name="Solid" type="CollisionShape3D" parent="Part205"]
-shape = SubResource("s104")
-
-[node name="Door210" type="Node3D" parent="."]
-position = Vector3(76, 0, 16.3)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Plaque221" type="Node3D" parent="."]
-position = Vector3(75.857, 2.876, 16.3)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Part226" type="Label3D" parent="Plaque221"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Речная связь"
-
-[node name="Plaque226" type="Node3D" parent="."]
-position = Vector3(76.143, 2.876, 16.3)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Part231" type="Label3D" parent="Plaque226"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part232" type="MeshInstance3D" parent="."]
-position = Vector3(76, 1.961, 22.625)
-mesh = ExtResource("mesh24")
-material_override = SubResource("s30")
-
-[node name="Part233" type="StaticBody3D" parent="."]
-position = Vector3(76, 1.961, 22.625)
-
-[node name="Solid" type="CollisionShape3D" parent="Part233"]
-shape = SubResource("s110")
-
-[node name="Part235" type="MeshInstance3D" parent="."]
-position = Vector3(76, 0.713, 22.625)
-mesh = ExtResource("mesh25")
-material_override = SubResource("s34")
-
-[node name="Part238" type="MeshInstance3D" parent="."]
-position = Vector3(76, 3.748, 22.625)
-mesh = ExtResource("mesh26")
-material_override = SubResource("s34")
-
-[node name="Part239" type="MeshInstance3D" parent="."]
-position = Vector3(76, 1.961, 30.375)
-mesh = ExtResource("mesh24")
-material_override = SubResource("s30")
-
-[node name="Part240" type="StaticBody3D" parent="."]
-position = Vector3(76, 1.961, 30.375)
-
-[node name="Solid" type="CollisionShape3D" parent="Part240"]
-shape = SubResource("s110")
-
-[node name="Part242" type="MeshInstance3D" parent="."]
-position = Vector3(76, 0.713, 30.375)
-mesh = ExtResource("mesh25")
-material_override = SubResource("s34")
-
-[node name="Part245" type="MeshInstance3D" parent="."]
-position = Vector3(76, 3.748, 30.375)
-mesh = ExtResource("mesh26")
-material_override = SubResource("s34")
-
-[node name="Door245" type="Node3D" parent="."]
-position = Vector3(76, 0, 26.5)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Plaque256" type="Node3D" parent="."]
-position = Vector3(75.857, 2.876, 26.5)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Part261" type="Label3D" parent="Plaque256"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Дежурная"
-
-[node name="Plaque261" type="Node3D" parent="."]
-position = Vector3(76.143, 2.876, 26.5)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Part266" type="Label3D" parent="Plaque261"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part267" type="MeshInstance3D" parent="."]
-position = Vector3(77.875, 1.961, 20)
-mesh = ExtResource("mesh27")
-material_override = SubResource("s30")
-
-[node name="Part268" type="StaticBody3D" parent="."]
-position = Vector3(77.875, 1.961, 20)
-
-[node name="Solid" type="CollisionShape3D" parent="Part268"]
-shape = SubResource("s116")
-
-[node name="Part274" type="MeshInstance3D" parent="."]
-position = Vector3(84.125, 1.961, 20)
-mesh = ExtResource("mesh27")
-material_override = SubResource("s30")
-
-[node name="Part275" type="StaticBody3D" parent="."]
-position = Vector3(84.125, 1.961, 20)
-
-[node name="Solid" type="CollisionShape3D" parent="Part275"]
-shape = SubResource("s116")
-
-[node name="Door280" type="Node3D" parent="."]
-position = Vector3(81, 0, 20)
-
-[node name="Plaque291" type="Node3D" parent="."]
-position = Vector3(81, 2.876, 20.143)
-
-[node name="Part296" type="Label3D" parent="Plaque291"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Сводки"
-
-[node name="Plaque296" type="Node3D" parent="."]
-position = Vector3(81, 2.876, 19.857)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Part301" type="Label3D" parent="Plaque296"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part302" type="MeshInstance3D" parent="."]
-position = Vector3(86, 1.961, 13.525)
-mesh = ExtResource("mesh22")
-material_override = SubResource("s30")
-
-[node name="Part303" type="StaticBody3D" parent="."]
-position = Vector3(86, 1.961, 13.525)
-
-[node name="Solid" type="CollisionShape3D" parent="Part303"]
-shape = SubResource("s98")
-
-[node name="Part309" type="MeshInstance3D" parent="."]
-position = Vector3(86, 1.961, 18.775)
-mesh = ExtResource("mesh23")
-material_override = SubResource("s30")
-
-[node name="Part310" type="StaticBody3D" parent="."]
-position = Vector3(86, 1.961, 18.775)
-
-[node name="Solid" type="CollisionShape3D" parent="Part310"]
-shape = SubResource("s104")
-
-[node name="Door315" type="Node3D" parent="."]
-position = Vector3(86, 0, 16.3)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Plaque326" type="Node3D" parent="."]
-position = Vector3(85.857, 2.876, 16.3)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Part331" type="Label3D" parent="Plaque326"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Шлюзовая"
-
-[node name="Plaque331" type="Node3D" parent="."]
-position = Vector3(86.143, 2.876, 16.3)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Part336" type="Label3D" parent="Plaque331"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part337" type="MeshInstance3D" parent="."]
-position = Vector3(86, 1.961, 22.625)
-mesh = ExtResource("mesh24")
-material_override = SubResource("s30")
-
-[node name="Part338" type="StaticBody3D" parent="."]
-position = Vector3(86, 1.961, 22.625)
-
-[node name="Solid" type="CollisionShape3D" parent="Part338"]
-shape = SubResource("s110")
-
-[node name="Part340" type="MeshInstance3D" parent="."]
-position = Vector3(86, 0.713, 22.625)
-mesh = ExtResource("mesh25")
-material_override = SubResource("s34")
-
-[node name="Part343" type="MeshInstance3D" parent="."]
-position = Vector3(86, 3.748, 22.625)
-mesh = ExtResource("mesh26")
-material_override = SubResource("s34")
-
-[node name="Part344" type="MeshInstance3D" parent="."]
-position = Vector3(86, 1.961, 30.375)
-mesh = ExtResource("mesh24")
-material_override = SubResource("s30")
-
-[node name="Part345" type="StaticBody3D" parent="."]
-position = Vector3(86, 1.961, 30.375)
-
-[node name="Solid" type="CollisionShape3D" parent="Part345"]
-shape = SubResource("s110")
-
-[node name="Part347" type="MeshInstance3D" parent="."]
-position = Vector3(86, 0.713, 30.375)
-mesh = ExtResource("mesh25")
-material_override = SubResource("s34")
-
-[node name="Part350" type="MeshInstance3D" parent="."]
-position = Vector3(86, 3.748, 30.375)
-mesh = ExtResource("mesh26")
-material_override = SubResource("s34")
-
-[node name="Door350" type="Node3D" parent="."]
-position = Vector3(86, 0, 26.5)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Plaque361" type="Node3D" parent="."]
-position = Vector3(85.857, 2.876, 26.5)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Part366" type="Label3D" parent="Plaque361"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00323
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Шлюзовая"
-
-[node name="Plaque366" type="Node3D" parent="."]
-position = Vector3(86.143, 2.876, 26.5)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Part371" type="Label3D" parent="Plaque366"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.00295
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "К вестибюлю"
-
-[node name="Part372" type="MeshInstance3D" parent="."]
-position = Vector3(88.87, 1.961, 22)
-mesh = ExtResource("mesh28")
-material_override = SubResource("s30")
-
-[node name="Part373" type="StaticBody3D" parent="."]
-position = Vector3(88.87, 1.961, 22)
-
-[node name="Solid" type="CollisionShape3D" parent="Part373"]
-shape = SubResource("s122")
-
-[node name="Part375" type="MeshInstance3D" parent="."]
-position = Vector3(88.87, 0.713, 22)
-mesh = ExtResource("mesh29")
-material_override = SubResource("s34")
-
-[node name="Part378" type="MeshInstance3D" parent="."]
-position = Vector3(88.87, 3.748, 22)
-mesh = ExtResource("mesh30")
-material_override = SubResource("s34")
-
-[node name="Lamp444" type="Node3D" parent="."]
-position = Vector3(72, 3.464, 26.5)
-
-[node name="Part452" type="OmniLight3D" parent="."]
-position = Vector3(72, 3.142, 26.5)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 2.04
-omni_range = 7.36
-omni_attenuation = 0.65
+distance_fade_begin = 36
+distance_fade_length = 14
+
+[node name="Light3" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(0, 2.4, -1.42)
+light_color = Color(1, 0.917647, 0.788235, 1)
+light_energy = 0.83
+omni_range = 4.65
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Lamp452" type="Node3D" parent="."]
-position = Vector3(72, 3.464, 16.34)
-
-[node name="Part460" type="OmniLight3D" parent="."]
-position = Vector3(72, 3.142, 16.34)
-light_color = Color(0.8235,0.9098,0.9216,1)
-light_energy = 2.04
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="Light4" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-1.32, 3.18, -7.76)
+light_color = Color(1, 0.917647, 0.788235, 1)
+light_energy = 0.9
+omni_range = 6.35
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Lamp460" type="Node3D" parent="."]
-position = Vector3(81, 3.464, 16.34)
-
-[node name="Part468" type="OmniLight3D" parent="."]
-position = Vector3(81, 3.142, 16.34)
-light_color = Color(0.8235,0.9098,0.9216,1)
-light_energy = 2.04
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="Light5" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(1.62, 3.16, -13.168)
+light_color = Color(1, 0.917647, 0.788235, 1)
+light_energy = 1.15
+omni_range = 6.38
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Lamp468" type="Node3D" parent="."]
-position = Vector3(81, 3.464, 24.54)
-
-[node name="Part476" type="OmniLight3D" parent="."]
-position = Vector3(81, 3.142, 24.54)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 2.04
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="Light6" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(-3.59, 2.812, 0.974)
+light_color = Color(1, 0.823529, 0.572549, 1)
+light_energy = 2.24
+omni_range = 6.17
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Lamp476" type="Node3D" parent="."]
-position = Vector3(81, 3.464, 29.469)
-
-[node name="Part484" type="OmniLight3D" parent="."]
-position = Vector3(81, 3.142, 29.469)
-light_color = Color(1.0,0.8667,0.5765,1)
-light_energy = 2.04
-omni_range = 7.36
-omni_attenuation = 0.65
+[node name="Light7" type="OmniLight3D" parent="Apparatus"]
+position = Vector3(3.59, 2.812, 0.974)
+light_color = Color(1, 0.823529, 0.572549, 1)
+light_energy = 2.24
+omni_range = 6.17
+omni_attenuation = 0.79
 distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
+distance_fade_begin = 36
+distance_fade_length = 14
 
-[node name="Part485" instance=ExtResource("e4") parent="."]
-position = Vector3(72, 3.069, 32.81)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(0.754, 0.754, 0.754)
+[node name="StationClock" parent="Apparatus" instance=ExtResource("Clock")]
+position = Vector3(0, 4.429, 0.46)
+scale = Vector3(0.893, 0.893, 0.893)
 
-[node name="Part486" instance=ExtResource("e4") parent="."]
-position = Vector3(81, 3.069, 32.81)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(0.754, 0.754, 0.754)
+[node name="Guard13" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-3.04, 0.52, -6)
+collision_layer = 1
 
-[node name="Lockers486" instance=ExtResource("e5") parent="."]
-position = Vector3(68.562, 0, 21.971)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard13"]
+shape = SubResource("Guard13")
 
-[node name="Part488" type="MeshInstance3D" parent="."]
-position = Vector3(68.562, 0.023, 21.971)
-mesh = ExtResource("mesh31")
-material_override = SubResource("s135")
+[node name="Guard14" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(3.04, 0.52, -6)
+collision_layer = 1
 
-[node name="Part489" type="StaticBody3D" parent="."]
-position = Vector3(68.562, 1.08, 21.971)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard14"]
+shape = SubResource("Guard14")
 
-[node name="Solid" type="CollisionShape3D" parent="Part489"]
-shape = SubResource("s137")
+[node name="Moving" parent="Apparatus" instance=ExtResource("RadarDrive")]
+position = Vector3(0, 1.41, -11.56)
 
-[node name="Part491" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 22.655)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "31"
+[node name="Guard15" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(0, 0.87, -11.56)
+collision_layer = 1
 
-[node name="Part492" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 22.199)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "32"
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard15"]
+shape = SubResource("Guard15")
 
-[node name="Part493" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 21.743)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "33"
+[node name="Desk-1" parent="Apparatus" instance=ExtResource("Desk")]
+position = Vector3(-3.675, 0, -11.92)
+rotation = Vector3(0, 1.289, 0)
 
-[node name="Part494" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 21.287)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "34"
+[node name="Scope-1" parent="Apparatus" instance=ExtResource("Scope")]
+position = Vector3(-3.675, 1, -11.92)
+rotation = Vector3(0, 1.289, 0)
 
-[node name="Lockers494" instance=ExtResource("e5") parent="."]
-position = Vector3(68.562, 0, 30.993)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
+[node name="Guard16" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-3.675, 0.87, -11.92)
+rotation = Vector3(0, 1.289, 0)
+collision_layer = 1
 
-[node name="Part496" type="MeshInstance3D" parent="."]
-position = Vector3(68.562, 0.023, 30.993)
-mesh = ExtResource("mesh31")
-material_override = SubResource("s135")
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard16"]
+shape = SubResource("Guard16")
 
-[node name="Part497" type="StaticBody3D" parent="."]
-position = Vector3(68.562, 1.08, 30.993)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Desk1" parent="Apparatus" instance=ExtResource("Desk")]
+position = Vector3(-1.812, 0, -8.812)
+rotation = Vector3(0, 0.257, 0)
 
-[node name="Solid" type="CollisionShape3D" parent="Part497"]
-shape = SubResource("s137")
+[node name="Scope1" parent="Apparatus" instance=ExtResource("Scope")]
+position = Vector3(-1.812, 1, -8.812)
+rotation = Vector3(0, 0.257, 0)
 
-[node name="Part499" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 31.677)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "31"
+[node name="Guard17" type="StaticBody3D" parent="Apparatus"]
+position = Vector3(-1.812, 0.87, -8.812)
+rotation = Vector3(0, 0.257, 0)
+collision_layer = 1
 
-[node name="Part500" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 31.221)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "32"
+[node name="Shape" type="CollisionShape3D" parent="Apparatus/Guard17"]
+shape = SubResource("Guard17")
 
-[node name="Part501" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 30.765)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "33"
+[node name="SweepGlass" parent="Apparatus" instance=ExtResource("SweepGlass")]
+position = Vector3(0, 1.33, -11.56)
 
-[node name="Part502" type="Label3D" parent="."]
-position = Vector3(68.828, 1.587, 30.309)
-rotation = Vector3(0, 1.5708, 0)
-pixel_size = 0.00169
-font_size = 48
-outline_size = 2
-modulate = Color(0.0941,0.1451,0.1961,1)
-text = "34"
+[node name="SweepGlass" parent="Apparatus/SweepGlass" index="0"]
+cast_shadow = 0
+visibility_range_end = 24.0
+surface_material_override/1 = SubResource("SweepGlassEffect")
 
-[node name="Rest" instance=ExtResource("e7") parent="."]
-position = Vector3(72, 0, 31.978)
+[node name="Architecture" parent="Apparatus" instance=ExtResource("RadarRoom")]
+position = Vector3(0, 0, 0)
 
-[node name="Desk503" instance=ExtResource("e8") parent="."]
-position = Vector3(74.29, 0, 20.911)
-scale = Vector3(1, 1, 1)
+[node name="Machinery" type="AudioStreamPlayer3D" parent="Apparatus"]
+position = Vector3(0, 1.42, -11.57)
+stream = ExtResource("noise")
+unit_size = 5.0
+volume_db = -12.0
+max_db = -12.0
+max_distance = 23.0
 
-[node name="Part505" type="MeshInstance3D" parent="."]
-position = Vector3(74.29, 0.023, 20.911)
-mesh = ExtResource("mesh32")
-material_override = SubResource("s135")
-
-[node name="Part506" type="StaticBody3D" parent="."]
-position = Vector3(74.29, 0.54, 20.911)
-
-[node name="Solid" type="CollisionShape3D" parent="Part506"]
-shape = SubResource("s139")
-
-[node name="Part508" type="OmniLight3D" parent="."]
-position = Vector3(73.548, 1.187, 20.911)
-light_color = Color(1.0,0.7647,0.4431,1)
-light_energy = 1.45
-omni_range = 3.14
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Plaque508" type="Node3D" parent="."]
-position = Vector3(74.29, 2.35, 20.144)
-
-[node name="Part513" type="Label3D" parent="Plaque508"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.003
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Лист погоды"
-
-[node name="Files513" instance=ExtResource("e9") parent="."]
-position = Vector3(69.444, 0, 12.545)
-scale = Vector3(1, 1, 1)
-
-[node name="Part515" type="MeshInstance3D" parent="."]
-position = Vector3(69.444, 0.023, 12.545)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part516" type="StaticBody3D" parent="."]
-position = Vector3(69.444, 1.145, 12.545)
-
-[node name="Solid" type="CollisionShape3D" parent="Part516"]
-shape = SubResource("s142")
-
-[node name="Desk517" instance=ExtResource("e8") parent="."]
-position = Vector3(72, 0, 12.908)
-scale = Vector3(1, 1, 1)
-
-[node name="Part519" type="MeshInstance3D" parent="."]
-position = Vector3(72, 0.023, 12.908)
-mesh = ExtResource("mesh32")
-material_override = SubResource("s135")
-
-[node name="Part520" type="StaticBody3D" parent="."]
-position = Vector3(72, 0.54, 12.908)
-
-[node name="Solid" type="CollisionShape3D" parent="Part520"]
-shape = SubResource("s139")
-
-[node name="Part522" type="OmniLight3D" parent="."]
-position = Vector3(71.258, 1.187, 12.908)
-light_color = Color(1.0,0.7647,0.4431,1)
-light_energy = 1.45
-omni_range = 3.14
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Scope522" instance=ExtResource("e10") parent="."]
-position = Vector3(72.842, 0.84, 12.908)
-scale = Vector3(0.74, 0.74, 0.74)
-
-[node name="Part524" type="OmniLight3D" parent="."]
-position = Vector3(72.842, 1.118, 13.029)
-light_color = Color(0.3529,0.9882,0.5725,1)
-light_energy = 0.63
-omni_range = 1.57
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Plaque524" type="Node3D" parent="."]
-position = Vector3(72, 2.322, 12.157)
-
-[node name="Part529" type="Label3D" parent="Plaque524"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.003
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Позывной «Луч»"
-
-[node name="Files529" instance=ExtResource("e9") parent="."]
-position = Vector3(74.582, 0, 12.545)
-scale = Vector3(1, 1, 1)
-
-[node name="Part531" type="MeshInstance3D" parent="."]
-position = Vector3(74.582, 0.023, 12.545)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part532" type="StaticBody3D" parent="."]
-position = Vector3(74.582, 1.145, 12.545)
-
-[node name="Solid" type="CollisionShape3D" parent="Part532"]
-shape = SubResource("s142")
-
-[node name="Files533" instance=ExtResource("e9") parent="."]
-position = Vector3(69.618, 0, 19.386)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part535" type="MeshInstance3D" parent="."]
-position = Vector3(69.618, 0.023, 19.386)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part536" type="StaticBody3D" parent="."]
-position = Vector3(69.618, 1.145, 19.386)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part536"]
-shape = SubResource("s142")
-
-[node name="Files537" instance=ExtResource("e9") parent="."]
-position = Vector3(74.424, 0, 19.386)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part539" type="MeshInstance3D" parent="."]
-position = Vector3(74.424, 0.023, 19.386)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part540" type="StaticBody3D" parent="."]
-position = Vector3(74.424, 1.145, 19.386)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part540"]
-shape = SubResource("s142")
-
-[node name="Files541" instance=ExtResource("e9") parent="."]
-position = Vector3(77.888, 0, 12.55)
-scale = Vector3(1, 1, 1)
-
-[node name="Part543" type="MeshInstance3D" parent="."]
-position = Vector3(77.888, 0.023, 12.55)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part544" type="StaticBody3D" parent="."]
-position = Vector3(77.888, 1.145, 12.55)
-
-[node name="Solid" type="CollisionShape3D" parent="Part544"]
-shape = SubResource("s142")
-
-[node name="Files545" instance=ExtResource("e9") parent="."]
-position = Vector3(84.143, 0, 12.55)
-scale = Vector3(1, 1, 1)
-
-[node name="Part547" type="MeshInstance3D" parent="."]
-position = Vector3(84.143, 0.023, 12.55)
-mesh = ExtResource("mesh33")
-material_override = SubResource("s135")
-
-[node name="Part548" type="StaticBody3D" parent="."]
-position = Vector3(84.143, 1.145, 12.55)
-
-[node name="Solid" type="CollisionShape3D" parent="Part548"]
-shape = SubResource("s142")
-
-[node name="Files549" instance=ExtResource("e9") parent="."]
-position = Vector3(85.41, 0, 22.574)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part551" type="MeshInstance3D" parent="."]
-position = Vector3(85.41, 0.023, 22.574)
-mesh = ExtResource("mesh34")
-material_override = SubResource("s135")
-
-[node name="Part552" type="StaticBody3D" parent="."]
-position = Vector3(85.41, 1.145, 22.574)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part552"]
-shape = SubResource("s142")
-
-[node name="Files553" instance=ExtResource("e9") parent="."]
-position = Vector3(85.41, 0, 30.673)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part555" type="MeshInstance3D" parent="."]
-position = Vector3(85.41, 0.023, 30.673)
-mesh = ExtResource("mesh34")
-material_override = SubResource("s135")
-
-[node name="Part556" type="StaticBody3D" parent="."]
-position = Vector3(85.41, 1.145, 30.673)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part556"]
-shape = SubResource("s142")
-
-[node name="Desk557" instance=ExtResource("e8") parent="."]
-position = Vector3(81, 0, 12.927)
-scale = Vector3(1, 1, 1)
-
-[node name="Part559" type="MeshInstance3D" parent="."]
-position = Vector3(81, 0.023, 12.927)
-mesh = ExtResource("mesh32")
-material_override = SubResource("s135")
-
-[node name="Part560" type="StaticBody3D" parent="."]
-position = Vector3(81, 0.54, 12.927)
-
-[node name="Solid" type="CollisionShape3D" parent="Part560"]
-shape = SubResource("s139")
-
-[node name="Part562" type="OmniLight3D" parent="."]
-position = Vector3(80.258, 1.187, 12.927)
-light_color = Color(1.0,0.7647,0.4431,1)
-light_energy = 1.45
-omni_range = 3.14
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Scope562" instance=ExtResource("e10") parent="."]
-position = Vector3(81.842, 0.84, 12.927)
-scale = Vector3(0.74, 0.74, 0.74)
-
-[node name="Part564" type="OmniLight3D" parent="."]
-position = Vector3(81.842, 1.118, 13.048)
-light_color = Color(0.3529,0.9882,0.5725,1)
-light_energy = 0.63
-omni_range = 1.57
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Fan564" instance=ExtResource("e11") parent="."]
-position = Vector3(76.833, 0, 21.877)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part566" type="MeshInstance3D" parent="."]
-position = Vector3(76.833, 0.023, 21.877)
-mesh = ExtResource("mesh35")
-material_override = SubResource("s135")
-
-[node name="Part567" type="StaticBody3D" parent="."]
-position = Vector3(76.833, 1.345, 21.877)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part567"]
-shape = SubResource("s146")
-
-[node name="Fan568" instance=ExtResource("e11") parent="."]
-position = Vector3(76.833, 0, 31.192)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part570" type="MeshInstance3D" parent="."]
-position = Vector3(76.833, 0.023, 31.192)
-mesh = ExtResource("mesh35")
-material_override = SubResource("s135")
-
-[node name="Part571" type="StaticBody3D" parent="."]
-position = Vector3(76.833, 1.345, 31.192)
-rotation = Vector3(0, 1.5708, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part571"]
-shape = SubResource("s146")
-
-[node name="Part574" type="StaticBody3D" parent="."]
-position = Vector3(81, 0.465, 28.819)
-
-[node name="Solid" type="CollisionShape3D" parent="Part574"]
-shape = SubResource("s149")
-
-[node name="Part578" type="MeshInstance3D" parent="."]
-position = Vector3(81, 0.023, 28.819)
-mesh = ExtResource("mesh36")
-material_override = SubResource("s135")
-
-[node name="Lastochka578" instance=ExtResource("e12") parent="."]
-position = Vector3(81, 1, 28.819)
-scale = Vector3(1, 1, 1)
-
-[node name="Plaque579" type="Node3D" parent="."]
-position = Vector3(81, 2.564, 32.81)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Part584" type="Label3D" parent="Plaque579"]
-position = Vector3(0, 0.01, 0.036)
-pixel_size = 0.003
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.9255,0.7373,1)
-text = "Уровень воды  +1,45 м"
-
-[node name="Valves584" instance=ExtResource("e13") parent="."]
-position = Vector3(88.186, 0, 12.646)
-scale = Vector3(1, 1, 1)
-
-[node name="Part586" type="MeshInstance3D" parent="."]
-position = Vector3(88.186, 0.023, 12.646)
-mesh = ExtResource("mesh37")
-material_override = SubResource("s135")
-
-[node name="Part587" type="StaticBody3D" parent="."]
-position = Vector3(88.186, 1.535, 12.646)
-
-[node name="Solid" type="CollisionShape3D" parent="Part587"]
-shape = SubResource("s156")
-
-[node name="Valves588" instance=ExtResource("e13") parent="."]
-position = Vector3(91.54, 0, 12.646)
-scale = Vector3(1, 1, 1)
-
-[node name="Part590" type="MeshInstance3D" parent="."]
-position = Vector3(91.54, 0.023, 12.646)
-mesh = ExtResource("mesh37")
-material_override = SubResource("s135")
-
-[node name="Part591" type="StaticBody3D" parent="."]
-position = Vector3(91.54, 1.535, 12.646)
-
-[node name="Solid" type="CollisionShape3D" parent="Part591"]
-shape = SubResource("s156")
-
-[node name="Valves592" instance=ExtResource("e13") parent="."]
-position = Vector3(94.697, 0, 12.646)
-scale = Vector3(1, 1, 1)
-
-[node name="Part594" type="MeshInstance3D" parent="."]
-position = Vector3(94.697, 0.023, 12.646)
-mesh = ExtResource("mesh37")
-material_override = SubResource("s135")
-
-[node name="Part595" type="StaticBody3D" parent="."]
-position = Vector3(94.697, 1.535, 12.646)
-
-[node name="Solid" type="CollisionShape3D" parent="Part595"]
-shape = SubResource("s156")
-
-[node name="Desk596" instance=ExtResource("e8") parent="."]
-position = Vector3(89.54, 0, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part598" type="MeshInstance3D" parent="."]
-position = Vector3(89.54, 0.023, 21.118)
-mesh = ExtResource("mesh32")
-material_override = SubResource("s135")
-
-[node name="Part599" type="StaticBody3D" parent="."]
-position = Vector3(89.54, 0.54, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part599"]
-shape = SubResource("s139")
-
-[node name="Part601" type="OmniLight3D" parent="."]
-position = Vector3(90.282, 1.187, 21.118)
-light_color = Color(1.0,0.7647,0.4431,1)
-light_energy = 1.45
-omni_range = 3.14
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Scope601" instance=ExtResource("e10") parent="."]
-position = Vector3(88.698, 0.84, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(0.74, 0.74, 0.74)
-
-[node name="Part603" type="OmniLight3D" parent="."]
-position = Vector3(88.698, 1.118, 21.239)
-light_color = Color(0.3529,0.9882,0.5725,1)
-light_energy = 0.63
-omni_range = 1.57
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Fan603" instance=ExtResource("e11") parent="."]
-position = Vector3(89.54, 3.14159, 32.25)
-scale = Vector3(1, 1, 1)
-
-[node name="Desk604" instance=ExtResource("e8") parent="."]
-position = Vector3(92.697, 0, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Part606" type="MeshInstance3D" parent="."]
-position = Vector3(92.697, 0.023, 21.118)
-mesh = ExtResource("mesh32")
-material_override = SubResource("s135")
-
-[node name="Part607" type="StaticBody3D" parent="."]
-position = Vector3(92.697, 0.54, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Solid" type="CollisionShape3D" parent="Part607"]
-shape = SubResource("s139")
-
-[node name="Part609" type="OmniLight3D" parent="."]
-position = Vector3(93.439, 1.187, 21.118)
-light_color = Color(1.0,0.7647,0.4431,1)
-light_energy = 1.45
-omni_range = 3.14
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Scope609" instance=ExtResource("e10") parent="."]
-position = Vector3(91.855, 0.84, 21.118)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(0.74, 0.74, 0.74)
-
-[node name="Part611" type="OmniLight3D" parent="."]
-position = Vector3(91.855, 1.118, 21.239)
-light_color = Color(0.3529,0.9882,0.5725,1)
-light_energy = 0.63
-omni_range = 1.57
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Fan611" instance=ExtResource("e11") parent="."]
-position = Vector3(92.697, 3.14159, 32.25)
-scale = Vector3(1, 1, 1)
-
-[node name="Cadre612" type="Node3D" parent="."]
-position = Vector3(95.803, 1.988, 17.6)
-rotation = Vector3(0, -1.5708, 0)
-
-[node name="Part616" type="Label3D" parent="Cadre612"]
-position = Vector3(0, 0.188, 0.08)
-pixel_size = 0.0042
-font_size = 48
-outline_size = 2
-modulate = Color(1.0,0.8667,0.5765,1)
-text = "БЕРЕЖКА"
-
-[node name="Part618" type="Label3D" parent="Cadre612"]
-position = Vector3(0, -0.238, 0.08)
-pixel_size = 0.00237
-font_size = 48
-outline_size = 2
-modulate = Color(0.9333,0.8941,0.7961,1)
-text = "Вечерний туман. Шлюз закрыт до рассвета"
-
-[node name="Part620" type="StaticBody3D" parent="."]
-position = Vector3(91.558, 0.465, 27.19)
-
-[node name="Solid" type="CollisionShape3D" parent="Part620"]
-shape = SubResource("s161")
-
-[node name="Part624" type="MeshInstance3D" parent="."]
-position = Vector3(91.558, 0.023, 27.19)
-mesh = ExtResource("mesh38")
-material_override = SubResource("s135")
-
-[node name="Switchboard624" instance=ExtResource("e14") parent="."]
-position = Vector3(91.558, 1, 27.19)
-rotation = Vector3(0, 3.14159, 0)
-scale = Vector3(1.127, 1.127, 1.127)
-
-[node name="Part626" type="OmniLight3D" parent="."]
-position = Vector3(91.558, 2.894, 26.482)
-light_color = Color(0.3804,0.7922,0.7176,1)
-light_energy = 2.3
-omni_range = 5.33
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Lamp626" type="Node3D" parent="."]
-position = Vector3(91, 3.464, 16.448)
-
-[node name="Part634" type="OmniLight3D" parent="."]
-position = Vector3(91, 3.142, 16.448)
-light_color = Color(1.0,0.8863,0.6,1)
-light_energy = 1.561
-omni_range = 7.36
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Lamp634" type="Node3D" parent="."]
-position = Vector3(91, 3.464, 27.591)
-
-[node name="Part642" type="OmniLight3D" parent="."]
-position = Vector3(91, 3.142, 27.591)
-light_color = Color(1.0,0.8863,0.6,1)
-light_energy = 1.561
-omni_range = 7.36
-omni_attenuation = 0.65
-distance_fade_enabled = true
-distance_fade_begin = 45.0
-distance_fade_length = 22.0
-
-[node name="Room0" type="MeshInstance3D" parent="."]
-position = Vector3(67.275, 1.785, 16.526)
-mesh = ExtResource("mesh39")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("s34")
-
-[node name="Room1" type="MeshInstance3D" parent="."]
-position = Vector3(64.307, 1.785, 26.771)
-mesh = ExtResource("mesh40")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("s5")
-surface_material_override/2 = SubResource("s27")
-surface_material_override/3 = SubResource("Lit")
-surface_material_override/4 = SubResource("s34")
-
-[node name="Room2" type="MeshInstance3D" parent="Entrance"]
-position = Vector3(0, 1.562, 0.286)
-mesh = ExtResource("mesh41")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room3" type="MeshInstance3D" parent="Plaque35"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh42")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room4" type="MeshInstance3D" parent="Plaque41"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh43")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room5" type="MeshInstance3D" parent="Plaque46"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh43")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room6" type="MeshInstance3D" parent="."]
-position = Vector3(37.5, 3.243, 15)
-mesh = ExtResource("mesh44")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room7" type="MeshInstance3D" parent="Lamp84"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh45")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room8" type="MeshInstance3D" parent="Lamp92"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh45")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room9" type="MeshInstance3D" parent="Plaque113"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh46")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room10" type="MeshInstance3D" parent="."]
-position = Vector3(79.864, 2.184, 16.009)
-mesh = ExtResource("mesh47")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("s34")
-
-[node name="Room11" type="MeshInstance3D" parent="."]
-position = Vector3(91.672, 2.646, 15.663)
-mesh = ExtResource("mesh48")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room12" type="MeshInstance3D" parent="."]
-position = Vector3(79.767, 2.649, 31.681)
-mesh = ExtResource("mesh49")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("s147")
-surface_material_override/2 = SubResource("s150")
-
-[node name="Room13" type="MeshInstance3D" parent="Plaque156"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh50")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room14" type="MeshInstance3D" parent="Door175"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room15" type="MeshInstance3D" parent="Plaque186"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room16" type="MeshInstance3D" parent="Plaque191"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room17" type="MeshInstance3D" parent="Door210"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room18" type="MeshInstance3D" parent="Plaque221"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room19" type="MeshInstance3D" parent="Plaque226"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room20" type="MeshInstance3D" parent="Door245"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room21" type="MeshInstance3D" parent="Plaque256"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room22" type="MeshInstance3D" parent="Plaque261"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room23" type="MeshInstance3D" parent="Door280"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room24" type="MeshInstance3D" parent="Plaque291"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room25" type="MeshInstance3D" parent="Plaque296"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room26" type="MeshInstance3D" parent="Door315"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room27" type="MeshInstance3D" parent="Plaque326"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room28" type="MeshInstance3D" parent="Plaque331"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room29" type="MeshInstance3D" parent="Door350"]
-position = Vector3(0, 1.337, 0)
-mesh = ExtResource("mesh51")
-surface_material_override/0 = SubResource("s30")
-surface_material_override/1 = SubResource("Paint")
-surface_material_override/2 = SubResource("Lit")
-
-[node name="Room30" type="MeshInstance3D" parent="Plaque361"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room31" type="MeshInstance3D" parent="Plaque366"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh52")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room32" type="MeshInstance3D" parent="."]
-position = Vector3(91.389, 2.73, 30.765)
-mesh = ExtResource("mesh53")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("s34")
-surface_material_override/2 = SubResource("s150")
-
-[node name="Room33" type="MeshInstance3D" parent="Lamp444"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh45")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room34" type="MeshInstance3D" parent="Lamp452"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh54")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room35" type="MeshInstance3D" parent="Lamp460"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh54")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room36" type="MeshInstance3D" parent="Lamp468"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh45")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room37" type="MeshInstance3D" parent="Lamp476"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh45")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room38" type="MeshInstance3D" parent="Plaque508"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh55")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room39" type="MeshInstance3D" parent="Plaque524"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh56")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room40" type="MeshInstance3D" parent="Plaque579"]
-position = Vector3(0, 0, 0.023)
-mesh = ExtResource("mesh57")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room41" type="MeshInstance3D" parent="Cadre612"]
-position = Vector3(0, -0.006, 0.04)
-mesh = ExtResource("mesh58")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Room42" type="MeshInstance3D" parent="Lamp626"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh59")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
-
-[node name="Room43" type="MeshInstance3D" parent="Lamp634"]
-position = Vector3(0, 0.077, 0)
-mesh = ExtResource("mesh59")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
+[editable path="Apparatus/SweepGlass"]

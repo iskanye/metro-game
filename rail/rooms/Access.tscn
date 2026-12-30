@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://surfaces/brick_wall_02.jpg" id="spur_e1"]
+[ext_resource type="PackedScene" path="res://rail/Track100.tscn" id="track"]
+[ext_resource type="PackedScene" path="res://rail/Tunnel20.tscn" id="lining"]
+[ext_resource type="PackedScene" path="res://rail/TunnelLamp.tscn" id="lamp"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Chamber.tscn" id="chamber"]
+[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0BackWall.res" id="mesh0"]
+[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Facade1.res" id="mesh1"]
+[ext_resource type="ArrayMesh" path="res://rail/rooms/meshes/Spur0Panel12.res" id="mesh2"]
+[sub_resource type="StandardMaterial3D" id="s6"]
+albedo_color = Color(0.6863,0.5373,0.5137,1)
+roughness = 0.77
+albedo_texture = ExtResource("spur_e1")
+uv1_triplanar = true
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+
+[sub_resource type="BoxShape3D" id="spur_s2"]
+size = Vector3(48.65, 5.183, 0.147)
+
+[node name="Section" type="Node3D"]
+
+[node name="Track" parent="." instance=ExtResource("track")]
+
+[node name="Bay0" parent="." instance=ExtResource("lining")]
+position = Vector3(-40, 0, 0)
+material_override = SubResource("s6")
+
+[node name="Lamp" parent="Bay0" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, -2.31)
+light_color = Color(1.0,0.5922,0.2392,1)
+
+[node name="Bay1" parent="." instance=ExtResource("lining")]
+position = Vector3(-20, 0, 0)
+material_override = SubResource("s6")
+
+[node name="Lamp" parent="Bay1" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, 2.31)
+rotation = Vector3(0, 3.14159265, 0)
+light_color = Color(1.0,0.5922,0.2392,1)
+
+[node name="Bay3" parent="." instance=ExtResource("lining")]
+position = Vector3(20, 0, 0)
+material_override = SubResource("s6")
+
+[node name="Lamp" parent="Bay3" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, 2.31)
+rotation = Vector3(0, 3.14159265, 0)
+light_color = Color(1.0,0.5922,0.2392,1)
+
+[node name="Bay4" parent="." instance=ExtResource("lining")]
+position = Vector3(40, 0, 0)
+material_override = SubResource("s6")
+
+[node name="Lamp" parent="Bay4" instance=ExtResource("lamp")]
+position = Vector3(0, 1.88, -2.31)
+light_color = Color(1.0,0.5922,0.2392,1)
+
+[node name="Chamber" parent="." instance=ExtResource("chamber")]
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2, 3)
+mesh = ExtResource("mesh0")
+material_override = SubResource("s6")
+
+[node name="Portal" type="Node3D" parent="."]
+position = Vector3(0, -1.08, 0)
+
+[node name="Unit2" type="MeshInstance3D" parent="Portal"]
+position = Vector3(-5.675, 3.08, -3)
+mesh = ExtResource("mesh1")
+material_override = SubResource("s6")
+
+[node name="Unit3" type="StaticBody3D" parent="Portal"]
+position = Vector3(-25.675, 2.495, -2.671)
+collision_layer = 2
+
+[node name="Solid" type="CollisionShape3D" parent="Portal/Unit3"]
+shape = SubResource("spur_s2")
+
+[node name="Unit17" type="MeshInstance3D" parent="Portal"]
+position = Vector3(5.675, 3.08, -3)
+mesh = ExtResource("mesh1")
+material_override = SubResource("s6")
+
+[node name="Unit18" type="StaticBody3D" parent="Portal"]
+position = Vector3(25.675, 2.495, -2.671)
+collision_layer = 2
+
+[node name="Solid" type="CollisionShape3D" parent="Portal/Unit18"]
+shape = SubResource("spur_s2")
+
+[node name="Unit34" type="MeshInstance3D" parent="Portal"]
+position = Vector3(0, 4.776, -3)
+mesh = ExtResource("mesh2")
+material_override = SubResource("s6")
+
+[node name="Unit40" type="OmniLight3D" parent="Portal"]
+position = Vector3(0, 2.85, -1.62)
+light_color = Color(1.0,0.7255,0.3961,1)
+light_energy = 0.34
+omni_range = 4.4
+omni_attenuation = 0.65
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 22.0

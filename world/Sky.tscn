@@ -9,6 +9,7 @@ panorama = ExtResource("dusk")
 sky_material = SubResource("panorama")
 
 [sub_resource type="Environment" id="evening"]
+resource_local_to_scene = true
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 2

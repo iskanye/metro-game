@@ -1,20 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://rail/Portal.tscn" id="portal"]
 [ext_resource type="Script" path="res://rail/alignment.gd" id="alignment"]
 [ext_resource type="PackedScene" path="res://rail/Section0.tscn" id="Section0"]
 [ext_resource type="PackedScene" path="res://rail/Section1.tscn" id="Section1"]
 [ext_resource type="PackedScene" path="res://rail/Section2.tscn" id="Section2"]
 [ext_resource type="PackedScene" path="res://rail/Section3.tscn" id="Section3"]
-[ext_resource type="PackedScene" path="res://rail/Section4.tscn" id="Section4"]
-[ext_resource type="PackedScene" path="res://rail/Section5.tscn" id="Section5"]
-[ext_resource type="PackedScene" path="res://rail/Section7.tscn" id="Section7"]
-[ext_resource type="PackedScene" path="res://rail/Section8.tscn" id="Section8"]
-[ext_resource type="PackedScene" path="res://rail/Section9.tscn" id="Section9"]
-[ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="Viaduct"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="Spur0"]
 [ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Turntable.tscn" id="Turntable"]
 
 [node name="ZavodMalachite" type="Node3D"]
 script = ExtResource("alignment")
@@ -23,6 +16,9 @@ script = ExtResource("alignment")
 
 [node name="Tunnel01" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-4930, 0, 0)
+
+[node name="Bay0" parent="East/Tunnel01/Trim"]
+visible = false
 
 [node name="Room02" parent="East" groups=["line_sections"] instance=ExtResource("Spur0")]
 position = Vector3(-4830, 0, 0)
@@ -34,31 +30,31 @@ position = Vector3(-4730, 0, 0)
 [node name="Tunnel04" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(-4630, 0, 0)
 
-[node name="Viaduct05" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
+[node name="Tunnel05" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4530, 0, 0)
 
-[node name="Viaduct06" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
+[node name="Tunnel06" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4430, 0, 0)
 
-[node name="Viaduct07" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
+[node name="Tunnel07" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4330, 0, 0)
 
-[node name="Viaduct08" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
+[node name="Tunnel08" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4230, 0, 0)
 
-[node name="Viaduct09" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
+[node name="Tunnel09" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4130, 0, 0)
 
-[node name="Viaduct10" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
+[node name="Tunnel10" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4030, 0, 0)
 
-[node name="Viaduct11" parent="East" groups=["line_sections"] instance=ExtResource("Section5")]
+[node name="Tunnel11" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-3930, 0, 0)
 
-[node name="Viaduct12" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
+[node name="Tunnel12" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-3830, 0, 0)
 
-[node name="Viaduct13" parent="East" groups=["line_sections"] instance=ExtResource("Section9")]
+[node name="Tunnel13" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-3730, 0, 0)
 
 [node name="Tunnel14" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
@@ -95,6 +91,9 @@ rotation = Vector3(0, 3.14159265, 0)
 [node name="Tunnel24" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(-2630, 0, 0)
 
+[node name="Bay4" parent="East/Tunnel24/Trim"]
+visible = false
+
 [node name="West" type="Node3D" parent="."]
 
 [node name="Tunnel01" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
@@ -103,37 +102,37 @@ position = Vector3(-4930, 0, 0)
 [node name="Tunnel02" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-4830, 0, 0)
 
-[node name="Room03" parent="West" groups=["line_sections"] instance=ExtResource("Spur2")]
+[node name="Room03" parent="West" groups=["line_sections"] instance=ExtResource("Turntable")]
 position = Vector3(-4730, 0, 0)
 
 [node name="Tunnel04" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(-4630, 0, 0)
 
-[node name="Viaduct05" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel05" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4530, 0, 0)
 
-[node name="Viaduct06" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel06" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4430, 0, 0)
 
-[node name="Viaduct07" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel07" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4330, 0, 0)
 
-[node name="Viaduct08" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel08" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4230, 0, 0)
 
-[node name="Viaduct09" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel09" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4130, 0, 0)
 
-[node name="Viaduct10" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel10" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-4030, 0, 0)
 
-[node name="Viaduct11" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel11" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(-3930, 0, 0)
 
-[node name="Viaduct12" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel12" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-3830, 0, 0)
 
-[node name="Viaduct13" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
+[node name="Tunnel13" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(-3730, 0, 0)
 
 [node name="Tunnel14" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
@@ -169,11 +168,6 @@ position = Vector3(-2730, 0, 0)
 [node name="Tunnel24" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(-2630, 0, 0)
 
-[node name="Portals" type="Node3D" parent="."]
+[editable path="East/Tunnel01"]
 
-[node name="Portal1" parent="Portals" instance=ExtResource("portal")]
-position = Vector3(-4580, 0, 0)
-rotation = Vector3(0, 3.14159265, 0)
-
-[node name="Portal2" parent="Portals" instance=ExtResource("portal")]
-position = Vector3(-3680, 0, 0)
+[editable path="East/Tunnel24"]

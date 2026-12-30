@@ -1,0 +1,73 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bs77xisfnknps"
+path="res://.godot/imported/SignalShopRoom.glb-2fd956e4016e7f6caf51d449e69a42b0.scn"
+
+[deps]
+
+source_file="res://rail/rooms/SignalShopRoom.glb"
+dest_files=["res://.godot/imported/SignalShopRoom.glb-2fd956e4016e7f6caf51d449e69a42b0.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=true
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path="res://models/enamel.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Metal051B": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/Metal051B.tres",
+"use_external/path": "res://surfaces/Metal051B.tres"
+},
+"blue_metal_plate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/blue_metal_plate.tres",
+"use_external/path": "res://surfaces/blue_metal_plate.tres"
+},
+"concrete_floor_painted": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/concrete_floor_painted.tres",
+"use_external/path": "res://surfaces/concrete_floor_painted.tres"
+},
+"concrete_panels": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/concrete_panels.tres",
+"use_external/path": "res://surfaces/concrete_panels.tres"
+},
+"long_white_tiles": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://surfaces/long_white_tiles.tres",
+"use_external/path": "res://surfaces/long_white_tiles.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stations/models/WorksEntrance.glb" id="WorksEntrance"]
+[ext_resource type="PackedScene" path="res://stations/models/FoundryStairs.glb" id="FoundryStairs"]
+[ext_resource type="PackedScene" path="res://stations/models/WorksExit.glb" id="WorksExit"]
+[ext_resource type="PackedScene" path="res://stations/models/FoundryVault.glb" id="FoundryVault"]
+
+[ext_resource type="PackedScene" path="res://stations/service/WashRoom.tscn" id="WashRoom"]
+
+[sub_resource type="BoxShape3D" id="UpperRightNear"]
+size = Vector3(0.18, 2.52, 1.386)
+
+[sub_resource type="BoxShape3D" id="WallLeft"]
+size = Vector3(5.63, 3.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="ThroatLeft"]
+size = Vector3(0.12, 3.2, 2.49)
+
+[sub_resource type="BoxShape3D" id="WallRight"]
+size = Vector3(5.63, 3.2, 0.39)
+
+[sub_resource type="BoxShape3D" id="ThroatRight"]
+size = Vector3(0.12, 3.2, 2.49)
+
+[sub_resource type="BoxShape3D" id="HandrailLeft"]
+size = Vector3(0.15, 7.44, 10.1)
+
+[sub_resource type="BoxShape3D" id="HandrailRight"]
+size = Vector3(0.15, 7.44, 10.1)
+
+[sub_resource type="BoxShape3D" id="UpperLeft"]
+size = Vector3(0.23, 2, 4.2)
+
+[sub_resource type="BoxShape3D" id="StreetDoors"]
+size = Vector3(3.44, 2, 0.39)
+
+[node name="WorksExit" type="Node3D"]
+
+[node name="Portal" parent="." instance=ExtResource("WorksEntrance")]
+position = Vector3(0, 0, 0)
+
+[node name="ExitName" type="Label3D" parent="."]
+position = Vector3(0, 2.82, 0.666)
+text = "↑   Выход"
+font_size = 64
+pixel_size = 0.00465
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="WallLeft" type="StaticBody3D" parent="."]
+position = Vector3(-4.77, 1.6, 0.15)
+
+[node name="Solid" type="CollisionShape3D" parent="WallLeft"]
+shape = SubResource("WallLeft")
+
+[node name="ThroatLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.567, 1.56, -0.92)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="ThroatLeft"]
+shape = SubResource("ThroatLeft")
+
+[node name="WallRight" type="StaticBody3D" parent="."]
+position = Vector3(4.77, 1.6, 0.15)
+
+[node name="Solid" type="CollisionShape3D" parent="WallRight"]
+shape = SubResource("WallRight")
+
+[node name="ThroatRight" type="StaticBody3D" parent="."]
+position = Vector3(1.567, 1.56, -0.92)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="ThroatRight"]
+shape = SubResource("ThroatRight")
+
+[node name="Lining" parent="." instance=ExtResource("FoundryVault")]
+position = Vector3(0, 0, -2)
+
+[node name="Stair" type="Node3D" parent="." groups=["upper_stairs"]]
+position = Vector3(0, 0, -2)
+
+[node name="Steps" parent="Stair" instance=ExtResource("FoundryStairs")]
+position = Vector3(0, 0, 0)
+
+[node name="Landing" type="Marker3D" parent="Stair"]
+position = Vector3(0, 5.44, -9.92)
+
+[node name="HandrailLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.572, 3.72, -6.96)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="HandrailLeft"]
+shape = SubResource("HandrailLeft")
+
+[node name="HandrailRight" type="StaticBody3D" parent="."]
+position = Vector3(1.572, 3.72, -6.96)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="HandrailRight"]
+shape = SubResource("HandrailRight")
+
+[node name="Street" type="Label3D" parent="."]
+position = Vector3(0, 8.16, -15.68)
+text = "Заводская улица"
+font_size = 64
+pixel_size = 0.0037
+outline_size = 0
+modulate = Color(1, 0.941176, 0.788235, 1)
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 7.95, -13.92)
+light_color = Color(1, 0.854902, 0.576471, 1)
+light_energy = 2.8
+omni_range = 5.6
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="StairLamp0" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.52, -4.48)
+light_color = Color(1, 0.870588, 0.627451, 1)
+light_energy = 2.4
+omni_range = 6.2
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="StairLamp1" type="OmniLight3D" parent="."]
+position = Vector3(0, 6.24, -9.44)
+light_color = Color(1, 0.870588, 0.627451, 1)
+light_energy = 2.4
+omni_range = 6.2
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="UpperLanding" parent="." instance=ExtResource("WorksExit")]
+position = Vector3(0, 5.44, -11.92)
+
+[node name="UpperLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.72, 6.44, -13.92)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="UpperLeft"]
+shape = SubResource("UpperLeft")
+
+[node name="StreetDoors" type="StaticBody3D" parent="."]
+position = Vector3(0, 6.44, -15.76)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="StreetDoors"]
+shape = SubResource("StreetDoors")
+
+[node name="EntryLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.42, 1.25)
+light_color = Color(1, 0.92549, 0.662745, 1)
+light_energy = 2.4
+omni_range = 5.52
+omni_attenuation = 0.76
+distance_fade_enabled = true
+distance_fade_begin = 38
+distance_fade_length = 15
+
+[node name="UpperRightNear" type="StaticBody3D" parent="."]
+position = Vector3(1.72, 6.69, -12.513)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="UpperRightNear"]
+shape = SubResource("UpperRightNear")
+
+[node name="UpperRightFar" type="StaticBody3D" parent="."]
+position = Vector3(1.72, 6.69, -15.327)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="UpperRightFar"]
+shape = SubResource("UpperRightNear")
+
+[node name="WashRoom" parent="." instance=ExtResource("WashRoom")]
+position = Vector3(1.72, 5.44, -13.92)
+rotation = Vector3(0, -1.5708, 0)

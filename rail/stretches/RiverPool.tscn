@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ambience/outskirts/Gables.glb" id="brick"]
+[ext_resource type="PackedScene" path="res://ambience/outskirts/WaterTower.glb" id="tower"]
 [ext_resource type="PackedScene" path="res://rail/Portal.tscn" id="portal"]
 [ext_resource type="Script" path="res://rail/alignment.gd" id="alignment"]
 [ext_resource type="PackedScene" path="res://rail/Section0.tscn" id="Section0"]
@@ -13,9 +15,9 @@
 [ext_resource type="PackedScene" path="res://rail/Section8.tscn" id="Section8"]
 [ext_resource type="PackedScene" path="res://rail/Section9.tscn" id="Section9"]
 [ext_resource type="PackedScene" path="res://rail/Viaduct.tscn" id="Viaduct"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur0.tscn" id="Spur0"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur1.tscn" id="Spur1"]
-[ext_resource type="PackedScene" path="res://rail/rooms/Spur2.tscn" id="Spur2"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Armature.tscn" id="Armature"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Post.tscn" id="Post"]
+[ext_resource type="PackedScene" path="res://rail/rooms/Bypass.tscn" id="Bypass"]
 
 [node name="RiverPool" type="Node3D"]
 script = ExtResource("alignment")
@@ -25,18 +27,78 @@ script = ExtResource("alignment")
 [node name="Viaduct01" parent="East" groups=["line_sections"] instance=ExtResource("Section5")]
 position = Vector3(110, 0, 0)
 
+[node name="Part197" parent="East/Viaduct01"]
+position = Vector3(-46, -7, 33)
+
+[node name="Part198" parent="East/Viaduct01"]
+position = Vector3(-35, -7, 34)
+
+[node name="Part199" parent="East/Viaduct01"]
+position = Vector3(-17, -7, 20)
+
+[node name="Birch1" parent="East/Viaduct01/Roadside"]
+position = Vector3(-21, -7, 15)
+scale = Vector3(1.34, 1.69, 1.34)
+
+[node name="Linden2" parent="East/Viaduct01/Roadside"]
+position = Vector3(31, -7, 18)
+scale = Vector3(1.34, 1.35, 1.34)
+
+[node name="Linden1" parent="East/Viaduct01/Roadside"]
+position = Vector3(38, -7, 15)
+scale = Vector3(1.34, 1.83, 1.34)
+
+[node name="Railing0" parent="East/Viaduct01/Trim/Bay0"]
+visible = false
+
+[node name="South" parent="East/Viaduct01/Roadside"]
+position = Vector3(11.9, 0, 7.32)
+scale = Vector3(0.762, 1, 1)
+
 [node name="Viaduct02" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
 position = Vector3(210, 0, 0)
 
-[node name="Room03" parent="East" groups=["line_sections"] instance=ExtResource("Spur0")]
+[node name="Viaduct03" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
 position = Vector3(310, 0, 0)
-rotation = Vector3(0, 3.14159265, 0)
 
 [node name="Viaduct04" parent="East" groups=["line_sections"] instance=ExtResource("Section6")]
 position = Vector3(410, 0, 0)
 
 [node name="Viaduct05" parent="East" groups=["line_sections"] instance=ExtResource("Section6")]
 position = Vector3(510, 0, 0)
+
+[node name="Birch1" parent="East/Viaduct05/Roadside"]
+position = Vector3(9, -7, 15)
+scale = Vector3(1.34, 1.23, 1.34)
+
+[node name="Poplar1" parent="East/Viaduct05/Roadside"]
+position = Vector3(-13, -7, 15)
+scale = Vector3(1.34, 1.55, 1.34)
+
+[node name="Birch2" parent="East/Viaduct05/Roadside"]
+position = Vector3(25, -7, 15)
+scale = Vector3(1.34, 1.8, 1.34)
+
+[node name="Linden3" parent="East/Viaduct05/Roadside"]
+position = Vector3(32, -7, -19)
+scale = Vector3(1.34, 1.52, 1.34)
+
+[node name="Tower" parent="East/Viaduct05" groups=["sunlit"] instance=ExtResource("tower")]
+position = Vector3(43, 0, 31)
+
+[node name="Terrace" parent="East/Viaduct05/Roadside"]
+position = Vector3(-5, 0, 39)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="Dormitory" parent="East/Viaduct05/Roadside"]
+visible = false
+
+[node name="NorthFlats" parent="East/Viaduct05/Roadside"]
+visible = false
+
+[node name="Cooperative" parent="East/Viaduct05/Roadside"]
+position = Vector3(3, 0, -32)
+rotation = Vector3(0, 3.14159265, 0)
 
 [node name="Viaduct06" parent="East" groups=["line_sections"] instance=ExtResource("Section9")]
 position = Vector3(610, 0, 0)
@@ -47,14 +109,86 @@ position = Vector3(710, 0, 0)
 [node name="Viaduct08" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
 position = Vector3(810, 0, 0)
 
+[node name="Lofts1" parent="East/Viaduct08/Roadside"]
+visible = false
+
+[node name="Linden2" parent="East/Viaduct08/Roadside"]
+position = Vector3(18, -7, 18)
+scale = Vector3(1.34, 1.76, 1.34)
+
+[node name="Poplar1" parent="East/Viaduct08/Roadside"]
+position = Vector3(-26, -7, 18)
+scale = Vector3(1.34, 1.63, 1.34)
+
+[node name="Linden1" parent="East/Viaduct08/Roadside"]
+position = Vector3(8, -7, -21)
+scale = Vector3(1.34, 1.36, 1.34)
+
+[node name="Street16" parent="East/Viaduct08"]
+visible = false
+
+[node name="Street17" parent="East/Viaduct08"]
+visible = false
+
+[node name="NorthMill" parent="East/Viaduct08/Roadside"]
+visible = false
+
 [node name="Viaduct09" parent="East" groups=["line_sections"] instance=ExtResource("Section7")]
 position = Vector3(910, 0, 0)
+
+[node name="Street31" parent="East/Viaduct09"]
+visible = false
+
+[node name="Street32" parent="East/Viaduct09"]
+visible = false
+
+[node name="SouthMill" parent="East/Viaduct09/Roadside"]
+visible = false
+
+[node name="Gatehouse" parent="East/Viaduct09/Roadside"]
+visible = false
+
+[node name="FoundryOffice" parent="East/Viaduct09" groups=["sunlit"] instance=ExtResource("brick")]
+position = Vector3(17, 0, 27)
 
 [node name="Viaduct10" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
 position = Vector3(1010, 0, 0)
 
+[node name="Lofts1" parent="East/Viaduct10/Roadside"]
+visible = false
+
+[node name="Linden1" parent="East/Viaduct10/Roadside"]
+position = Vector3(-17, -7, -20)
+scale = Vector3(1.34, 1.6, 1.34)
+
+[node name="Birch2" parent="East/Viaduct10/Roadside"]
+position = Vector3(-9, -7, 16)
+scale = Vector3(1.34, 1.88, 1.34)
+
+[node name="Poplar1" parent="East/Viaduct10/Roadside"]
+position = Vector3(39, -7, 14)
+scale = Vector3(1.34, 1.58, 1.34)
+
+[node name="Street15" parent="East/Viaduct10"]
+visible = false
+
+[node name="Street29" parent="East/Viaduct10"]
+visible = false
+
+[node name="Office" parent="East/Viaduct10/Roadside"]
+visible = false
+
 [node name="Viaduct11" parent="East" groups=["line_sections"] instance=ExtResource("Section4")]
 position = Vector3(1110, 0, 0)
+
+[node name="Street15" parent="East/Viaduct11"]
+visible = false
+
+[node name="Street16" parent="East/Viaduct11"]
+visible = false
+
+[node name="NorthMill" parent="East/Viaduct11/Roadside"]
+visible = false
 
 [node name="Viaduct12" parent="East" groups=["line_sections"] instance=ExtResource("Section9")]
 position = Vector3(1210, 0, 0)
@@ -62,8 +196,41 @@ position = Vector3(1210, 0, 0)
 [node name="Viaduct13" parent="East" groups=["line_sections"] instance=ExtResource("Section8")]
 position = Vector3(1310, 0, 0)
 
+[node name="Poplar1" parent="East/Viaduct13/Roadside"]
+position = Vector3(-23, -7, 17)
+scale = Vector3(1.34, 1.26, 1.34)
+
+[node name="Poplar2" parent="East/Viaduct13/Roadside"]
+visible = false
+
+[node name="Linden1" parent="East/Viaduct13/Roadside"]
+position = Vector3(36, -7, 16)
+scale = Vector3(1.34, 1.37, 1.34)
+
+[node name="Birch2" parent="East/Viaduct13/Roadside"]
+position = Vector3(-11, -7, 15)
+scale = Vector3(1.34, 1.23, 1.34)
+
+[node name="Lofts1" parent="East/Viaduct13/Roadside"]
+visible = false
+
 [node name="Viaduct14" parent="East" groups=["line_sections"] instance=ExtResource("Section5")]
 position = Vector3(1410, 0, 0)
+
+[node name="Lofts1" parent="East/Viaduct14/Roadside"]
+visible = false
+
+[node name="Linden1" parent="East/Viaduct14/Roadside"]
+position = Vector3(-31, -7, 15)
+scale = Vector3(1.34, 1.46, 1.34)
+
+[node name="Birch1" parent="East/Viaduct14/Roadside"]
+position = Vector3(-17, -7, 15)
+scale = Vector3(1.34, 1.88, 1.34)
+
+[node name="Linden2" parent="East/Viaduct14/Roadside"]
+position = Vector3(32, -7, 16)
+scale = Vector3(1.34, 1.6, 1.34)
 
 [node name="Tunnel15" parent="East" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(1510, 0, 0)
@@ -86,10 +253,11 @@ position = Vector3(2010, 0, 0)
 [node name="Tunnel21" parent="East" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(2110, 0, 0)
 
-[node name="Tunnel22" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
+[node name="Room22" parent="East" groups=["line_sections"] instance=ExtResource("Armature")]
 position = Vector3(2210, 0, 0)
+rotation = Vector3(0, 3.14159265, 0)
 
-[node name="Room23" parent="East" groups=["line_sections"] instance=ExtResource("Spur2")]
+[node name="Room23" parent="East" groups=["line_sections"] instance=ExtResource("Post")]
 position = Vector3(2310, 0, 0)
 rotation = Vector3(0, 3.14159265, 0)
 
@@ -104,7 +272,7 @@ position = Vector3(110, 0, 0)
 [node name="Viaduct02" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
 position = Vector3(210, 0, 0)
 
-[node name="Tunnel03" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
+[node name="Viaduct03" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
 position = Vector3(310, 0, 0)
 
 [node name="Viaduct04" parent="West" groups=["line_sections"] instance=ExtResource("Viaduct")]
@@ -161,7 +329,7 @@ position = Vector3(2010, 0, 0)
 [node name="Tunnel21" parent="West" groups=["line_sections"] instance=ExtResource("Section3")]
 position = Vector3(2110, 0, 0)
 
-[node name="Room22" parent="West" groups=["line_sections"] instance=ExtResource("Spur1")]
+[node name="Room22" parent="West" groups=["line_sections"] instance=ExtResource("Bypass")]
 position = Vector3(2210, 0, 0)
 
 [node name="Tunnel23" parent="West" groups=["line_sections"] instance=ExtResource("Section2")]
@@ -172,12 +340,14 @@ position = Vector3(2410, 0, 0)
 
 [node name="Portals" type="Node3D" parent="."]
 
-[node name="Portal1" parent="Portals" instance=ExtResource("portal")]
-position = Vector3(260, 0, 0)
-
-[node name="Portal2" parent="Portals" instance=ExtResource("portal")]
-position = Vector3(360, 0, 0)
-rotation = Vector3(0, 3.14159265, 0)
-
-[node name="Portal3" parent="Portals" instance=ExtResource("portal")]
+[node name="Entrance" parent="Portals" instance=ExtResource("portal")]
 position = Vector3(1460, 0, 0)
+
+[editable path="East/Viaduct01"]
+[editable path="East/Viaduct05"]
+[editable path="East/Viaduct08"]
+[editable path="East/Viaduct09"]
+[editable path="East/Viaduct10"]
+[editable path="East/Viaduct11"]
+[editable path="East/Viaduct13"]
+[editable path="East/Viaduct14"]

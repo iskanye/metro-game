@@ -220,7 +220,7 @@ func tick(clock: float, nearest: int, observer: float, passenger_train: Node) ->
 			serial = i
 			x = train_x
 	service = is_service(serial)
-	side = direction * (-1 if Route.is_island(stop) else 1)
+	side = Route.platform_side(stop, line)
 	terminal = stop + direction not in range(Route.NAMES.size())
 	boarding = not service and phase >= OPEN and phase < LOCK
 	var approaching := phase < 0

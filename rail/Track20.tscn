@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://rail/RailBonds.glb" id="bonds"]
+
+[ext_resource type="Texture2D" path="res://surfaces/Metal009.jpg" id="steel"]
+[ext_resource type="Texture2D" path="res://surfaces/wood_floor_worn.jpg" id="timber"]
 [ext_resource type="Texture2D" path="res://surfaces/concrete_floor_worn_001.jpg" id="concrete"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/Track20Sleeper.res" id="mesh0"]
 [ext_resource type="ArrayMesh" path="res://rail/meshes/Track20Deck.res" id="mesh1"]
@@ -13,11 +17,19 @@ uv1_triplanar = true
 uv1_scale = Vector3(0.34, 0.34, 0.34)
 
 [sub_resource type="StandardMaterial3D" id="Steel"]
-albedo_color = Color(0.4471,0.4745,0.5216,1)
-roughness = 0.77
+albedo_color = Color(0.78, 0.811, 0.85, 1)
+albedo_texture = ExtResource("steel")
+uv1_triplanar = true
+uv1_scale = Vector3(0.49, 0.49, 0.49)
+metallic = 0.35
+roughness = 0.57
 
 [sub_resource type="StandardMaterial3D" id="Wood"]
-albedo_color = Color(0.2784,0.2078,0.2196,1)
+albedo_color = Color(0.58, 0.536, 0.503, 1)
+albedo_texture = ExtResource("timber")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.54, 0.54, 0.54)
 roughness = 0.77
 
 [sub_resource type="MultiMesh" id="Sleepers"]
@@ -49,3 +61,11 @@ visibility_range_end = 110.0
 visibility_range_end_margin = 8.0
 multimesh = SubResource("Sleepers")
 material_override = SubResource("Wood")
+
+[node name="Bonds" parent="." instance=ExtResource("bonds")]
+
+[node name="RailBonds" parent="Bonds" index="0"]
+cast_shadow = 0
+visibility_range_end = 36.0
+
+[editable path="Bonds"]

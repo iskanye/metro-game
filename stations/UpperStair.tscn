@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stations/models/TideFlight.glb" id="TideFlight"]
+
+[sub_resource type="BoxShape3D" id="Side"]
+size = Vector3(0.15, 5.25, 6.65)
+
+[sub_resource type="BoxShape3D" id="Back"]
+size = Vector3(3.2, 3.54, 0.08)
+
+[node name="UpperStair" type="Node3D" groups=["upper_stairs"]]
+
+[node name="Landing" type="Marker3D" parent="."]
+position = Vector3(0, 3.63, -6.6)
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-1.57, 2.65, -3.3)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="Left"]
+shape = SubResource("Side")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(1.57, 2.65, -3.3)
+collision_layer = 9
+
+[node name="Solid" type="CollisionShape3D" parent="Right"]
+shape = SubResource("Side")
+
+[node name="Footprint" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.77, -6.55)
+
+[node name="Solid" type="CollisionShape3D" parent="Footprint"]
+shape = SubResource("Back")
+[node name="Steps" parent="." instance=ExtResource("TideFlight")]
+position = Vector3(0, 0, 0)
