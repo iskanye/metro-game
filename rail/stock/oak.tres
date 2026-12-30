@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rail/stock/upholstery.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://surfaces/wood_floor_worn.jpg" id="fabric"]
+[ext_resource type="Texture2D" path="res://surfaces/wood_floor_worn_nor_gl.jpg" id="relief"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/fabric = ExtResource("fabric")
+shader_parameter/relief = ExtResource("relief")
+shader_parameter/grain = 0.27

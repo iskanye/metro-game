@@ -134,6 +134,23 @@ func _place(x: float, z: float, time := 0.0, track := -1) -> void:
 	await _frames(4)
 
 
+func _test_lenses(machine) -> void:
+	var colors := [Vector3(1, 0.044, 0.012), Vector3(1, 0.62, 0.016), Vector3(0.038, 1, 0.281)]
+	machine.set_running(true)
+	for phase in 3:
+		machine._process(0.1 if phase == 0 else 1.5)
+		for i in 9:
+			var aspect := machine.get_node("Aspect%d" % i) as OmniLight3D
+			var lens := aspect.get_node("Lens/SignalLens") as MeshInstance3D
+			var tint: Vector3 = lens.get_instance_shader_parameter(&"tint")
+			var lit := (i / 3 + i % 3) % 3 == phase
+			_check(aspect.visible == lit and lens.visible, "lens follows the active lamp")
+			_check(tint.is_equal_approx(colors[i % 3]), "red, amber, green from top to bottom")
+	machine.set_running(false)
+	for i in 9:
+		_check(not machine.get_node("Aspect%d" % i).visible, "standby lamps off")
+
+
 func _operate(yaw: float) -> void:
 	player.rotation.y = yaw
 	player.eyes.rotation.x = -0.23
@@ -144,6 +161,8 @@ func _operate(yaw: float) -> void:
 			break
 	_check(machine != null, "reachable switch")
 	if machine != null:
+		if machine.has_node("Semaphore0"):
+			_test_lenses(machine)
 		var work := machine.get_node("TaskLight") as OmniLight3D
 		var pilot := machine.get_node("Pilot") as OmniLight3D
 		_check(not work.visible and pilot.visible, "switch lit before start")
@@ -169,3 +188,35 @@ func _operate(yaw: float) -> void:
 		_check(not machine.active and not machine.sound.playing, "park machinery")
 	player.rotation.y = 0.0
 	player.eyes.rotation.x = 0.0
+
+
+func _test_catwalk(station: int) -> void:
+	var end := Route.workshop_end(station)
+	var side := Route.platform_side(station, 0)
+	var along := KEY_D if end > 0 else KEY_A
+	var back := KEY_A if end > 0 else KEY_D
+	var enter := KEY_S if side > 0 else KEY_W
+	var leave := KEY_W if side > 0 else KEY_S
+	var x := Route.station_x(station)
+	var time := (station - 2) * STATION_CYCLE + 40
+	await _place(x + end * 66, side * 1.94, time, 0)
+	_check(player.track == 0 and player.local_z() * side < 1.35, "clear of deck at rail level")
+	await _place(x + end * 57.6, side * 2.34, time)
+	await _walk(along, 450)
+	_check(player.track < 0 and absf(player.local_x() - end * 73.5) < 0.1, "walk beside rails")
+	_check((game.sky.ambient_light_energy < 0.04) == (station != Route.ORIGIN), "dark catwalk")
+	var approach := [147, 125, 249, 207, 147]
+	var frames: int = approach[station]
+	await _walk(enter, frames)
+	_check(player.local_z() * side > 6, "enter workshop through small door")
+	await _operate(PI if side > 0 else 0.0)
+	if station == 4:
+		await _walk(enter, 92)
+		_tap(KEY_F)
+		_check(player.seated and player.global_basis.z.z > 0.99, "seat faces projection")
+		_tap(KEY_F)
+		player.rotation.y = 0.0
+		await _walk(leave, 92)
+	await _walk(leave, frames)
+	await _walk(back, 450)
+	_check(player.track < 0 and absf(player.local_x()) < 59.0, "back along the same deck")

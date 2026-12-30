@@ -39,7 +39,20 @@ import_script/path="res://models/enamel.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://rail/stock/steel.tres",
+"use_external/path": "res://rail/stock/steel.tres"
+},
+"Enamel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://stations/veins.tres",
+"use_external/path": "res://stations/veins.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=0

@@ -112,10 +112,6 @@ func sit() -> void:
 	seated = true
 
 
-func island() -> bool:
-	return Route.is_island(station)
-
-
 func local_x() -> float:
 	return position.x - Route.station_x(station)
 
@@ -124,14 +120,12 @@ func local_z() -> float:
 	return position.z - Route.STOPS[station].z
 
 
-func place_on_platform(line: int, x: float, z: float) -> void:
+func place_on_platform(line: int, x: float) -> void:
 	seated = false
 	riding = null
 	track = -1
 	collision_mask = PLATFORM_MASK
-	var sign_z := 1 if line == 0 or island() else -1
-	if line == 0 and island() and z < 0.0:
-		sign_z = -1
+	var sign_z := Route.platform_side(station, line)
 	var center := Route.station_x(station)
 	x = clampf(x, center - 58.0, center + 58.0)
 	position = Route.point(line, x) + Vector3.BACK * sign_z * 2.85
@@ -144,8 +138,7 @@ func walk_tracks(train: Train) -> void:
 	# At a fixed X the walkway spans a wider Z interval on a diagonal.
 	var width := Vector2(1.0, Route.along(track, x).z).length()
 	var z := (position.z - center.z) / width
-	var ramp := absf(station_distance - 42.0) < 1.05
-	var sign_z := 1.0 if track == 0 or island() else -1.0
+	var sign_z := Route.platform_side(station, track)
 	var in_station := station_distance <= 60.5
 	var branch := Route.has_spur(track, x)
 	# A passing train automatically guides a walker to the recessed walkway.
@@ -153,24 +146,26 @@ func walk_tracks(train: Train) -> void:
 	var margin := 20.0 if train.service else 33.2
 	var approaching: bool = (x - train.position.x) * train.direction >= 0
 	var clearance := margin + (16.0 if approaching else 0.0)
-	var refuge := -1.0 if track == 0 else 1.0
+	# At rail level the cantilever occupies one shoulder of the approach.
+	var beside_deck := (
+		track == 0 and local_x() * Route.workshop_end(station) > 60.5 and station_distance < 80.0
+	)
+	if beside_deck:
+		z = minf(z * sign_z, 1.34) * sign_z
 	if in_station:
 		if separation < clearance:
-			place_on_platform(track, x, z if not island() or track == 1 else 1.0)
+			place_on_platform(track, x)
 			return
-		var floor_limit := 1.269
-		if ramp and z * sign_z >= 1.57:
+		if station_distance < 59.0 and z * sign_z >= 1.54:
 			collision_mask = PLATFORM_MASK
 			track = -1
 			position = center + Vector3.BACK * sign_z * 2.07
 			return
-		if sign_z > 0:
-			z = clampf(z, -floor_limit, 1.58 if ramp else floor_limit)
-		else:
-			z = clampf(z, -1.58 if ramp else -floor_limit, floor_limit)
+		z = clampf(z * sign_z, -1.269, 1.54 if station_distance < 59.0 else 1.269) * sign_z
 	elif separation < clearance and absf(z) < 1.96:
-		if z * refuge < 0:
-			refuge = -refuge
+		var refuge: float = -sign_z if beside_deck else signf(z)
+		if refuge == 0:
+			refuge = -1 if track == 0 else 1
 		z = move_toward(z, refuge * 1.97, 0.28)
 		if separation < margin + 1.1:
 			z = refuge * 1.97
@@ -179,8 +174,7 @@ func walk_tracks(train: Train) -> void:
 			z = maxf(z, -1.968)
 		if not branch or track == 1:
 			z = minf(z, 1.968)
-	var height := -1.08 + (1.08 * clampf((z * sign_z - 0.1) / 1.44, 0, 1) if ramp else 0.0)
-	position = center + Vector3(0, height, z * width)
+	position = center + Vector3(0, -1.08, z * width)
 
 
 func walk_upstairs(previous: Vector3) -> bool:
@@ -216,7 +210,7 @@ func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 	var z := local_z()
 	var origin: Vector3 = Route.STOPS[station]
 	var previous_z := previous.z - origin.z
-	var far_landing := -10.30 if island() else -14.76
+	var far_landing := -14.76
 	if stair != 0.0:
 		position.x = clampf(position.x, stair - 1.026, stair + 1.026)
 		position.y = origin.y - 4.3 * clampf(minf(12.05 - z, z - far_landing) / 6.6, 0.0, 1.0)
@@ -227,7 +221,7 @@ func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 	if walk_upstairs(previous):
 		return
 	if (
-		station != Route.POOL
+		station == Route.ORIGIN
 		and absf(absf(x) - 36.0) < 1.049
 		and z > far_landing
 		and z < 12.05
@@ -240,16 +234,17 @@ func walk_platform(previous: Vector3, trains: Array[Train]) -> void:
 		var car := trains[lane]
 		var center := Route.point(lane, position.x).z
 		var d := position.z - center
-		var ramp_side := 1 if lane == 0 or island() else -1
+		var side := Route.platform_side(station, lane)
 		if (
-			absf(absf(x) - 42.0) < 1.02
-			and d * ramp_side <= 1.95
-			and d * ramp_side > 0
+			absf(x) < 59.0
+			and d * side <= 1.81
+			and d * side > 0
 			and absf(car.position.x - position.x) > 51
 		):
 			track = lane
 			collision_mask = TRACK_MASK
-			position.z = center + ramp_side * 1.52
+			position.z = center + side * 1.28
+			walk_tracks(car)
 			return
 		if absf(d) > 1.81:
 			continue
@@ -341,7 +336,7 @@ func follow_train(car: Train, coach: Node3D, before: Transform3D, was_open: bool
 		if was_open and not car.boarding:
 			if car.terminal:
 				var door_x := clampf(snappedf(passenger.x, 6.0), -6.0, 6.0)
-				place_on_platform(car.line, coach.global_position.x + door_x, car.side)
+				place_on_platform(car.line, coach.global_position.x + door_x)
 				return
 			passenger.z = clampf(passenger.z, -1.045, 1.045)
 		position = coach.to_global(passenger)

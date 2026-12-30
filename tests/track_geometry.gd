@@ -2,13 +2,13 @@ extends RefCounted
 
 const Route := preload("res://rail/line.gd")
 # Cross sections in route order. Each point gives the transverse offset and soffit height.
-const ISLAND := [Vector2(-18.4, 4.79), Vector2(-9.17, 7.0), Vector2(-4.0, 4.79)]
+const ISLAND := [Vector2(-18.4, 4.79), Vector2(-9.17, 7.0), Vector2(-4.0, 4.79), Vector2(0, 4.79)]
 const CEILINGS := [
-	ISLAND + [Vector2(0, 7.45), Vector2(11, 7.754)],
-	ISLAND + [Vector2(0, 6.289)],
+	ISLAND,
+	ISLAND,
 	[Vector2(-14, 4.62), Vector2(4.8, 5.023)],
 	[Vector2(-14, 4.23), Vector2(-5, 6), Vector2(0, 6), Vector2(6, 6)],
-	ISLAND + [Vector2(0, 7.45), Vector2(11, 6.87)],
+	ISLAND,
 ]
 
 
@@ -73,9 +73,10 @@ static func passages_fit(building: Node3D, station: int) -> bool:
 	var parts := platforms.find_children("*", "MeshInstance3D", true, false)
 	if station == Route.POOL:
 		return _pool_passages_fit(platforms, parts)
-	var far := -3.70 if Route.is_island(station) else -8.16
+	if Route.is_island(station):
+		return true
 	for x in [-36.0, 36.0]:
-		for z in [far, 5.45]:
+		for z in [-8.16, 5.45]:
 			var along := Vector3.BACK * signf(z)
 			for offset in [-1.12, 0.0, 1.12]:
 				var lip := platforms.to_global(Vector3(x + offset, -1.27, z))
@@ -107,22 +108,29 @@ static func _pool_passages_fit(platforms: Node3D, parts: Array) -> bool:
 	return true
 
 
-static func coffers_fit(building: Node3D) -> bool:
+static func catwalk_fits(building: Node3D, station: int) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
-	for i in 30:
-		var lamp: MeshInstance3D = building.get_node("Coffer%d" % i)
-		var rim: MeshInstance3D = building.get_node("CofferRim%d" % i)
-		var bounds := lamp.transform * lamp.get_aabb()
-		var trim := rim.transform * rim.get_aabb()
-		if absf(bounds.position.y - trim.end.y) > 0.001:
+	var end := Route.workshop_end(station)
+	var side := Route.platform_side(station, 0)
+	for step in range(118, 150):
+		var x := 0.5 * step
+		var point := building.to_global(Vector3(end * x, 0, side * 2.34))
+		if not _intersects(parts, point + Vector3.UP * 0.06, point + Vector3.DOWN * 0.06):
 			return false
-		# Check the full radius at the widest part of the neighbouring capitals.
-		var center := building.to_global(Vector3(lamp.position.x, 6.24, lamp.position.z))
-		var radius := maxf(bounds.size.z, trim.size.z) * 0.5
-		for side: int in [-1, 1]:
-			var end := center + Vector3.BACK * side * (radius + 0.03)
-			if _intersects(parts, center, end, lamp):
+		for offset in [-0.24, 0.24]:
+			var foot: Vector3 = point + Vector3.BACK * offset
+			if _intersects(parts, foot + Vector3.UP * 0.1, foot + Vector3.UP * 1.94):
 				return false
+		# No wall between the walkway and the passing train above the handrail.
+		var eye := point + Vector3.UP * 1.58
+		if (
+			station != Route.ORIGIN
+			and x >= 61
+			and not _intersects(parts, eye, eye + Vector3.UP * 3.0)
+		):
+			return false
+		if _intersects(parts, eye, eye + Vector3.FORWARD * side * 2.34):
+			return false
 	return true
 
 
@@ -178,30 +186,33 @@ static func drain_fits(drain: MeshInstance3D, half_length: float) -> bool:
 
 
 static func portal_fits(building: Node3D, z: float, side: int) -> bool:
-	var portals: MeshInstance3D = building.get_node("Platforms/Portals")
-	var faces: PackedVector3Array = portals.transform * portals.mesh.get_faces()
-	var center := Vector3(60 * side, 0, z)
-	var along := Vector3.RIGHT * 2.0
-	for height: float in [0.9, 3.1, 4.3, 5.2]:
-		var p := center + Vector3.UP * height
-		if _blocked(faces, p - along, p + along) != (height > 3.92):
-			return false
-	# Both jambs and both shoulders must follow the same profile about the track.
-	var front := center - Vector3.RIGHT * side * 0.45
-	var depth := Vector3.RIGHT * 0.15
-	for section: Vector2 in [Vector2(1.94, 0.9), Vector2(1.55, 3.1), Vector2(0.92, 3.6)]:
-		for direction: int in [-1, 1]:
-			var edge := front + Vector3(0, section.y, section.x * direction)
-			var margin := Vector3.BACK * 0.04 * direction
-			if _blocked(faces, edge - margin - depth, edge - margin + depth):
-				return false
-			if not _blocked(faces, edge + margin - depth, edge + margin + depth):
-				return false
-	# A separate end wall can mask a correctly shaped portal just above the railing.
+	var portals := building.get_node("Platforms/Portals")
+	var center := Vector3(60 * side, 0.9, z)
+	var along := Vector3.RIGHT * 0.64
+	var key := ("West" if side < 0 else "East") + ("1" if z == 0 else "2")
+	var portal: Node3D = portals.get_node(key)
+	var rim := portal.get_child(0) as MeshInstance3D
+	var faces: PackedVector3Array = portal.transform * rim.transform * rim.mesh.get_faces()
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
-	for offset in [-1.6, 1.6]:
-		var p := center + Vector3(0, 2.92, offset)
-		if _intersects(parts, building.to_global(p - along), building.to_global(p + along)):
+	# Probe the inside and outside of every facet, including the ring below rail level.
+	for i in 40:
+		var angle := TAU * (i + 0.5) / 40.0
+		var radial := Vector3(0, sin(angle), cos(angle))
+		var inside := center + radial * 2.84
+		var outside := center + radial * 2.92
+		if _blocked(faces, inside - along, inside + along):
+			return false
+		if not _blocked(faces, outside - along, outside + along):
+			return false
+		# Neither the station wall nor the lining may cut into the clear opening.
+		if inside.y > 0.12:
+			if _intersects(
+				parts, building.to_global(inside - along), building.to_global(inside + along)
+			):
+				return false
+	for height in [0.9, 3.1, 4.3, 5.2]:
+		var p := Vector3(center.x, height, z)
+		if _blocked(faces, p - along, p + along) != (height > 3.8):
 			return false
 	return true
 
@@ -316,15 +327,13 @@ static func benches_fit(building: Node3D) -> bool:
 	return count > 0 and count % 2 == 0
 
 
-static func enclosed(building: Node3D) -> bool:
+static func enclosed(building: Node3D, island: bool) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
 	if building.has_node("GalleryWall"):
 		return false
 	for x in range(-59, 60, 2):
-		if absf(x - 37.5) < 1.8:
-			continue
 		for y in [0.2, 1.6, 3.26]:
-			var p := building.to_global(Vector3(x, y, 15))
+			var p := building.to_global(Vector3(x, y, 3.145 if island else 15))
 			if not _intersects(parts, p + Vector3.FORWARD, p + Vector3.BACK):
 				return false
 	return true

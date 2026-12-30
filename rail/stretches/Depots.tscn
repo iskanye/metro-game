@@ -20,6 +20,9 @@ position = Vector3(-5150, 0, 0)
 [node name="Tunnel04" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(5150, 0, 0)
 
+[node name="Bay0" parent="East/Tunnel04/Trim"]
+visible = false
+
 [node name="Tunnel05" parent="East" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(5250, 0, 0)
 
@@ -45,3 +48,5 @@ position = Vector3(5250, 0, 0)
 
 [node name="Tunnel06" parent="West" groups=["line_sections"] instance=ExtResource("Section0")]
 position = Vector3(5350, 0, 0)
+
+[editable path="East/Tunnel04"]

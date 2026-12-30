@@ -39,9 +39,11 @@ func update_view() -> void:
 	if walker.track >= 0 or walker.riding:
 		var distance := absf(walker.local_x()) - 60.0
 		darkness = smoothstep(0.0, TUNNEL_FADE, minf(distance, cover))
-	elif walker.station != Route.ORIGIN and walker.local_z() > 15.0:
-		# The workshops open through the east wall, away from the escalators.
-		darkness = 0.86 * smoothstep(60.0, 66.0, walker.local_x())
+	elif walker.station != Route.ORIGIN:
+		# The walk extends alongside track one. Only the room beyond the door has work lights.
+		var depth := walker.local_x() * Route.workshop_end(walker.station) - 60.0
+		darkness = smoothstep(0.0, 5.0, depth)
+		darkness *= 1.0 - 0.14 * smoothstep(3.0, 5.5, absf(walker.local_z()))
 	if darkness != shade:
 		shade = darkness
 		sky.ambient_light_energy = lerpf(ambient, 0.008, darkness)

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://rail/stock/saloon.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://surfaces/wood_floor_worn.jpg" id="decking"]
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/decking = ExtResource("decking")
+shader_parameter/timber = true

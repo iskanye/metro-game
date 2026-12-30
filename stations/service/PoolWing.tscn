@@ -1,9 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://art/tile.png" id="e0"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade3.res" id="mesh0"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade4.res" id="mesh1"]
-[ext_resource type="ArrayMesh" path="res://stations/service/meshes/MalachiteWingFacade5.res" id="mesh2"]
+[ext_resource type="PackedScene" path="res://stations/service/Approach.glb" id="Approach"]
+[ext_resource type="PackedScene" path="res://stations/service/MaintenanceDoor.glb" id="MaintenanceDoor"]
+[ext_resource type="PackedScene" path="res://stations/service/Catwalk.glb" id="Catwalk"]
 [ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
 [ext_resource type="PackedScene" path="res://stations/service/Desk.glb" id="Desk"]
 [ext_resource type="PackedScene" path="res://stations/service/Scope.glb" id="Scope"]
@@ -17,19 +16,6 @@
 
 [sub_resource type="ShaderMaterial" id="SettlingBedsEffect"]
 shader = ExtResource("effect")
-
-[sub_resource type="BoxShape3D" id="s0"]
-size = Vector3(0.4, 3.2, 23.65)
-
-[sub_resource type="BoxShape3D" id="s1"]
-size = Vector3(0.4, 3.2, 6.25)
-
-[sub_resource type="StandardMaterial3D" id="s2"]
-albedo_color = Color(0.4431,0.7451,0.8941,1)
-roughness = 0.77
-albedo_texture = ExtResource("e0")
-uv1_triplanar = true
-uv1_scale = Vector3(0.45, 0.45, 0.45)
 
 [sub_resource type="BoxShape3D" id="Guard1"]
 size = Vector3(4.463, 2.52, 0.146)
@@ -76,38 +62,92 @@ size = Vector3(2.75, 1.74, 4.98)
 [sub_resource type="BoxShape3D" id="Guard15"]
 size = Vector3(7.82, 1.74, 0.74)
 
+[sub_resource type="BoxShape3D" id="Handrail"]
+size = Vector3(14.61, 2.4, 0.07)
+
+[sub_resource type="BoxShape3D" id="Stop"]
+size = Vector3(0.083, 2.4, 1.32)
+
+[sub_resource type="BoxShape3D" id="Outer"]
+size = Vector3(12.9, 2.4, 0.27)
+
+[sub_resource type="BoxShape3D" id="Inner"]
+size = Vector3(1.09, 2.4, 0.27)
+
+[sub_resource type="BoxShape3D" id="Leaf"]
+size = Vector3(0.126, 2.4, 1.31)
+
 [node name="PoolWing" type="Node3D"]
 
-[node name="EastEdge" type="StaticBody3D" parent="."]
-position = Vector3(59.78, 1.6, 13.275)
+[node name="Catwalk" parent="." instance=ExtResource("Catwalk")]
+scale = Vector3(-1, 1, 1)
 
-[node name="Solid" type="CollisionShape3D" parent="EastEdge"]
-shape = SubResource("s0")
+[node name="MaintenanceDoor" parent="." instance=ExtResource("MaintenanceDoor")]
 
-[node name="WindowEdge" type="StaticBody3D" parent="."]
-position = Vector3(59.78, 1.6, 31.025)
+[node name="Approach" parent="." instance=ExtResource("Approach")]
+scale = Vector3(-1, 1, 1)
 
-[node name="Solid" type="CollisionShape3D" parent="WindowEdge"]
-shape = SubResource("s1")
+[node name="Handrail" type="StaticBody3D" parent="."]
+position = Vector3(5.64, 1.2, 1.278)
 
-[node name="Part6" type="MeshInstance3D" parent="."]
-position = Vector3(60, 3.95, 13.35)
-mesh = ExtResource("mesh0")
-material_override = SubResource("s2")
+[node name="Solid" type="CollisionShape3D" parent="Handrail"]
+shape = SubResource("Handrail")
 
-[node name="Part7" type="MeshInstance3D" parent="."]
-position = Vector3(60, 3.95, 30.95)
-mesh = ExtResource("mesh1")
-material_override = SubResource("s2")
+[node name="Stop" type="StaticBody3D" parent="."]
+position = Vector3(-1.64, 1.2, 0.665)
 
-[node name="Part8" type="MeshInstance3D" parent="."]
-position = Vector3(60, 5.33, 26.5)
-mesh = ExtResource("mesh2")
-material_override = SubResource("s2")
+[node name="Solid" type="CollisionShape3D" parent="Stop"]
+shape = SubResource("Stop")
+
+[node name="Outer" type="StaticBody3D" parent="."]
+position = Vector3(7.08, 1.2, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Outer"]
+shape = SubResource("Outer")
+
+[node name="Inner" type="StaticBody3D" parent="."]
+position = Vector3(-1.175, 1.2, 0)
+
+[node name="Solid" type="CollisionShape3D" parent="Inner"]
+shape = SubResource("Inner")
+
+[node name="Leaf" type="StaticBody3D" parent="."]
+position = Vector3(-0.563, 1.2, -0.56)
+
+[node name="Solid" type="CollisionShape3D" parent="Leaf"]
+shape = SubResource("Leaf")
+
+[node name="Pilot" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.24, 0.71)
+light_color = Color(1, 0.74, 0.47, 1)
+light_energy = 0.67
+omni_range = 2.88
+omni_attenuation = 1.12
+distance_fade_enabled = true
+distance_fade_begin = 28
+distance_fade_length = 9
+
+[node name="Marker" type="OmniLight3D" parent="."]
+position = Vector3(5.36, 1.88, 0.349)
+light_color = Color(1, 0.74, 0.47, 1)
+light_energy = 0.22
+omni_range = 2.48
+omni_attenuation = 1.12
+distance_fade_enabled = true
+distance_fade_begin = 28
+distance_fade_length = 9
+
+[node name="Apron" type="OmniLight3D" parent="."]
+position = Vector3(10.94, 1.94, 0.34)
+light_color = Color(1, 0.74, 0.47, 1)
+light_energy = 0.23
+omni_range = 2.96
+omni_attenuation = 1.12
+distance_fade_enabled = true
+distance_fade_begin = 28
+distance_fade_length = 9
 
 [node name="Apparatus" type="Node3D" parent="." node_paths=PackedStringArray("instrument") groups=["machines"]]
-position = Vector3(60, 0, 26.5)
-rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("operator")
 instrument = NodePath("SettlingBeds/SettlingBeds")
 angular_speed = Vector3(0, 0, 1.0472)

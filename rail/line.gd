@@ -33,6 +33,15 @@ static func is_island(station: int) -> bool:
 	return station in ISLANDS
 
 
+static func platform_side(station: int, lane: int) -> int:
+	var direction := 1 if lane == 0 else -1
+	return -direction if is_island(station) else direction
+
+
+static func workshop_end(station: int) -> int:
+	return -1 if station == 1 else 1
+
+
 static func point(lane: int, x: float) -> Vector3:
 	var station := nearest_station(x)
 	var center: Vector3 = STOPS[station]

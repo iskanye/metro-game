@@ -17,6 +17,9 @@ script = ExtResource("alignment")
 [node name="Tunnel01" parent="East" groups=["line_sections"] instance=ExtResource("Section2")]
 position = Vector3(2630, 0, 0)
 
+[node name="Bay0" parent="East/Tunnel01/Trim"]
+visible = false
+
 [node name="Tunnel02" parent="East" groups=["line_sections"] instance=ExtResource("Section2")]
 position = Vector3(2730, 0, 0)
 
@@ -161,3 +164,5 @@ position = Vector3(4830, 0, 0)
 
 [node name="Tunnel24" parent="West" groups=["line_sections"] instance=ExtResource("Section1")]
 position = Vector3(4930, 0, 0)
+
+[editable path="East/Tunnel01"]

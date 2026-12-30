@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="Shader" path="res://stations/paving.gdshader" id="paving"]
 [ext_resource type="PackedScene" path="res://stations/TideHall.tscn" id="hall"]
 
 [ext_resource type="ArrayMesh" path="res://stations/meshes/TrackDrain120.res" id="Drain"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PoolPortals.res" id="Portals"]
+[ext_resource type="PackedScene" path="res://stations/models/RoundPortal.glb" id="round"]
 [ext_resource type="PackedScene" path="res://rail/PassageBed.tscn" id="e0"]
 [ext_resource type="Texture2D" path="res://surfaces/grey_tiles.jpg" id="e1"]
 [ext_resource type="Texture2D" path="res://art/tile.png" id="e2"]
 [ext_resource type="Texture2D" path="res://art/fresco3.png" id="e3"]
-[ext_resource type="Texture2D" path="res://art/iron.png" id="e4"]
 [ext_resource type="PackedScene" path="res://stations/Bench.tscn" id="e5"]
 [ext_resource type="Texture2D" path="res://art/era3.png" id="e6"]
 [ext_resource type="Texture2D" path="res://art/map3.png" id="e7"]
@@ -26,7 +26,6 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsMalachiteBeam80.res" id="mesh12"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform3.res" id="mesh16"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform5.res" id="mesh17"]
-[ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform6.res" id="mesh18"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform8.res" id="mesh20"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform13.res" id="mesh21"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform15.res" id="mesh22"]
@@ -34,13 +33,11 @@
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform20.res" id="mesh24"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform21.res" id="mesh25"]
 [ext_resource type="ArrayMesh" path="res://stations/meshes/PlatformsPoolPlatform22.res" id="mesh26"]
-[sub_resource type="StandardMaterial3D" id="s0"]
-albedo_color = Color(0.7961,0.8706,0.9922,1)
-roughness = 0.77
-albedo_texture = ExtResource("e1")
-uv1_triplanar = true
-uv1_scale = Vector3(0.34, 0.34, 0.34)
-uv1_world_triplanar = true
+[sub_resource type="ShaderMaterial" id="s0"]
+shader = ExtResource("paving")
+shader_parameter/paving = ExtResource("e1")
+shader_parameter/tint = Color(0.7961,0.8706,0.9922,1)
+shader_parameter/repeat_scale = 0.34
 
 [sub_resource type="StandardMaterial3D" id="s4"]
 albedo_color = Color(0.4431,0.7451,0.8941,1)
@@ -61,13 +58,6 @@ albedo_color = Color(1.0,1.0,1.0,1)
 roughness = 0.77
 albedo_texture = ExtResource("e3")
 shading_mode = 0
-
-[sub_resource type="StandardMaterial3D" id="s36"]
-albedo_color = Color(0.6431,0.5725,0.4627,1)
-roughness = 0.77
-albedo_texture = ExtResource("e4")
-uv1_triplanar = true
-uv1_scale = Vector3(1.4, 1.4, 1.4)
 
 [sub_resource type="BoxShape3D" id="s50"]
 size = Vector3(0.36, 4.39, 0.36)
@@ -130,8 +120,8 @@ mesh = ExtResource("mesh5")
 material_override = SubResource("s0")
 
 [node name="Part172" type="MeshInstance3D" parent="."]
-position = Vector3(-59.78, 1.6, -12.66)
-scale = Vector3(1, 1, 0.925764)
+position = Vector3(-59.78, 1.6, -13.07)
+scale = Vector3(1, 1, 0.83625)
 mesh = ExtResource("mesh6")
 material_override = SubResource("s4")
 
@@ -162,8 +152,8 @@ mesh = ExtResource("mesh5")
 material_override = SubResource("s0")
 
 [node name="Part394" type="MeshInstance3D" parent="."]
-position = Vector3(59.78, 1.6, -12.66)
-scale = Vector3(1, 1, 0.925764)
+position = Vector3(59.78, 1.6, -13.07)
+scale = Vector3(1, 1, 0.83625)
 mesh = ExtResource("mesh6")
 material_override = SubResource("s4")
 
@@ -710,13 +700,6 @@ mesh = ExtResource("mesh17")
 surface_material_override/0 = SubResource("s34")
 surface_material_override/1 = SubResource("Lit")
 
-[node name="Platform6" type="MeshInstance3D" parent="."]
-position = Vector3(-42, -0.288, -2.188)
-mesh = ExtResource("mesh18")
-surface_material_override/0 = SubResource("s36")
-surface_material_override/1 = SubResource("Lit")
-surface_material_override/2 = SubResource("Paint")
-
 [node name="Platform8" type="MeshInstance3D" parent="."]
 position = Vector3(-45.542, 2.253, -11)
 mesh = ExtResource("mesh20")
@@ -735,13 +718,6 @@ position = Vector3(57.821, 3.449, -11.344)
 mesh = ExtResource("mesh22")
 surface_material_override/0 = SubResource("s34")
 surface_material_override/1 = SubResource("Lit")
-
-[node name="Platform16" type="MeshInstance3D" parent="."]
-position = Vector3(42, -0.288, -2.188)
-mesh = ExtResource("mesh18")
-surface_material_override/0 = SubResource("s36")
-surface_material_override/1 = SubResource("Lit")
-surface_material_override/2 = SubResource("Paint")
 
 [node name="Platform18" type="MeshInstance3D" parent="."]
 position = Vector3(44.542, 2.253, -11)
@@ -780,10 +756,23 @@ position = Vector3(0, 0, -3.1)
 mesh = ExtResource("Drain")
 material_override = SubResource("Paint")
 
-[node name="Portals" type="MeshInstance3D" parent="."]
-mesh = ExtResource("Portals")
-surface_material_override/0 = SubResource("Paint")
-surface_material_override/1 = SubResource("Lit")
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="West1" parent="Portals" instance=ExtResource("round")]
+position = Vector3(-60, 0, 0)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="West2" parent="Portals" instance=ExtResource("round")]
+position = Vector3(-60, 0, -6.2)
+rotation = Vector3(0, 1.57079633, 0)
+
+[node name="East1" parent="Portals" instance=ExtResource("round")]
+position = Vector3(60, 0, 0)
+rotation = Vector3(0, -1.57079633, 0)
+
+[node name="East2" parent="Portals" instance=ExtResource("round")]
+position = Vector3(60, 0, -6.2)
+rotation = Vector3(0, -1.57079633, 0)
 
 [node name="TideHall" parent="." instance=ExtResource("hall")]
 position = Vector3(-12, 0, 0)

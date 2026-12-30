@@ -57,7 +57,7 @@ font_size = 44
 outline_size = 0
 horizontal_alignment = 0
 modulate = Color(0.2, 0.33, 0.41, 1)
-text = "Поезда отправляются автоматически.\nВремя ожидания смотрите на табло.\nСпуск на пути — у краёв платформы."
+text = "Поезда отправляются автоматически.\nВремя ожидания смотрите на табло.\nВ тоннеле пригодится фонарь."
 
 [node name="Gamepad" type="Node3D" parent="."]
 visible = false

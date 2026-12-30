@@ -1,65 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://stations/details/Flotilla.tscn" id="e0"]
-[ext_resource type="ArrayMesh" path="res://stations/details/meshes/RiverDetailsDecor2.res" id="mesh3"]
-
-[sub_resource type="StandardMaterial3D" id="Paint"]
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-roughness = 0.77
 
 [node name="RiverDetails" type="Node3D"]
 
 [node name="Flotilla" instance=ExtResource("e0") parent="."]
-position = Vector3(-9, 0, 29)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Soda" type="Node3D" parent="."]
-position = Vector3(-33, 0, 28.573)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Part214" type="Label3D" parent="Soda"]
-position = Vector3(0, 1.89, 0.097)
-pixel_size = 0.00152
-font_size = 44
-outline_size = 2
-modulate = Color(1.0,0.8667,0.6392,1)
-text = "ГАЗИРОВАННАЯ ВОДА"
-
-[node name="Part222" type="Label3D" parent="Soda"]
-position = Vector3(0.283, 1.138, 0.102)
-pixel_size = 0.00165
-font_size = 44
-outline_size = 2
-modulate = Color(0.1098,0.1882,0.1922,1)
-text = "3 коп."
-
-[node name="Lemonade" type="Node3D" parent="."]
-position = Vector3(33, 0, 28.573)
-rotation = Vector3(0, 3.14159, 0)
-
-[node name="Part226" type="Label3D" parent="Lemonade"]
-position = Vector3(0, 1.89, 0.097)
-pixel_size = 0.00152
-font_size = 44
-outline_size = 2
-modulate = Color(1.0,0.8667,0.6392,1)
-text = "ЛИМОНАД"
-
-[node name="Part234" type="Label3D" parent="Lemonade"]
-position = Vector3(0.283, 1.138, 0.102)
-pixel_size = 0.00165
-font_size = 44
-outline_size = 2
-modulate = Color(0.1098,0.1882,0.1922,1)
-text = "3 коп."
-
-[node name="Decor2" type="MeshInstance3D" parent="Soda"]
-position = Vector3(0.018, 1.427, 0.099)
-mesh = ExtResource("mesh3")
-surface_material_override/0 = SubResource("Paint")
-
-[node name="Decor3" type="MeshInstance3D" parent="Lemonade"]
-position = Vector3(0.018, 1.427, 0.099)
-mesh = ExtResource("mesh3")
-surface_material_override/0 = SubResource("Paint")
+position = Vector3(59.04, 0, 11.31)
+rotation = Vector3(0, -1.570796, 0)
