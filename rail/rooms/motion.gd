@@ -3,6 +3,7 @@ extends Node3D
 ## the working light. A second press parks the equipment.
 
 @export var instrument: MeshInstance3D
+@export var panel_button: Marker3D
 @export var angular_speed := Vector3.ZERO
 @export var stroke := Vector3.ZERO
 @export var cycle := 6.0
@@ -11,7 +12,7 @@ extends Node3D
 var elapsed := 0.0
 var active := false
 
-@onready var button: Node3D = $Switch
+@onready var button: Node3D = panel_button if panel_button else $Switch
 @onready var part: Node3D = $Moving
 @onready var home := part.transform
 @onready var sound: AudioStreamPlayer3D = $Machinery
@@ -26,8 +27,20 @@ func _ready() -> void:
 
 
 func operate(eyes: Camera3D) -> bool:
-	var offset := button.global_position + Vector3.UP - eyes.global_position
-	if offset.length_squared() > 7.84 or -eyes.global_basis.z.dot(offset.normalized()) < 0.33:
+	# Legacy pedestals have their origin at the floor. Built-in buttons face local +Z.
+	var target := button.global_position
+	if panel_button:
+		if button.to_local(eyes.global_position).z <= 0.0:
+			return false
+	else:
+		target += Vector3.UP
+	var offset := target - eyes.global_position
+	var reach := 1.85 if panel_button else 2.8
+	var alignment := 0.63 if panel_button else 0.33
+	if (
+		offset.length_squared() > reach * reach
+		or -eyes.global_basis.z.dot(offset.normalized()) < alignment
+	):
 		return false
 	set_running(not active)
 	return true

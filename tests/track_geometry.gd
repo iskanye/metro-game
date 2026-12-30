@@ -131,6 +131,27 @@ static func stair_clearance(steps: Node3D, landings: PackedVector2Array) -> bool
 	return true
 
 
+static func room_enclosed(room: Node3D, eye: Vector3) -> bool:
+	# Cast from the working position against the actual walls, floor, glass and ceiling.
+	var shell := room.get_node("Architecture").get_child(0) as MeshInstance3D
+	var geometry := shell.mesh.generate_triangle_mesh()
+	var origin := shell.to_local(eye)
+	for i in 1024:
+		var y := 1.0 - (i + 0.5) / 512.0
+		var radius := sqrt(1.0 - y * y)
+		var azimuth := TAU * i * 0.61803398875
+		var ray := Vector3(radius * cos(azimuth), y, radius * sin(azimuth))
+		if geometry.intersect_segment(origin, origin + ray * 10.0) != null:
+			continue
+		# The only opening is the door at local Z = 0.
+		if ray.z <= 0.0:
+			return false
+		var door := origin - ray * origin.z / ray.z
+		if absf(door.x) > 0.71 or door.y < -0.01 or door.y > 2.25:
+			return false
+	return true
+
+
 static func catwalk_fits(building: Node3D, station: int) -> bool:
 	var parts := building.find_children("*", "MeshInstance3D", true, false)
 	var end := Route.workshop_end(station)

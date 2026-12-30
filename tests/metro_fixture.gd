@@ -260,15 +260,37 @@ func _ride_hoist(descend: bool) -> void:
 	_check(is_equal_approx(player.position.y, 21.6 if descend else 30.0), "lift landing")
 
 
+func _panel(room: String) -> void:
+	var machine := game.find_child(room, true, false)
+	var key := machine.panel_button as Marker3D
+	_check(key.get_parent() == machine.instrument.get_parent(), "button on the equipment")
+	_check(not machine.has_node("Switch") and not machine.has_node("Stand"), "no podium")
+	_check(Geometry.room_enclosed(machine, player.eyes.global_position), room + " enclosure")
+	var facing := player.position.direction_to(key.global_position)
+	var yaw := atan2(-facing.x, -facing.z)
+	player.rotation.y = yaw + PI
+	_tap(KEY_E)
+	_check(not machine.active, "look at the panel to start")
+	await _operate(yaw)
+
+
 func _test_quay_hall() -> void:
 	await _place(-36, 13.07)
 	await _walk(KEY_W, 180)
 	await _walk(KEY_A, 98)
-	await _walk(KEY_W, 84)
-	_check(player.position.z < -7.8 and is_equal_approx(player.position.y, -4.3), "gate office")
-	await _operate(0.0)
-	await _walk(KEY_S, 84)
-	await _walk(KEY_A, 168)
+	await _walk(KEY_W, 90)
+	_check(player.position.z < -8.4 and is_equal_approx(player.position.y, -4.3), "gate office")
+	await _walk(KEY_D, 41)
+	await _panel("GateOffice")
+	await _walk(KEY_A, 41)
+	await _walk(KEY_S, 90)
+	await _walk(KEY_D, 41)
+	await _walk(KEY_W, 60)
+	var office := game.find_child("GateOffice", true, false)
+	_tap(KEY_E)
+	_check(not office.active, "no operation through the cashier window")
+	await _walk(KEY_S, 60)
+	await _walk(KEY_A, 209)
 	_check(player.position.x < -57 and player.track < 0, "ticket hall below tracks")
 	await _walk(KEY_D, 266)
 	await _walk(KEY_W, 180)

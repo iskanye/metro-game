@@ -5,7 +5,6 @@
 [ext_resource type="Material" path="res://surfaces/Metal009.tres" id="metal"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Spray.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://stations/service/WashRoom.glb" id="WashRoom"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
 [ext_resource type="PackedScene" path="res://stations/service/Brush.glb" id="Brush"]
 [ext_resource type="PackedScene" path="res://stations/service/Scrubber.glb" id="Scrubber"]
 
@@ -13,50 +12,50 @@
 shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="LeftWall"]
-size = Vector3(0.18, 2.52, 5.45)
+size = Vector3(0.18, 2.52, 6.374)
 
 [sub_resource type="BoxShape3D" id="BackWall"]
-size = Vector3(3.48, 2.52, 0.17)
+size = Vector3(3.487, 2.52, 0.17)
 
 [sub_resource type="BoxShape3D" id="LeftReturn"]
-size = Vector3(0.94, 2.52, 0.2)
+size = Vector3(0.925, 2.52, 0.2)
 
 [sub_resource type="BoxShape3D" id="RightReturn"]
-size = Vector3(1.18, 2.52, 0.2)
+size = Vector3(1.202, 2.52, 0.2)
 
 [sub_resource type="BoxShape3D" id="Door"]
 size = Vector3(0.099, 2.16, 1.32)
-
-[sub_resource type="BoxShape3D" id="Stand"]
-size = Vector3(0.43, 1.08, 0.46)
 
 [sub_resource type="BoxShape3D" id="Sink"]
 size = Vector3(0.72, 1.66, 1.33)
 
 [sub_resource type="BoxShape3D" id="Buckets"]
-size = Vector3(1.05, 1.66, 0.75)
+size = Vector3(1.06, 1.66, 0.54)
 
 [sub_resource type="BoxShape3D" id="Lockers"]
-size = Vector3(0.44, 1.66, 2.78)
+size = Vector3(0.465, 1.66, 2.073)
 
 [sub_resource type="BoxShape3D" id="Washer"]
-size = Vector3(0.92, 1.66, 1.21)
+size = Vector3(0.94, 1.66, 1.568)
 
-[node name="WashRoom" type="Node3D" node_paths=PackedStringArray("instrument") groups=["machines"]]
+[sub_resource type="BoxShape3D" id="Screen"]
+size = Vector3(1.123, 1.66, 0.173)
+
+[node name="WashRoom" type="Node3D" node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 script = ExtResource("operator")
 instrument = NodePath("Scrubber/Scrubber")
 angular_speed = Vector3(0, 5, 0)
+panel_button = NodePath("Scrubber/Switch")
 
 [node name="Architecture" parent="." instance=ExtResource("WashRoom")]
 
-[node name="Switch" parent="." instance=ExtResource("PowerKey")]
-position = Vector3(0.75, 0, -2.36)
-
 [node name="Moving" parent="." instance=ExtResource("Brush")]
-position = Vector3(0.228, 0, -3.65)
+position = Vector3(1.202, 0, -5.31)
+rotation = Vector3(0, -1.57079633, 0)
 
 [node name="Scrubber" parent="." instance=ExtResource("Scrubber")]
-position = Vector3(0.228, 0, -4.01)
+position = Vector3(0.88, 0, -5.31)
+rotation = Vector3(0, -1.57079633, 0)
 
 [node name="Scrubber" parent="Scrubber" index="0"]
 cast_shadow = 0
@@ -64,36 +63,39 @@ visibility_range_end = 24.0
 surface_material_override/0 = ExtResource("metal")
 surface_material_override/1 = SubResource("Effect")
 
+[node name="Switch" type="Marker3D" parent="Scrubber"]
+position = Vector3(0.047, 1.255, 0.781)
+
 [node name="LeftWall" type="StaticBody3D" parent="."]
-position = Vector3(-1.62, 1.26, -2.725)
+position = Vector3(-1.605, 1.26, -3.187)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="LeftWall"]
 shape = SubResource("LeftWall")
 
 [node name="RightWall" type="StaticBody3D" parent="."]
-position = Vector3(1.86, 1.26, -2.725)
+position = Vector3(1.882, 1.26, -3.187)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="RightWall"]
 shape = SubResource("LeftWall")
 
 [node name="BackWall" type="StaticBody3D" parent="."]
-position = Vector3(0.12, 1.26, -5.45)
+position = Vector3(0.1385, 1.26, -6.374)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="BackWall"]
 shape = SubResource("BackWall")
 
 [node name="LeftReturn" type="StaticBody3D" parent="."]
-position = Vector3(-1.15, 1.26, -0.1)
+position = Vector3(-1.1425, 1.26, -0.1)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="LeftReturn"]
 shape = SubResource("LeftReturn")
 
 [node name="RightReturn" type="StaticBody3D" parent="."]
-position = Vector3(1.27, 1.26, -0.1)
+position = Vector3(1.281, 1.26, -0.1)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="RightReturn"]
@@ -106,13 +108,6 @@ collision_layer = 8
 [node name="Solid" type="CollisionShape3D" parent="Door"]
 shape = SubResource("Door")
 
-[node name="Stand" type="StaticBody3D" parent="."]
-position = Vector3(0.75, 0.54, -2.36)
-collision_layer = 8
-
-[node name="Solid" type="CollisionShape3D" parent="Stand"]
-shape = SubResource("Stand")
-
 [node name="Sink" type="StaticBody3D" parent="."]
 position = Vector3(-1.16, 0.83, -2.82)
 collision_layer = 8
@@ -121,56 +116,73 @@ collision_layer = 8
 shape = SubResource("Sink")
 
 [node name="Buckets" type="StaticBody3D" parent="."]
-position = Vector3(-0.985, 0.83, -4.97)
+position = Vector3(-0.97, 0.83, -5.907)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="Buckets"]
 shape = SubResource("Buckets")
 
 [node name="Lockers" type="StaticBody3D" parent="."]
-position = Vector3(1.56, 0.83, -3.18)
+position = Vector3(1.543, 0.83, -1.346)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="Lockers"]
 shape = SubResource("Lockers")
 
 [node name="Washer" type="StaticBody3D" parent="."]
-position = Vector3(0.228, 0.83, -4.01)
+position = Vector3(0.993, 0.83, -5.31)
+rotation = Vector3(0, -1.57079633, 0)
 collision_layer = 8
 
 [node name="Solid" type="CollisionShape3D" parent="Washer"]
 shape = SubResource("Washer")
 
-[node name="Light4" type="OmniLight3D" parent="."]
-position = Vector3(0.15, 2.17, -2.7795)
+[node name="Screen" type="StaticBody3D" parent="."]
+position = Vector3(-1.018, 0.83, -3.778)
+collision_layer = 8
+
+[node name="Solid" type="CollisionShape3D" parent="Screen"]
+shape = SubResource("Screen")
+
+[node name="Bay" type="OmniLight3D" parent="."]
+position = Vector3(0.47, 2.12, -4.868)
 light_color = Color(0.568, 0.846, 0.933, 1)
-light_energy = 0.83
-omni_range = 4.0
+light_energy = 0.51
+omni_range = 3.39
+omni_attenuation = 1.25
+distance_fade_enabled = true
+distance_fade_begin = 28.0
+
+[node name="Light4" type="OmniLight3D" parent="."]
+position = Vector3(0.082, 2.18, -1.579)
+light_color = Color(0.568, 0.846, 0.933, 1)
+light_energy = 0.89
+omni_range = 4.12
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="Pilot" type="OmniLight3D" parent="."]
-position = Vector3(0.75, 1.22, -2.18)
+position = Vector3(0.005, 1.277, -5.263)
 light_color = Color(0.28, 1, 0.698, 1)
-light_energy = 0.48
-omni_range = 1.52
+light_energy = 0.26
+omni_range = 0.78
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="TaskLight" type="OmniLight3D" parent="."]
-position = Vector3(0.19, 2.14, -3.35175)
+position = Vector3(0.19, 2.09, -4.514)
 visible = false
 light_color = Color(1, 0.883, 0.679, 1)
-light_energy = 1.46
-omni_range = 4.05
+light_energy = 1.22
+omni_range = 4.25
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="Machinery" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(0.228, 0, -4.01)
+position = Vector3(0.88, 0, -5.31)
 stream = ExtResource("noise")
 volume_db = -20.0
 unit_size = 1.5

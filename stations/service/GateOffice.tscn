@@ -5,7 +5,6 @@
 [ext_resource type="Material" path="res://surfaces/Metal009.tres" id="metal"]
 [ext_resource type="AudioStreamOggVorbis" path="res://ambience/Pendulum.ogg" id="noise"]
 [ext_resource type="PackedScene" path="res://stations/service/GateOffice.glb" id="GateOffice"]
-[ext_resource type="PackedScene" path="res://stations/models/PowerKey.glb" id="PowerKey"]
 [ext_resource type="PackedScene" path="res://stations/service/Voucher.glb" id="Voucher"]
 [ext_resource type="PackedScene" path="res://stations/service/Validator.glb" id="Validator"]
 
@@ -13,45 +12,41 @@
 shader = ExtResource("effect")
 
 [sub_resource type="BoxShape3D" id="LeftWall"]
-size = Vector3(0.18, 2.52, 4.08)
+size = Vector3(0.18, 2.52, 3.05)
 
 [sub_resource type="BoxShape3D" id="BackWall"]
-size = Vector3(4.03, 2.52, 0.17)
+size = Vector3(6.11, 2.52, 0.17)
 
 [sub_resource type="BoxShape3D" id="LeftReturn"]
-size = Vector3(1.04, 2.52, 0.2)
+size = Vector3(0.56, 2.52, 0.2)
 
 [sub_resource type="BoxShape3D" id="RightReturn"]
-size = Vector3(1.63, 2.52, 0.2)
+size = Vector3(4.19, 2.52, 0.2)
 
 [sub_resource type="BoxShape3D" id="Door"]
 size = Vector3(0.099, 2.16, 1.32)
 
-[sub_resource type="BoxShape3D" id="Stand"]
-size = Vector3(0.43, 1.08, 0.46)
-
 [sub_resource type="BoxShape3D" id="Counter"]
-size = Vector3(3.54, 1.66, 0.82)
+size = Vector3(3.31, 1.66, 0.82)
 
-[sub_resource type="BoxShape3D" id="Registers"]
-size = Vector3(0.46, 1.66, 1.35)
+[sub_resource type="BoxShape3D" id="Files"]
+size = Vector3(1.62, 1.66, 0.46)
 
-[node name="GateOffice" type="Node3D" node_paths=PackedStringArray("instrument") groups=["machines"]]
+[node name="GateOffice" type="Node3D" node_paths=PackedStringArray("instrument", "panel_button") groups=["machines"]]
 script = ExtResource("operator")
 instrument = NodePath("Validator/Validator")
-stroke = Vector3(0, 0.115, 0)
+stroke = Vector3(0, 0.111, 0)
 cycle = 3.2
+panel_button = NodePath("Validator/Switch")
 
 [node name="Architecture" parent="." instance=ExtResource("GateOffice")]
 
-[node name="Switch" parent="." instance=ExtResource("PowerKey")]
-position = Vector3(-0.56, 0, -2.36)
-
 [node name="Moving" parent="." instance=ExtResource("Voucher")]
-position = Vector3(0.14, 1.304, -3.399)
+position = Vector3(2.955, 1.227, -0.6)
 
 [node name="Validator" parent="." instance=ExtResource("Validator")]
-position = Vector3(0.14, 0.858, -3.5)
+position = Vector3(3.08, 0.846, -0.536)
+rotation = Vector3(0, 3.14159, 0)
 
 [node name="Validator" parent="Validator" index="0"]
 cast_shadow = 0
@@ -59,36 +54,39 @@ visibility_range_end = 24.0
 surface_material_override/0 = ExtResource("metal")
 surface_material_override/1 = SubResource("Effect")
 
+[node name="Switch" type="Marker3D" parent="Validator"]
+position = Vector3(-0.257, 0.173, 0.293)
+
 [node name="LeftWall" type="StaticBody3D" parent="."]
-position = Vector3(-1.72, 1.26, -2.04)
+position = Vector3(-1.24, 1.26, -1.525)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="LeftWall"]
 shape = SubResource("LeftWall")
 
 [node name="RightWall" type="StaticBody3D" parent="."]
-position = Vector3(2.31, 1.26, -2.04)
+position = Vector3(4.87, 1.26, -1.525)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="RightWall"]
 shape = SubResource("LeftWall")
 
 [node name="BackWall" type="StaticBody3D" parent="."]
-position = Vector3(0.295, 1.26, -4.08)
+position = Vector3(1.815, 1.26, -3.05)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="BackWall"]
 shape = SubResource("BackWall")
 
 [node name="LeftReturn" type="StaticBody3D" parent="."]
-position = Vector3(-1.2, 1.26, -0.1)
+position = Vector3(-0.96, 1.26, -0.1)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="LeftReturn"]
 shape = SubResource("LeftReturn")
 
 [node name="RightReturn" type="StaticBody3D" parent="."]
-position = Vector3(1.495, 1.26, -0.1)
+position = Vector3(2.775, 1.26, -0.1)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="RightReturn"]
@@ -101,64 +99,50 @@ collision_layer = 4
 [node name="Solid" type="CollisionShape3D" parent="Door"]
 shape = SubResource("Door")
 
-[node name="Stand" type="StaticBody3D" parent="."]
-position = Vector3(-0.56, 0.54, -2.36)
-collision_layer = 4
-
-[node name="Solid" type="CollisionShape3D" parent="Stand"]
-shape = SubResource("Stand")
-
 [node name="Counter" type="StaticBody3D" parent="."]
-position = Vector3(0.23, 0.83, -3.43)
+position = Vector3(2.98, 0.83, -0.596)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="Counter"]
 shape = SubResource("Counter")
 
-[node name="Registers" type="StaticBody3D" parent="."]
-position = Vector3(-1.468, 0.83, -1.92)
-collision_layer = 4
-
-[node name="Solid" type="CollisionShape3D" parent="Registers"]
-shape = SubResource("Registers")
-
 [node name="Files" type="StaticBody3D" parent="."]
-position = Vector3(1.95, 0.83, -1.92)
+position = Vector3(3.79, 0.83, -2.712)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="Files"]
-shape = SubResource("Registers")
+shape = SubResource("Files")
 
 [node name="Light4" type="OmniLight3D" parent="."]
-position = Vector3(0.15, 2.17, -2.0808)
+position = Vector3(0.47, 2.1, -1.62)
 light_color = Color(1, 0.736, 0.448, 1)
-light_energy = 0.83
-omni_range = 4.0
+light_energy = 0.89
+omni_range = 4.12
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="Pilot" type="OmniLight3D" parent="."]
-position = Vector3(-0.56, 1.22, -2.18)
+position = Vector3(3.337, 1.041, -0.925)
 light_color = Color(0.28, 1, 0.698, 1)
-light_energy = 0.48
-omni_range = 1.52
+light_energy = 0.26
+omni_range = 0.78
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="TaskLight" type="OmniLight3D" parent="."]
-position = Vector3(0.19, 2.14, -2.5092)
+position = Vector3(3.23, 2.16, -1.29)
 visible = false
 light_color = Color(1, 0.883, 0.679, 1)
-light_energy = 1.46
-omni_range = 4.05
+light_energy = 1.22
+omni_range = 4.25
 omni_attenuation = 1.25
 distance_fade_enabled = true
 distance_fade_begin = 28.0
 
 [node name="Machinery" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(0.14, 0.858, -3.5)
+position = Vector3(3.08, 0.846, -0.536)
 stream = ExtResource("noise")
 volume_db = -20.0
 unit_size = 1.5

@@ -64,7 +64,7 @@ collision_layer = 4
 shape = SubResource("SouthCap")
 
 [node name="SouthPier0" type="StaticBody3D" parent="."]
-position = Vector3(-3.83, 1.33, -2.55)
+position = Vector3(-3.83, 1.33, -1.661)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="SouthPier0"]
@@ -106,7 +106,7 @@ collision_layer = 4
 shape = SubResource("SouthCap")
 
 [node name="NorthPier0" type="StaticBody3D" parent="."]
-position = Vector3(3.83, 1.33, -2.55)
+position = Vector3(3.83, 1.33, -1.661)
 collision_layer = 4
 
 [node name="Solid" type="CollisionShape3D" parent="NorthPier0"]
